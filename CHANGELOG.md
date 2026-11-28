@@ -1,5 +1,10 @@
 # Changelog
 
+## v106
+- New fighter: Tony
+- Trans man, rushdown boxer
+- Unlocked from the start
+
 ## v105
 - Instant Replay removed
 

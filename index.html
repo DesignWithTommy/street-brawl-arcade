@@ -150,7 +150,8 @@ const aud=(()=>{
   kingpin:{p:92,v:[620,1000],g:.45,w:0,b:.2},  tommy:{p:135,v:[700,1250],g:.2,w:0,b:.25},
   danny:{p:165,v:[650,1400],g:.05,w:0,b:.3},   will:{p:108,v:[580,1000],g:.3,w:0,b:.2},
   donna:{p:235,v:[600,1700],g:.1,w:0,b:.45},   ghost:{p:68,v:[350,800],g:.2,w:.3,b:.9},
-  fortyoz:{p:100,v:[700,1050],g:.75,w:.6,b:.25},charcoal:{p:115,v:[680,1150],g:.35,w:.15,b:.2}
+  fortyoz:{p:100,v:[700,1050],g:.75,w:.6,b:.25},charcoal:{p:115,v:[680,1150],g:.35,w:.15,b:.2},
+  tony:{p:120,v:[660,1200],g:.2,w:0,b:.25}
  };
  // formant "voice": buzzy source -> 2 vowel filters, pitch contour per grunt type
  function voice(id,kind){
@@ -476,6 +477,19 @@ const CH=[
   {fortyoz:{me:"Earl, yuh drunk again? Dis a go be quick.",them:"I fight better like this, Charcoal!"}},
   ['Easy, mon. Easy.','Respect. But yuh lose.'],
   ['Charcoal wins and throws the biggest dancehall party the city has ever seen.','The Yardie sound system plays every corner of the city, and Kingston is proud.']
+ ),
+ mk('tony','TONY','TONY "MONARCH" SANTOS','MONARCH','Rushdown Boxer','#5bcefa','#f5a9b8','#1e4f6e','Beginner',
+  100,3.8,-15,1,1.02,1,
+  M(11,6,24,12,72,24,8,-7,{t:'dash',dx:7,k:'p'}),
+  'Monarch Rush','Darts in with a flurry and a hook. Fast and hard to react to.',60,0,
+  'Took me years to become me. You get three rounds.',
+  'Trans man and Golden Gloves finalist. Fought his whole life to be seen as himself. The ring was the easy part.',
+  'Fast pressure, dashing strikes, relentless rushdown.',
+  'Confident, warm, stubborn, quietly proud.',
+  ['I know exactly who I am. Do you?','Glove up. I did not come this far to lose.'],
+  {rex:{me:"You taught half this city to box, Rex. Watch what I learned.",them:"Keep that guard up, Monarch. I don't go easy."}},
+  ['Still standing. Still me.','Float in. Hit hard. Go home.'],
+  ['Tony takes the Circuit belt and opens a boxing club where everyone trains as who they are.','His first fight poster hangs above the door, his name finally printed right.']
  )
 ];
 
@@ -494,12 +508,13 @@ const AS={
  will:{n:'SHIELD DROP',t:'dash',s:9,a:16,r:22,d:14,w:70,h:28,dx:2,vy:15,kx:8,ky:-8,k:'b',arm:1,ya:30,yb:46},
  ghost:{n:'VANISH',t:'tele',s:10,a:4,r:16,d:11,w:62,h:24,kx:5,ky:-9,k:'p',lau:1},
  fortyoz:{n:'BELLY FLOP',t:'dash',s:8,a:18,r:26,d:15,w:84,h:30,dx:3,vy:13,kx:7,ky:-6,k:'b',ya:20,yb:30},
+ tony:{n:'MONARCH DIVE',t:'dash',s:6,a:12,r:16,d:11,w:62,h:22,dx:7,vy:7,kx:6,ky:-8,k:'k',ya:10,yb:30},
  charcoal:{n:'ASH DROP',t:'proj',s:8,a:2,r:18,d:9,w:50,h:30,vx:4,vy:6,g:.15,k:'p',burst:1,smk:1},
  donna:{n:'WHIP SNAP',s:8,a:4,r:16,d:10,w:140,h:26,kx:4,ky:-4,k:'b',whip:1},
  kingpin:{n:'GOLDEN JUDGMENT',t:'boss',s:6,a:16,r:16,d:7,w:78,h:18,dx:8,vy:6,kx:6,ky:-6,k:'b'}
 };
 
-const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15];   // selectable (Kingpin = 8, unlockable)
+const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16];   // selectable (Kingpin = 8, unlockable)
 // Ultimates: G+S with a FULL special meter. Super-freeze, startup invulnerable, high min damage scaling.
 const ULT={
  rex:{n:'FLATLINE',t:'proj',s:8,a:2,r:26,d:10,w:50,h:30,vx:.01,pl:4,k:'b',burst:1,elec:1,bd:30,br:140,kx:6,ky:-14},
@@ -516,6 +531,7 @@ const ULT={
  will:{n:'LAST LINE',t:'dash',s:10,a:12,r:28,d:34,w:80,h:50,dx:10,kx:18,ky:-6,k:'b',arm:1},
  ghost:{n:'FORGOTTEN',t:'buff',invT:150,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
  fortyoz:{n:'LAST CALL MOLOTOV',t:'proj',s:10,a:2,r:26,d:10,w:50,h:30,vx:6,vy:-7,g:.3,k:'b',burst:1,bd:30,br:120,pil:1},
+ tony:{n:'METAMORPHOSIS',t:'boss',s:5,a:28,r:22,d:6,hits:6,hi2:4,w:76,h:18,dx:6,k:'p'},
  charcoal:{n:'JERK PIT',t:'proj',s:10,a:2,r:24,d:14,w:60,h:30,vx:5,low:1,pl:120,k:'b',burn:360,kx:4,ky:-6},
  donna:{n:'BLACK WIDOW WEB',t:'proj',s:10,a:2,r:26,d:30,w:70,h:90,vx:4.5,pl:110,k:'b',kx:4,ky:-10}
 };
@@ -536,6 +552,7 @@ const AIR={
  donna:{L:{n:'HEEL STAB',k:'k',s:-1,w:4},H:{n:'COIL WHIP',q:1.05,w:60,kx:4,ky:-4,whip:1},D:{n:'VIPER DIVE',t:'dash',dx:7,vy:10,k:'k',q:1,ky:-5,ya:20,yb:40}},
  ghost:{L:{n:'COLD TOUCH',s:-1,w:6,h:20},H:{n:'SOUL GRASP',q:1.1,kx:-4,ky:-6,w:10},D:{n:'SPECTRAL DIVE',t:'dash',dx:6,vy:9,q:1.05,ky:-8,ya:10,yb:30}},
  fortyoz:{L:{n:'SLOPPY SWING',s:0,w:2,q:1.1},H:{n:'BOTTLE BONK',q:1.25,ky:5,kx:4,ya:-30,yb:20},D:{n:'KEG STAND',t:'dash',dx:0,vy:13,q:1.2,ky:-7,ya:30,yb:46}},
+ tony:{L:{n:'FLUTTER JAB',s:-1,w:6},H:{n:'WING KICK',k:'k',q:1.1,kx:6,ky:-4,w:10},D:{n:'DROP HAMMER',t:'dash',dx:3,vy:13,q:1.15,ky:-7,ya:20,yb:40}},
  charcoal:{L:{n:'EMBER FLICK',s:-1,w:6},H:{n:'SMOKE KICK',k:'k',q:1.1,kx:6,ky:-4,smk:1},D:{n:'COAL STOMP',t:'dash',dx:2,vy:14,k:'k',q:1.2,ky:-7,ya:30,yb:46}}
 };
 // Super: LIGHT + SPECIAL with half meter (50)
@@ -555,6 +572,7 @@ const SUP={
  donna:{n:'VENOM SPIT',t:'proj',s:8,a:2,r:20,d:12,w:50,h:44,vx:8,vy:-4,g:.25,k:'b'},
  ghost:{n:'POSSESS',t:'grab',s:6,a:4,r:26,d:20,w:80,h:44,kx:-8,ky:-8,k:'p'},
  fortyoz:{n:'BEER BURP',t:'proj',s:8,a:2,r:20,d:6,w:50,h:20,vx:3.2,pl:40,k:'b',conf:240,kx:2,ky:-3},
+ tony:{n:'CHRYSALIS',t:'buff',heal:16,armT:150,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
  charcoal:{n:'SCOTCH BONNET BREATH',t:'proj',s:7,a:2,r:22,d:8,w:50,h:30,vx:6,pl:22,k:'p',burst:1,bd:16,br:70}
 };
 function goSup(f){
@@ -580,6 +598,7 @@ const COMBOS={
  will:[CB('H H H','RIOT CONTROL','wall'),CB('L L H','BATON JAB','stun'),CB('L2 H6 S','SHIELD RUSH','knock'),CB('L H H6','BREACH','launch'),CB('L L H L H S','TEN-CODE','wall')],
  ghost:[CB('L L H','PHASE CUT','stun'),CB('L H S','POLTERGEIST','launch'),CB('L2 L2 H','COLD SPOT','knock'),CB('H L H6','POSSESSION','wall'),CB('L L6 L L H S','UNFINISHED BUSINESS','launch')],
  fortyoz:[CB('H H H','BAR FIGHT','wall'),CB('L L H','STUMBLE JAB','stun'),CB('L H S','HAPPY HOUR','launch'),CB('L2 H2 H','LAST ORDERS','knock'),CB('L L6 H6 L H S','ONE MORE ROUND','wall')],
+ tony:[CB('L L H','ONE-TWO WING','knock'),CB('L H S','TAKE FLIGHT','launch'),CB('L2 L2 H2','LOW FLUTTER','knock'),CB('H L H6','TRUE NAME','wall'),CB('L L6 L H H6 S','FULL BLOOM','launch')],
  charcoal:[CB('L L H','SMOKE RING','stun'),CB('L H S','SMOKESTACK','launch'),CB('L2 L2 H2','COAL SWEEP','knock'),CB('H H6 S','JERK PIT','wall'),CB('L L6 L H H6 S','SCOTCH BONNET','launch')],
  donna:[CB('L L H','LASH COMBO','stun'),CB('L H S','VENOM STRIKE','wall'),CB('L2 L2 H2','COILING SWEEP','knock'),CB('H L H','WIDOW BITE','launch'),CB('L L6 L H L H6','DIRTY COP','wall')]
 };
@@ -736,9 +755,9 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v106", "New fighter: Tony", "Trans man, rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
-// CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15
+// CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16
 const STORY=[
  {t:'THE COMEBACK',p:0,o:2,lv:0,pre:['Rex’s heart stopped in the ring two years ago.','Tonight he walks into the Iron Pit with a pacemaker set to redline.','The house monster is waiting, chains and all.'],post:['Brutus hits the floor. The crowd goes silent.','"The Kingpin sold me too," Brutus growls. "Find him. I’ll be right behind you."']},
  {t:'THE PACKAGE',p:3,o:6,lv:1,pre:['Kira kept the Kingpin’s package. Inside: the Circuit’s rigging ledger.','The syndicate sends its best assassin to get it back.'],post:['Nightshade vanishes into the dark, empty-handed.','Kira hands the ledger to the one fighter she trusts: Rex.']},
@@ -776,7 +795,7 @@ const STORY=[
 let SM={i:0,ph:'pre',lost:0,on:0},storyBest=0,HBX=false,TFZ=false,TSV=null,TKM=null;
 try{storyBest=+localStorage.getItem('sba_story2')||0}catch(_){}
 // Roster locks: start with the first five story heroes; beat a fighter in story (or reach their chapter) to unlock them
-const STARTERS=[0,3,11,15,9];
+const STARTERS=[0,3,11,15,9,16];
 function isLocked(i){if(i===8)return !kingpinUnlocked;if(kingpinUnlocked||STARTERS.includes(i))return false;
  for(let k=0;k<STORY.length;k++){const c=STORY[k];if((c.o===i&&k<storyBest)||(c.p===i&&k<=storyBest))return false}return true}
 function unlockCh(i){for(let k=0;k<STORY.length;k++){const c=STORY[k];if(c.o===i||c.p===i)return k+1}return 0}
@@ -1167,7 +1186,7 @@ function netUI(show){
 }
 
 // --- Competitive Systems: frame data, mastery, training, drills ---
-const DJ={rex:1,volt:1,kira:1,sensei:1,ember:1,shade:1,tommy:1,danny:1,donna:1,ghost:1,charcoal:1};   // double-jump archetypes
+const DJ={rex:1,volt:1,kira:1,sensei:1,ember:1,shade:1,tommy:1,danny:1,donna:1,ghost:1,charcoal:1,tony:1};   // double-jump archetypes
 const ADASH={kira:1,shade:1,danny:1,ghost:1};                              // air-dash archetypes
 const DUMMY=['Idle','Auto-Block','Counter','Crouch Block','Jumping','Random Hi/Lo Block','Random Attacks','Mix-up Offense','Throw Spam','Wake-up Reversal'];
 const AISTY=[{n:'Adaptive',b:1,a:1},{n:'Rushdown',b:.5,a:1.8},{n:'Turtle',b:2,a:.5,pun:1.5},{n:'Zoner',b:1,a:.8,zone:1},{n:'Grappler',b:.9,a:1.2,grab:1},{n:'Counter',b:1.6,a:.7,pun:2},{n:'Combo-Heavy',b:1,a:1.3,combo:1},{n:'Chaos',b:.8,a:1.3,rnd:1},{n:'Competitive',b:1.3,a:1.1,pun:1.6}];
@@ -2338,6 +2357,11 @@ function drawAura(c,hy,cr,intense=false,front=0){
    for(let i=0;i<5;i++)dot(-24+i*12,-1,3,(t+i*7)%20<10?'#f97316':'#fbbf24');
    if(full)for(let i=0;i<4;i++){const y=-rise(i,4,70,1.4);dot(Math.sin(t*.2+i*3)*12,y,1.6,'#fde68a')}
    break}
+  case 'tony':{ // Monarch: soft blue-pink wing glow, little butterflies drifting up
+   glow(40,62,'40','1c');
+   if(full)for(let i=0;i<4;i++){const y=-rise(i,4,110,1),x=Math.sin(t*.06+i*1.7)*24,fl=Math.abs(Math.sin(t*.4+i))*3+1,col=i%2?'#f5a9b8':'#5bcefa';
+    X.fillStyle=col;X.globalAlpha=AA*.9;X.beginPath();X.ellipse(x-fl,y,fl,2.6,.5,0,7);X.ellipse(x+fl,y,fl,2.6,-.5,0,7);X.fill();X.globalAlpha=AA}
+   break}
   default:glow(40,62,'44','22');
  }
  X.restore();
@@ -2369,7 +2393,8 @@ const SK={
  kingpin:['#854d0e','#292524','#854d0e','#8d5524'],tommy:['#0f766e','#134e4a','#c68642','#c68642'],
  danny:['#475569','#334155','#f1c27d','#f1c27d'],will:['#1e3a8a','#172554','#1e3a8a','#e0ac69'],
  donna:['#701a75','#2e1065','#ffdbac','#ffdbac'],ghost:['#94a3b8','#64748b','#cbd5e1','#e2e8f0'],
- fortyoz:['#a16207','#3f2a14','#c68642','#c68642'],charcoal:['#16a34a','#14532d','#3b2a1e','#3b2a1e']};
+ fortyoz:['#a16207','#3f2a14','#c68642','#c68642'],charcoal:['#16a34a','#14532d','#3b2a1e','#3b2a1e'],
+ tony:['#3aa6d8','#1e293b','#c68642','#c68642']};
 const skin=(c,i)=>(SK[c.id]||SK.charcoal)[i];
 // Title-screen signature poses: hips hy, lean bk, feet lb/lf and hands an (near) / af (far) as [x,y,bend] in the body frame
 const PZ=(t,per,len)=>{const u=(t%per)/len;return u<1?Math.sin(u*Math.PI):0};
@@ -2389,6 +2414,7 @@ const POSE={
  donna:t=>{const q=Math.sin(t*.1)*2,hy=-55,sy=hy-32,bk=-6+q;return{hy,bk,lb:[8,0,-3],lf:[-4,0,-4],an:[bk+18,sy-26,-8],af:[bk-12,sy+22,12]}}, // hip cocked, whip up
  ghost:t=>{const q=Math.sin(t*.06),hy=-54,sy=hy-32,bk=10;return{hy,bk,lb:[-10,-4,-4],lf:[4,2,-5],an:[bk+34,sy+6,3],af:[bk+28,sy+12,3],yo:-18+q*6}}, // floats, arms reaching
  fortyoz:t=>{const q=Math.sin(t*.05),hy=-53,sy=hy-32,bk=-8+q*5;return{hy,bk,lb:[-22,0,-6],lf:[14,0,-7],an:[bk+20,sy-4,10],af:[bk-8,sy+24,-6],ang:-1.1}}, // swaying, taking a swig
+ tony:t=>{const b=Math.abs(Math.sin(t*.22))*3,hy=-52-b,sy=hy-32,bk=4;return{hy,bk,lb:[-20,-b,-7],lf:[22,0,-9],an:[bk+24,sy-10,6],af:[bk+16,sy-4,8]}}, // bouncing on his toes, guard high
  charcoal:t=>{const q=Math.sin(t*.12),hy=-54,sy=hy-32,bk=-8;return{hy,bk,lb:[-24,0,-6],lf:[22,0,-6],an:[bk+40,sy-6+q*2,-2],af:[bk-8,sy+22,12]}} // leans back, points the tongs at you
 };
 function fig(f,idleAnim=true,showAura=true){
@@ -2660,6 +2686,9 @@ function fig(f,idleAnim=true,showAura=true){
   }else if(c.id==='kingpin'){ // waistcoat + gold chain
    X.fillStyle='#1c1917';X.beginPath();X.moveTo(mx(.95)-5,hy-34);X.lineTo(mx(.95)+5,hy-34);X.lineTo(mx(.1)+7,hy-3);X.lineTo(mx(.1)-7,hy-3);X.closePath();X.fill();
    X.strokeStyle='#f5c542';X.lineWidth=1.5;X.beginPath();X.arc(mx(.5)+2,hy-20,6,.2,2.6);X.stroke();
+  }else if(c.id==='tony'){ // tank-top straps + trunks waistband in blue, pink and white
+   X.strokeStyle='#f8fafc';X.lineWidth=2;X.beginPath();X.moveTo(mx(.95)-6,hy-34);X.lineTo(mx(.6)-5,hy-22);X.moveTo(mx(.95)+6,hy-34);X.lineTo(mx(.6)+5,hy-22);X.stroke();
+   X.fillStyle='#5bcefa';X.fillRect(-11,hy-8,22,2);X.fillStyle='#f5a9b8';X.fillRect(-11,hy-6,22,2);X.fillStyle='#fff';X.fillRect(-11,hy-4,22,2);X.fillStyle='#f5a9b8';X.fillRect(-11,hy-2,22,2);X.fillStyle='#5bcefa';X.fillRect(-11,hy,22,2);
   }else if(c.id==='brutus'){ // studded collar
    X.fillStyle='#d6d3d1';for(let q=-2;q<=2;q++){X.beginPath();X.arc(mx(1)+q*4,hy-37,1.6,0,7);X.fill()}
   }
@@ -2713,6 +2742,9 @@ function fig(f,idleAnim=true,showAura=true){
    X.strokeStyle='#9ca3af';X.lineWidth=2;X.beginPath();X.moveTo(gx-4,gy+2);X.lineTo(gx+16,gy-4);X.moveTo(gx-4,gy+2);X.lineTo(gx+16,gy+2);X.stroke();
    if(!thrown){X.fillStyle='#f97316';X.beginPath();X.arc(gx+17,gy-1,3.5+Math.sin(fr*.3)*.6,0,7);X.fill()}
   }
+ }else if(c.id==='tony'){ // pink and blue hand wraps
+  X.fillStyle='#f8fafc';X.beginPath();X.arc(gx,gy,6,0,7);X.fill();X.lineWidth=1.6;
+  for(let q=-1;q<=1;q++){X.strokeStyle=q?'#5bcefa':'#f5a9b8';X.beginPath();X.moveTo(gx-6,gy+q*3);X.lineTo(gx+6,gy+q*3-1);X.stroke()}
  }else if(c.id==='kira'&&!thrown){ // courier parcel
   X.fillStyle='#b45309';X.fillRect(gx-8,gy-7,16,13);X.fillStyle='#fde68a';X.fillRect(gx-8,gy-2,16,3);X.fillStyle=c.c2;X.fillRect(gx-1,gy-7,2,13);
  }else if(c.id==='sensei'){ // prayer beads
@@ -2791,6 +2823,10 @@ function fig(f,idleAnim=true,showAura=true){
  }else if(c.id==='charcoal'){
   X.fillStyle='#16a34a';X.fillRect(hx-14,headY-12,28,4);X.fillStyle='#facc15';X.fillRect(hx-14,headY-8,28,3);X.fillStyle='#000';X.fillRect(hx-14,headY-5,28,3);
   X.strokeStyle='#0a0a0a';X.lineWidth=4;for(let q=0;q<4;q++){X.beginPath();X.moveTo(hx-10+q*4,headY-4);X.quadraticCurveTo(hx-18+q*3,headY+10,hx-22+q*2+Math.sin(fr*.2+q)*2,headY+22);X.stroke()}
+ }else if(c.id==='tony'){
+  X.fillStyle='#1c1208';X.beginPath();X.arc(hx,headY-2,13.6,Math.PI*1.05,-.1);X.fill();X.fillRect(hx-13,headY-6,8,6);
+  X.fillStyle='#3b2a1e88';X.fillRect(hx-4,headY-15,10,2);
+  X.fillStyle='#1c120866';X.beginPath();X.arc(hx+4,headY+5,8,.1,Math.PI-.4);X.fill();
  }else if(c.id==='donna'){
   X.strokeStyle=c.c2;X.lineWidth=6;X.beginPath();X.moveTo(hx-9,headY-9);X.quadraticCurveTo(hx-32,headY-6,hx-27,headY+18+Math.sin(fr*.25)*4);X.stroke();
   X.fillStyle=c.c;X.beginPath();X.arc(hx,headY-5,13.5,Math.PI,0);X.fill();
@@ -3039,7 +3075,7 @@ function mvRow(m){
  return {s:m.s,a,r,d:m.d,hit:proj?'—':h-rem,blk:proj?'—':Math.max(8,R(h*.5))-rem,lv:m.t==='grab'?'THROW':m.lo?'LOW':m.ov?'OVERHEAD':m.hi?'HIGH':'MID'};
 }
 function moveOf(c,key){const k=key[0],b=c[k],v=V[key];if(!b)return null;if(!v)return {...b};return {...b,...v,s:Math.max(2,b.s+(v.s||0)),d:R(b.d*(v.q||1)),w:b.w+(v.w||0)}}
-const MNAME={"rex": ["Southpaw Jab", "Stepping Cross", "Redline Uppercut", "Liver Shot", "Haymaker", "Overhand Bomb", "Shoulder Shove", "Low Hook Sweep", "Clinch Toss", "Ring Rope Fling", "Switch-Side Suplex", "Body Lift"], "volt": ["Spark Tap", "Live Wire", "Arc Riser", "Ground Short", "Surge Palm", "Breaker Drop", "Repulse Kick", "Static Slide", "Shock Grip", "Overload Shove", "Polarity Swap", "Grounded Slam"], "brutus": ["Meat Hook", "Bull Rush Jab", "Beast Lift", "Shin Crusher", "Sledgehammer", "Skull Drop", "Gut Ram", "Pit Stomp Sweep", "Bear Hug", "Ring Out Toss", "Reverse Powerbomb", "Ankle Rip"], "kira": ["Quick Jab", "Rush Step", "Rising Knee", "Ankle Tap", "Express Fist", "Flying Heel", "Rebound Kick", "Skid Sweep", "Hand-Off", "Doorstep Toss", "Return to Sender", "Trip Wire"], "sensei": ["Iron Palm", "Advancing Palm", "Crane Rise", "Low Mantis", "Tiger Strike", "Hammer Fist", "Repel Palm", "Dragon Tail", "Joint Lock", "Wheel Throw", "Mirror Toss", "Leg Reap"], "ember": ["Ember Jab", "Kindling Step", "Flare Uppercut", "Ash Kick", "Blaze Palm", "Meteor Axe", "Backdraft Kick", "Cinder Sweep", "Burn Grip", "Torch Toss", "Firewall Swap", "Coal Trip"], "shade": ["Kunai Jab", "Shadow Dash", "Moon Rise", "Snake Bite", "Night Edge", "Falling Crescent", "Smoke Kick", "Ghost Sweep", "Silent Grip", "Shadow Fling", "Vanish Swap", "Ankle Snare"], "titan": ["Gauntlet Jab", "Piston Step", "Hydraulic Lift", "Boot Stamp", "Wrecking Ball", "Pile Driver Fist", "Bulwark Push", "Tread Sweep", "Vice Grip", "Forklift Toss", "Turnstile Throw", "Foundation Slam"], "kingpin": ["Signet Jab", "Collection Step", "Golden Rise", "Cane Tap", "Gavel Strike", "Final Notice", "Eviction Kick", "Market Crash", "Handshake", "Hostile Takeover", "Insider Swap", "Foreclosure"], "tommy": ["Teep Jab", "Stepping Elbow", "Flying Knee", "Low Teep", "Spinning Elbow", "Skip Knee", "Push Teep", "Leg Kick", "Plum Clinch", "Clinch Knee Toss", "Sweep Throw", "Dump"], "danny": ["Tap Kick", "Gust Step", "Skyward Flip", "Draft Kick", "Jet Heel", "Dive Axe", "Tailwind Kick", "Downdraft Sweep", "Lift Off", "Updraft Toss", "Barrel Roll Throw", "Crash Landing"], "will": ["Baton Jab", "Shield Step", "Riot Lift", "Knee Check", "Shield Bash", "Baton Drop", "Crowd Push", "Leg Sweep", "Cuff Grip", "Arrest Toss", "Takedown Swap", "Pin Down"], "donna": ["Whip Flick", "Lash Step", "Rising Crack", "Ankle Lash", "Venom Crack", "Fang Drop", "Coil Kick", "Serpent Sweep", "Widow Grip", "Silk Toss", "Web Swap", "Snare Trip"], "ghost": ["Cold Touch", "Drift Jab", "Spirit Rise", "Grave Tap", "Haunt Palm", "Tomb Drop", "Banish Kick", "Wail Sweep", "Possess", "Soul Toss", "Phase Swap", "Bury"], "fortyoz": ["Bottle Jab", "Stumble Step", "Neck Swing", "Curb Kick", "Bottle Smash", "Last Round Drop", "Bar Push", "Spill Sweep", "Headlock", "Bouncer Toss", "Bar Stool Swap", "Floor Pour"], "charcoal": ["Yard Jab", "Strut Step", "Jerk Uppercut", "Rude Kick", "Kingston Fist", "Bonnet Drop", "Smoke Push", "Dancehall Sweep", "Rude Grip", "Yard Toss", "Pit Swap", "Coal Trip"]};
+const MNAME={"rex": ["Southpaw Jab", "Stepping Cross", "Redline Uppercut", "Liver Shot", "Haymaker", "Overhand Bomb", "Shoulder Shove", "Low Hook Sweep", "Clinch Toss", "Ring Rope Fling", "Switch-Side Suplex", "Body Lift"], "volt": ["Spark Tap", "Live Wire", "Arc Riser", "Ground Short", "Surge Palm", "Breaker Drop", "Repulse Kick", "Static Slide", "Shock Grip", "Overload Shove", "Polarity Swap", "Grounded Slam"], "brutus": ["Meat Hook", "Bull Rush Jab", "Beast Lift", "Shin Crusher", "Sledgehammer", "Skull Drop", "Gut Ram", "Pit Stomp Sweep", "Bear Hug", "Ring Out Toss", "Reverse Powerbomb", "Ankle Rip"], "kira": ["Quick Jab", "Rush Step", "Rising Knee", "Ankle Tap", "Express Fist", "Flying Heel", "Rebound Kick", "Skid Sweep", "Hand-Off", "Doorstep Toss", "Return to Sender", "Trip Wire"], "sensei": ["Iron Palm", "Advancing Palm", "Crane Rise", "Low Mantis", "Tiger Strike", "Hammer Fist", "Repel Palm", "Dragon Tail", "Joint Lock", "Wheel Throw", "Mirror Toss", "Leg Reap"], "ember": ["Ember Jab", "Kindling Step", "Flare Uppercut", "Ash Kick", "Blaze Palm", "Meteor Axe", "Backdraft Kick", "Cinder Sweep", "Burn Grip", "Torch Toss", "Firewall Swap", "Coal Trip"], "shade": ["Kunai Jab", "Shadow Dash", "Moon Rise", "Snake Bite", "Night Edge", "Falling Crescent", "Smoke Kick", "Ghost Sweep", "Silent Grip", "Shadow Fling", "Vanish Swap", "Ankle Snare"], "titan": ["Gauntlet Jab", "Piston Step", "Hydraulic Lift", "Boot Stamp", "Wrecking Ball", "Pile Driver Fist", "Bulwark Push", "Tread Sweep", "Vice Grip", "Forklift Toss", "Turnstile Throw", "Foundation Slam"], "kingpin": ["Signet Jab", "Collection Step", "Golden Rise", "Cane Tap", "Gavel Strike", "Final Notice", "Eviction Kick", "Market Crash", "Handshake", "Hostile Takeover", "Insider Swap", "Foreclosure"], "tommy": ["Teep Jab", "Stepping Elbow", "Flying Knee", "Low Teep", "Spinning Elbow", "Skip Knee", "Push Teep", "Leg Kick", "Plum Clinch", "Clinch Knee Toss", "Sweep Throw", "Dump"], "danny": ["Tap Kick", "Gust Step", "Skyward Flip", "Draft Kick", "Jet Heel", "Dive Axe", "Tailwind Kick", "Downdraft Sweep", "Lift Off", "Updraft Toss", "Barrel Roll Throw", "Crash Landing"], "will": ["Baton Jab", "Shield Step", "Riot Lift", "Knee Check", "Shield Bash", "Baton Drop", "Crowd Push", "Leg Sweep", "Cuff Grip", "Arrest Toss", "Takedown Swap", "Pin Down"], "donna": ["Whip Flick", "Lash Step", "Rising Crack", "Ankle Lash", "Venom Crack", "Fang Drop", "Coil Kick", "Serpent Sweep", "Widow Grip", "Silk Toss", "Web Swap", "Snare Trip"], "ghost": ["Cold Touch", "Drift Jab", "Spirit Rise", "Grave Tap", "Haunt Palm", "Tomb Drop", "Banish Kick", "Wail Sweep", "Possess", "Soul Toss", "Phase Swap", "Bury"], "fortyoz": ["Bottle Jab", "Stumble Step", "Neck Swing", "Curb Kick", "Bottle Smash", "Last Round Drop", "Bar Push", "Spill Sweep", "Headlock", "Bouncer Toss", "Bar Stool Swap", "Floor Pour"], "tony": ["Flutter Jab", "Stepping Cross", "Rising Hook", "Low Snap Kick", "Monarch Hook", "Overhand Sting", "Spinning Backfist", "Sweep Kick", "Collar Tie Toss", "Over-Shoulder Throw", "Reverse Throw", "Single-Leg Takedown"], "charcoal": ["Yard Jab", "Strut Step", "Jerk Uppercut", "Rude Kick", "Kingston Fist", "Bonnet Drop", "Smoke Push", "Dancehall Sweep", "Rude Grip", "Yard Toss", "Pit Swap", "Coal Trip"]};
 const MKEYS=['Ln','Lf','Lb','Ld','Hn','Hf','Hb','Hd','Gn','Gf','Gb','Gd'];
 let mlPage=0;
 function drawCombos(){
@@ -3368,9 +3404,9 @@ function howtoD(){
   title('TIPS','#3fc1d9');
   lines(['Chain attacks on hit: Light → Heavy → Special.','Launchers knock foes into the air. Jump after them and keep hitting.','Kira\'s Grapple Line launches: chase it with air attacks.','Combos get weaker the longer they go, so there are no infinites.','Dash in to close the gap, dash back to escape pressure.']);
  }else{
-  const p=howtoTab-6;title('FIGHTERS '+(p?'9–16':'1–8'));
+  const p=howtoTab-6;title('FIGHTERS '+(p?'9–'+CH.length:'1–8'));
   X.font='bold 13px system-ui,sans-serif';[['SPECIAL','#d2d8ef',260],['SUPER','#3fc1d9',460],['ULTIMATE','#f5c542',660]].forEach(([t,c,x])=>{X.fillStyle=c;X.fillText(t,x,156)});
-  CH.slice(p*8,p*8+8).forEach((c,i)=>{const y=190+i*33;if(i%2){X.fillStyle='#ffffff08';X.fillRect(84,y-21,792,31)}
+  CH.slice(p*8,p?CH.length:8).forEach((c,i)=>{const y=190+i*33;if(i%2){X.fillStyle='#ffffff08';X.fillRect(84,y-21,792,31)}
    X.fillStyle=c.c2;X.font='bold 15px system-ui,sans-serif';X.fillText(c.n,100,y,150);
    X.font='14px system-ui,sans-serif';X.fillStyle='#d2d8ef';X.fillText(c.sn,260,y,190);
    X.fillStyle='#3fc1d9';X.fillText(SUP[c.id]?SUP[c.id].n:'-',460,y,190);X.fillStyle='#f5c542';X.fillText(ULT[c.id]?ULT[c.id].n:'-',660,y,200)});
