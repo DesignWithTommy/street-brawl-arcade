@@ -1,5 +1,8 @@
 # Changelog
 
+## v103
+- K.O.: no more double body. The hit flash on the knockout blow was drawn as a second, non-ragdoll copy that spun its own way while the real body flew off; the flash now follows the ragdoll and the knocked-out body has no afterimages
+
 ## v102
 - Effects rebalanced: light hits no longer shake the screen, and heavy-hit shake, camera kick and zoom are smaller and settle faster
 - A hit fighter flashes white briefly instead of staying white for the whole hit-stop
