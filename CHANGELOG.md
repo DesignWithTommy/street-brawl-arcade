@@ -1,5 +1,8 @@
 # Changelog
 
+## v105
+- Instant Replay removed
+
 ## v104
 - Ghost copies: ultimates only
 - Changelog trimmed to TLDR

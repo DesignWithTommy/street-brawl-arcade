@@ -643,7 +643,7 @@ addEventListener('keydown',e=>{
  K[e.code]=1;
 });
 addEventListener('keyup',e=>K[e.code]=0);
-function lostFocus(){for(const k in K)K[k]=0;if(S==='fight'&&!NET.on&&!KC.play){pauseFrom='fight';pauseIdx=0;S='pause'}}
+function lostFocus(){for(const k in K)K[k]=0;if(S==='fight'&&!NET.on){pauseFrom='fight';pauseIdx=0;S='pause'}}
 addEventListener('blur',lostFocus);document.addEventListener('visibilitychange',()=>{if(document.hidden)lostFocus()});
 
 let mx=-1,my=-1,mClick=0,UI_HITS=[],OX=0;
@@ -736,7 +736,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15
 const STORY=[
@@ -905,7 +905,7 @@ function newRound(){
  if(mode!==3){TR.on=0;REC.play=0;REC.rec=0}
  P1=nf(CH[pick[0]],0,260,false);
  P2=nf(CH[pick[1]],1,700,bossMode);
- PJ=[];SP=[];EX=[];SL=[];DUST=[];PT=[];ST=[];DN=[];slo=0;kof=0;camZ=1;hs=0;FLASH=0;if(typeof KC!=='undefined')kcReset();VX.cut=null;VX.p.length=VX.ring.length=VX.slash.length=0;IMF.length=0;
+ PJ=[];SP=[];EX=[];SL=[];DUST=[];PT=[];ST=[];DN=[];slo=0;kof=0;camZ=1;hs=0;FLASH=0;VX.cut=null;VX.p.length=VX.ring.length=VX.slash.length=0;IMF.length=0;
  rt=mode===3||cfg.timer===0?Infinity:R(cfg.timer*60*(RULE()===5?2/3:1));
  {const ru=RULE();
   if(ru===1){P1.rg=P2.rg=100;P1.mt=P2.mt=100}
@@ -3505,7 +3505,7 @@ function hdFit(){
 }
 function draw(){
  hdFit();
- draw0();if(!['intro','fight','end','pause'].includes(S)&&!KC.play){X.save();X.font='bold 12px system-ui,sans-serif';X.textAlign='right';X.fillStyle='#ffffff66';X.fillText('v0.0'+String(CLOG[0][0]).replace(/\D/g,''),W-10,16);X.restore()}if(S==='intro'||S==='fight'||S==='end')drawMeme();else if(S!=='pause')MEME=null;drawKC();
+ draw0();if(!['intro','fight','end','pause'].includes(S)){X.save();X.font='bold 12px system-ui,sans-serif';X.textAlign='right';X.fillStyle='#ffffff66';X.fillText('v0.0'+String(CLOG[0][0]).replace(/\D/g,''),W-10,16);X.restore()}if(S==='intro'||S==='fight'||S==='end')drawMeme();else if(S!=='pause')MEME=null;
  if(OX>0){const sc=C.height/H,p=Math.ceil(OX*sc),g=Math.round(W*sc);X.save();X.setTransform(1,0,0,1,0,0);
   // smear the outer 6px of the game into the side margins (colour continues, no readable text), then dim
   const e=Math.max(2,Math.round(6*sc));X.drawImage(C,p,0,e,C.height,0,0,p,C.height);X.drawImage(C,p+g-e,0,e,C.height,p+g,0,C.width-p-g,C.height);
@@ -3666,7 +3666,7 @@ function VXtick(){
   if(hi){
    const bx=f.x,by=f.y-60*f.ch.z,vis=!(f.invT>0);
    // heal: green crosses float up whenever health goes back up
-   if(pv.hp!==undefined&&f.hp>pv.hp+1&&S==='fight'&&!KC.play){
+   if(pv.hp!==undefined&&f.hp>pv.hp+1&&S==='fight'){
     if(o.st==='hit'&&m&&m.steal)for(let i=0;i<10;i++){const t=VR();vxP(o.x+(f.x-o.x)*t,o.y-60+(VR()-.5)*30,(f.x-o.x)*.04,(VR()-.5),18,'#ef4444',3+VR()*3,'spark')}}
    // bounty: gold coins orbit the marked fighter
    if(f.markT>0&&vis&&fr%3===0){const a=fr*.15;vxP(bx+Math.cos(a)*34,by-50+Math.sin(a)*8,0,-.2,10,'#f5c542',3.5,'spark')}
@@ -3807,47 +3807,16 @@ function drawTrain(){
 }
 
 loadSave();
-// Instant replay kill cam: offline only, records sim snapshots and replays the KO in slow motion (render only, real state restored after)
-var KC={buf:[],n:120,hit:0,after:0,play:0,t:0,seq:[],cur:null};
-function kcReset(){KC.buf=[];KC.hit=0;KC.after=0;KC.play=0}
-function kcRec(){
- if(NET.on||mode===3||KC.play||KC.hit===2)return;
- if(S!=='fight'&&!KC.hit)return;
- KC.buf.push(rbSave());if(KC.buf.length>KC.n)KC.buf.shift();
- if(kof>0&&!KC.hit){KC.hit=1;KC.after=30;KC.ko=KC.buf.length-1}
- else if(KC.hit===1&&--KC.after<=0){KC.hit=2;kcStart()}
-}
-function kcStart(){
- const b=KC.buf,ko=b.length-31;if(b.length<40)return;
- KC.seq=[];for(let i=Math.max(0,ko-70);i<b.length;i++){const r=i<ko-35?2:i<=ko+8?4:2;for(let q=0;q<r;q++)KC.seq.push(i)}
- KC.cur=rbSave();KC.play=1;KC.t=0;VX.p.length=VX.ring.length=VX.slash.length=0;VX.cut=null;IMF.length=0;
-}
-function kcEnd(){if(!KC.play)return;KC.play=0;rbLoad(KC.cur);KC.cur=null;KC.buf=[];VX.p.length=VX.ring.length=VX.slash.length=0;VX.cut=null;IMF.length=0}
-function kcTick(){if(++KC.t>=KC.seq.length){kcEnd();return}rbLoad(KC.buf[KC.seq[KC.t]])}
-function drawKC(){
- if(!KC.play)return;
- const a=Math.min(1,KC.t/12,(KC.seq.length-KC.t)/12);
- X.save();X.fillStyle='#000';X.fillRect(0,0,W,48*a);X.fillRect(0,H-48*a,W,48*a);
- X.globalAlpha=a;X.fillStyle='rgba(120,160,255,.06)';X.fillRect(0,0,W,H);
- for(let y=(fr*2)%6;y<H;y+=6){X.fillStyle='rgba(0,0,0,.12)';X.fillRect(0,y,W,2)}
- X.font='34px Bangers,Impact,sans-serif';X.textAlign='left';X.lineWidth=6;X.strokeStyle='#000';X.strokeText('INSTANT REPLAY',22,36);X.fillStyle='#fff';X.fillText('INSTANT REPLAY',22,36);
- if((KC.t>>4)%2===0){X.fillStyle='#ef4444';X.beginPath();X.arc(W-70,24,8,0,7);X.fill();X.font='bold 16px monospace';X.fillText('REC',W-56,30)}
- X.font='bold 13px system-ui,sans-serif';X.textAlign='right';X.fillStyle='#cbd5e1';X.fillText('ENTER / ESC skip',W-20,H-18);
- X.fillStyle='#f5c542';X.fillRect(0,H-4,W*KC.t/KC.seq.length,4);
- X.restore();
-}
-addEventListener('keydown',e=>{if(KC.play&&(e.code==='Enter'||e.code==='Escape'||e.code==='Space')){e.preventDefault();e.stopImmediatePropagation();kcEnd()}},true);
-addEventListener('pointerdown',e=>{if(KC.play){e.stopImmediatePropagation();kcEnd()}},true);
 let last=0,acc=0;
 let LERR=0;
 function loop(t){
  if(!last)last=t;
  acc+=Math.min(50,t-last);last=t;
  try{
- while(acc>=16.67){if(KC.play)kcTick();else if(NET.on&&NET.live)netTick();else if(NET.on){slo=0;step()}else if(slo>0){slo--;if(slo%3===0){step();kcRec()}}else{step();kcRec()}acc-=16.67}
+ while(acc>=16.67){if(NET.on&&NET.live)netTick();else if(NET.on){slo=0;step()}else if(slo>0){slo--;if(slo%3===0)step()}else step();acc-=16.67}
  if(NET.on&&t-(NET.pT||0)>=1000){NET.pT=t;netSend({t:'ping',ts:performance.now()})}
  draw();if(LERR>0)LERR-=.02;
- }catch(e){console.error(e);acc=0;if(NET.on){try{netClose('Match error: '+(e.message||e))}catch(_){}}else if(++LERR>30){LERR=0;try{KC.play=0;goMenu()}catch(_){}}}
+ }catch(e){console.error(e);acc=0;if(NET.on){try{netClose('Match error: '+(e.message||e))}catch(_){}}else if(++LERR>30){LERR=0;try{goMenu()}catch(_){}}}
  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
