@@ -1,5 +1,9 @@
 # Changelog
 
+## v108
+- Tony: new monarch colours
+- Tony's bio reworded
+
 ## v107
 - Combo Challenge training mode
 - CPU demos, then you try
@@ -8,7 +12,7 @@
 
 ## v106
 - New fighter: Tony
-- Trans man, rushdown boxer
+- Rushdown boxer
 - Unlocked from the start
 
 ## v105
