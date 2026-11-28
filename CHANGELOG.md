@@ -1,5 +1,13 @@
 # Changelog
 
+## v102
+- Effects rebalanced: light hits no longer shake the screen, and heavy-hit shake, camera kick and zoom are smaller and settle faster
+- A hit fighter flashes white briefly instead of staying white for the whole hit-stop
+- Hit-stop is a little shorter; K.O. flash, zoom and slow-mo are softer and shorter
+- Fewer paint splats and floor stains, lighter afterimages, swing trails, landing dust and fighter auras
+- Supers get a quick dim and speed lines; the full banner cut-in is kept for ultimates, which also have fewer particles and slashes
+- HEAD +25% / LEGS -15% hit labels only show in Practice
+
 ## v101
 - Arcade is longer: 8 bouts instead of 5, with the rival in the 4th and the Kingpin last
 - New bouts: Back-Alley Brawl, Into the Pit and The Right Hand; the ladder screen shows all 8 stops

@@ -593,8 +593,8 @@ let ULTF=null,showCmb=false,FLASH=0;
 function goUlt(f){
  const u=ULT[f.ch.id];if(!u)return;
  f.mt=0;f.ng=240;f.mv={ya:-4,yb:-4,...u,ult:1};f.st='atk';f.t=0;f.hit=0;f.bossHits=0;f.k='S';f.v='ULT';f.cn=0;f.chain=[];
- f.fx=[u.n+'!',70];hs=Math.max(hs,32);aud.voice(f.ch.id,'ult');ULTF={n:u.n,c:f.ch.c2,l:56};
- aud.sfx('boom');aud.sfx('ctr');if(cfg.shake)shk=10;
+ f.fx=[u.n+'!',70];hs=Math.max(hs,28);aud.voice(f.ch.id,'ult');ULTF={n:u.n,c:f.ch.c2,l:56};
+ aud.sfx('boom');aud.sfx('ctr');if(cfg.shake)shk=7;
  addFx(f.x,f.y-60,f.ch.c2,140,'ring');addFx(f.x,f.y-60,'#fff',90,'ring');
 }
 
@@ -736,7 +736,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v101", "Arcade is longer: 8 bouts instead of 5, with the rival in the 4th and the Kingpin last", "New bouts: Back-Alley Brawl, Into the Pit and The Right Hand; the ladder screen shows all 8 stops", "The arenas rotate through the run, and the CPU difficulty ramps more gradually up to the same final boss"], ["v100", "Touch: flicking the stick twice now dashes (the stick was being treated as a keyboard, which never double-tap dashes)", "Touch and mouse: the Training menu has a BACK button", "Survival: your best run is saved when you restart or quit, not only when you lose; each bout rolls a new arena and is titled SURVIVAL: BOUT n", "Music 0% or Master 0% now also silences the vinyl crackle", "Starting Training or Combo Trials no longer resumes the last drill or recording playback", "Boss music stops when you leave the boss fight", "Playing as the Kingpin in Arcade: the last fight is the FINAL BOUT, not \"FINAL BOSS: THE KINGPIN\"", "Character select: up/down on the Kingpin no longer jumps to Rex", "Fixes to v98: a fighter ending a dash can't block one frame early, no K.O. voice line in practice, and the error guard only gives up on repeated errors"], ["v99", "Title screen: every fighter strikes their own signature pose instead of all throwing the same heavy punch", "Rex peek-a-boo guard that pops a jab, Danny holds the sparking clamp to the sky, Brutus flexes, Kira waves you in, Sensei stands in the crane", "Ember shows off the lit dynamite, Shade crouches with the blade out, Titan strikes the stiff-arm trophy pose, the Kingpin leans on his cane", "Tommy raises the knee in a Muay Thai guard, Skies toprocks, Will walls up behind his shield, Donna cocks a hip with the whip up", "Ghost floats, 40oz sways and takes a swig, Charcoal leans back and points the tongs at you"], ["v98", "Audit fixes: practice mode can no longer K.O. a fighter for good, and a long juggle no longer leaves the victim immune to air hits for the rest of the round", "Nothing lands on the K.O. screen, so a won round can't turn into a loss (Survival included); projectiles fly on harmlessly", "Launchers and throws on a platform stay on the platform", "Dash frames stop when you attack or get hit, so a backdash no longer resumes (or regains invincibility) after a move", "Only an idle fighter can block, both players block from this frame's input, and same-frame trades can end in a double K.O.", "No super, ultimate or rage cancels out of a throw clinch; armor and iron-body K.O.s get the full K.O. slow-mo", "A strike passing over a crouching fighter is a body hit, not a head hit; buffered presses keep the live stick and jump", "Glass Cannon rounds are now shorter, as promised", "Online: presses are no longer dropped while clocks sync, peer data is checked, mismatched builds are refused, stale room status and ping floods are gone, and an error closes the match instead of freezing the game", "Keys release and the fight pauses when the window loses focus; pause works during hit-stop", "Gamepad: can't drive the menu behind the online popup (B closes it), can cancel a key rebind, and B no longer skips the ladder screen by accident", "A corrupt settings save no longer skips the Kingpin unlock or the value checks; the kill cam stops recording after its replay"], ["v97", "Hits have weight: hit-stop, screen shake and the victim's rattle scale with the damage instead of two fixed tiers", "The camera kicks in the direction the hit travels and springs back; blocks get a small kick too", "Still arcade: knockback distances and combo timing are unchanged"], ["v96", "Real ragdoll KO: the loser's body is a jointed physics ragdoll (Verlet points and sticks) that whips off the hit, flops, crashes into the floor and skids", "New K.O. screen: a black slab slams across, K.O. punches in with overshoot, the winner's tag, the victory quote, then an R.I.P. line", "27 new R.I.P. captions: dark jokes plus jokes about how much of this game was made by AI", "More AI jokes in the round tips and hit memes"], ["v95", "KO sends the loser flying off the screen in a spinning ragdoll, limbs flailing, instead of a short knockdown", "Forward dash: a low lunge with the lead hand up and the rear arm pumping back, back leg driving off the toe", "Backdash: a hop back with the guard up and the front foot tucked", "Air dashes lean into the dash with the legs trailing, or tuck up when dashing backward", "Dash streak afterimages are fainter", "Shadow frames no longer freeze in place after the round ends"], ["v94", "Block bubble: a faint shield flares around the defender on each blocked hit and fades through blockstun; white on a perfect block, red when the guard is close to breaking", "High guard holds the gloves at the chin and temple; crouching guard drops the forearms to cover the body", "Blockstun keeps the guard up and braces the back foot as the defender slides back, instead of reusing the hit reaction"], ["v93", "Grabs: both fists lock onto the collar, then heave forward or swing the body back over the shoulder on a back throw", "Grabbed fighters get pulled onto their toes, back foot dragging, both hands prying at the grabber's wrists", "Thrown and launched fighters tip back instead of cartwheeling: arms fling up, knees tuck, then arms reach back to slap the floor", "Landing settles onto the back with one knee up; getting up rocks through a kneel with a hand pushing off the floor", "Shadows stay on the floor and shrink with height instead of floating under airborne fighters", "Thrown bodies leave faint shadow frames instead of bright copies; grabs leave none", "Brutus's shoulder strap follows the torso lean"], ["v92", "Jump punches angle down at the opponent instead of punching level", "Flying kicks angle down with the other leg tucked under", "Sweeps drop low, lean over the leg, and plant a hand on the floor"], ["v91", "Hit reactions match where the hit lands: head hits whip the head back with arms flung, body hits double the fighter over clutching the gut, leg hits buckle the knees with arms out for balance"], ["v90", "Kicks look like kicks: the foot leaves the floor, the knee chambers up, the leg snaps out to the target, then re-chambers and steps back down", "The kicking leg is drawn in front of the body so high kicks no longer vanish behind the torso", "Low kicks never dip below the floor"], ["v89", "Hits make a small pop right at the point of contact instead of big circles and spark sprites", "The fist or foot that lands catches fire for a moment (longer on heavy hits and counters)", "Parry, guard break and other event rings are now small bursts, no circles", "Fewer, shorter hit streaks from the contact point"], ["v88", "Body-part hit zones: head hits do +25% damage, body hits normal, leg hits -15% (HEAD/LEGS callout on hit)", "Training hitbox viewer (key 0) shows the head, body and leg hurtboxes and the strike height of each attack", "Removed the punch/kick motion arc that showed how far an attack reaches"], ["v87", "Punches look like punches: fist starts at the chin guard, cocks back on heavies, snaps out to a fully straight arm with the shoulder driving forward, then returns to the guard", "Rear hand stays home at the chin during punches", "Boxing gloves sit on the hand: cuff at the wrist, padded fist past it, lined up with the forearm; Rex wears both gloves", "Removed the big expanding circles on hits and the circles around fighters during counter, armor and boss moves"], ["v86", "Held props (bottle, dynamite, parcel, spray can, shield, cane, gloves) follow the real hand in every pose instead of floating at a fixed spot", "Thrown props leave the hand on release and come back only once the projectile is gone (40oz bottle, Ember dynamite, Kira parcel, Charcoal's coal)"], ["v85", "Natural fighting stance: both knees bend forward, guard hands up at the chin with elbows tucked (boxing stance)", "Punches and kicks lunge the hips forward with the back foot planted instead of stretching the arm or leg", "Limbs never stretch past their real length (projectile pushes, uppercuts, blockstun)", "Runner's arm swing: hand forward, elbow driven back", "Elbows bend downward on punches, blocks and victory flex", "Swing arcs removed; strikes leave faint shadow frames instead"], ["v84", "Fix: fighters could sink below the floor after a wall bounce near the ground", "Fix: Restart Match in Survival restarts the whole run (no free full heal)", "Fix: Esc on character select goes back to the Training menu from Training, Combo Trials and Survival", "Combo Trials text moved down so it no longer overlaps the combo counter", "Audit: 256 CPU matchups, rollback replay and every mode checked with no errors"], ["v83", "Knees and elbows really bend: two-part limbs fold when crouching, jumping and guarding, and straighten on full punches and kicks", "Smoother jump legs, proper legs during air attacks, knocked-down legs lie flat", "Hit shake only during hit-stop instead of the whole hitstun", "Arcade stage screen never shows a knocked-out fighter or an empty quote box", "Version number (v0.083) shown at the top of every menu"], ["v82", "Training is now a tabbed menu: Training, Combo Trials, Survival", "Combo Trials: 12 saved challenges from a 3-hit combo up to 25 hits, air and wall juggles, damage combos", "Survival: one life against endless random CPUs, one round each, heal 30% per win, best run saved", "UI audit: joke toasts no longer cover menus and buttons", "Title outlines no longer spike; overhead callouts are outlined and no longer overlap", "Frame-advantage popups only in training", "Softer screen flashes (supers, ultimates, big hits); low-health bar pulses instead of strobing", "Floor stains fade out; K.O. text gets a dark band; combo trial list aligned"], ["v81", "Story doubled to 32 chapters: the Kingpin escapes at Chapter 16, a second act against the Board, and a final crown rematch", "Red health: 40% of each hit can heal back after 2s without being hit", "Air tech: press Grab once launched hitstun ends; mashing early locks you out for 40 frames", "Combo breaker: S+G during a 3+ hit combo, costs 50 meter (free in training)", "Training hitbox viewer (key 0)", "Super defence scaling: hits after a super/ultimate in the same combo do 70%", "Hard knockdowns: supers, ultimates and big launchers can't be ground-teched (50f down)", "Tech roll: hold left/right while teching on landing to roll", "DI: hold up/down/away while launched to change your trajectory", "Training: - freeze, = frame step, [ save state, ] load state", "In-game CHANGELOG screen on the main menu", "Air combos: juggle points (20 per combo; light 1, heavy 2, special 3, supers free) replace the 5-hit air cap", "Air hits float the opponent and hang you in the air; juggle gravity gets heavier as the combo grows", "Air jump-cancel: press up on hit in the air to chase the juggle (once per jump)", "Juggles hang longer, and longer still near the wall (wall juggles)", "Long-combo damage decay so 25–30 hit combos land 30–50%, not a kill", "Removed the green heal rings", "Frame data HUD names the move in startup/active/recovery", "Fix: moves stuck in recovery after landing a hit"], ["v80", "Story expanded to 16 chapters; roster unlocks through story mode (5 starters)"], ["v79", "Charcoal recoloured green with gold accents"], ["v78", "Balance pass: Tommy grab 16→13, Forgotten 150f, Blackout stun 18f, HP retune (CPU win rates 46–55%)"], ["v77", "Slow-motion instant replay kill cam after every KO (offline, skippable)"], ["v76", "Audit fixes: netplay determinism for samples and hit text, rollback no longer replays hit sounds or sprites, sprites follow camera, supers on platforms, round reset clears effects"], ["v75", "Hit sprites fade to soft glows, never square boxes"], ["v74", "Kenney CC0 hit/UI sounds, jingles and particle sprites; Bangers title font (credited)"], ["v73", "Super cut-ins, visuals and sounds for every new mechanic"], ["v72", "Audit fixes (Ghost invisibility, training resets, CPU supers, honest move list, low slides) and rebalance"], ["v71", "Balance pass from CPU sims; combos and fighter text match the new moves"], ["v70", "Every super and ultimate has its own mechanic: heal, bounty, armor, confuse, blackout, quake, slow, burn, grapple, invisibility, lifesteal, vortex"], ["v69", "Backstory moves for Skies, Donna, Ghost, 40oz and Charcoal; move-list text matches the new specials"], ["v68", "Backstory moves for Ember, Titan, Kingpin and Tommy"], ["v67", "Backstory moves for Rex, Danny, Brutus, Kira and Sensei"], ["v66", "Shift dashes (keyboard double-tap removed); How to Play updated"], ["v65", "Kick lean, two-hand projectile push, victory pose, flat waistband"], ["v64", "Run cycle, guard stance, jump tuck, hit recoil, grabbed and KO poses"], ["v63", "Hips so legs join the body"], ["v62", "Wider stance; back knee no longer bends forward"], ["v61", "Far arm from the rear shoulder behind the torso; legs in a front/back stance"], ["v60", "One input tracker in training, arrows and buttons only"], ["v59", "Clean text (no fake-bold Impact, kerning on), labels fit their boxes, aura particles in front of every fighter, ladder layout fix"], ["v58", "Outfit detail pass: torso shading, vests, belts, badges, aprons, sashes"], ["v57", "Every fighter gets their own body colours"], ["v56", "How to Play split into 8 short tabs that fit on one screen"], ["v55", "game-icons.net touch icons; plain-language combo key tab"], ["v54", "Special, super and ultimate are distinct for every fighter; bigger touch icons, no outline"], ["v53", "Touch buttons with dark outlines and filled icons"], ["v52", "Line-art icons on touch buttons; buttons more transparent"], ["v51", "Touch buttons: two big attack buttons, smaller icon buttons in a thumb arc"], ["v50", "Wide phone screens keep the game's shape; sides extended instead of stretched"], ["v49", "Fill the whole phone screen; auto fullscreen + landscape on first tap"], ["v48", "Tap to advance story and other button-less screens"], ["v47", "Any connected controller drives P1 (fixes ghost pad in slot 0 stealing input)"], ["v46", "How to Play shows touch controls on phones"], ["v45", "Touch controls for phones (floating joystick + action buttons)"], ["v44", "Super/Ult/Rage keys never fall back to attacks; double-tap down drops through platforms"], ["v42", "One-key Super (U), Ultimate (O), Rage (Space)"], ["v41", "Removed local Versus mode and P2 keyboard controls"], ["v40", "Clear controls table in How to Play"], ["v39", "Story props in every fighter's hand + story-matched projectiles"], ["v38", "Charcoal ultimate is now Jerk Pit Eruption (marching fire geysers)"], ["v37", "Charcoal ultimate reworked into smoke-teleport 7-hit flurry; game served directly at index.html, old links redirect to latest"], ["v36", "Updated How to Play (meter tab, full roster, super/ult/rage keys)"], ["v35", "Subtler auras"], ["v34", "Distinct per-fighter auras, Rex uppercut ult, Ember fire-pillar Inferno, Titan ground-smash Final Drive"], ["v33", "First tracked release; Pages launcher and README"]];let clogY=0;
+const CLOG=[["v102", "Effects rebalanced: light hits no longer shake the screen, and heavy-hit shake, camera kick and zoom are smaller and settle faster", "A hit fighter flashes white briefly instead of staying white for the whole hit-stop", "Hit-stop is a little shorter; K.O. flash, zoom and slow-mo are softer and shorter", "Fewer paint splats and floor stains, lighter afterimages, swing trails, landing dust and fighter auras", "Supers get a quick dim and speed lines; the full banner cut-in is kept for ultimates, which also have fewer particles and slashes", "HEAD +25% / LEGS -15% hit labels only show in Practice"], ["v101", "Arcade is longer: 8 bouts instead of 5, with the rival in the 4th and the Kingpin last", "New bouts: Back-Alley Brawl, Into the Pit and The Right Hand; the ladder screen shows all 8 stops", "The arenas rotate through the run, and the CPU difficulty ramps more gradually up to the same final boss"], ["v100", "Touch: flicking the stick twice now dashes (the stick was being treated as a keyboard, which never double-tap dashes)", "Touch and mouse: the Training menu has a BACK button", "Survival: your best run is saved when you restart or quit, not only when you lose; each bout rolls a new arena and is titled SURVIVAL: BOUT n", "Music 0% or Master 0% now also silences the vinyl crackle", "Starting Training or Combo Trials no longer resumes the last drill or recording playback", "Boss music stops when you leave the boss fight", "Playing as the Kingpin in Arcade: the last fight is the FINAL BOUT, not \"FINAL BOSS: THE KINGPIN\"", "Character select: up/down on the Kingpin no longer jumps to Rex", "Fixes to v98: a fighter ending a dash can't block one frame early, no K.O. voice line in practice, and the error guard only gives up on repeated errors"], ["v99", "Title screen: every fighter strikes their own signature pose instead of all throwing the same heavy punch", "Rex peek-a-boo guard that pops a jab, Danny holds the sparking clamp to the sky, Brutus flexes, Kira waves you in, Sensei stands in the crane", "Ember shows off the lit dynamite, Shade crouches with the blade out, Titan strikes the stiff-arm trophy pose, the Kingpin leans on his cane", "Tommy raises the knee in a Muay Thai guard, Skies toprocks, Will walls up behind his shield, Donna cocks a hip with the whip up", "Ghost floats, 40oz sways and takes a swig, Charcoal leans back and points the tongs at you"], ["v98", "Audit fixes: practice mode can no longer K.O. a fighter for good, and a long juggle no longer leaves the victim immune to air hits for the rest of the round", "Nothing lands on the K.O. screen, so a won round can't turn into a loss (Survival included); projectiles fly on harmlessly", "Launchers and throws on a platform stay on the platform", "Dash frames stop when you attack or get hit, so a backdash no longer resumes (or regains invincibility) after a move", "Only an idle fighter can block, both players block from this frame's input, and same-frame trades can end in a double K.O.", "No super, ultimate or rage cancels out of a throw clinch; armor and iron-body K.O.s get the full K.O. slow-mo", "A strike passing over a crouching fighter is a body hit, not a head hit; buffered presses keep the live stick and jump", "Glass Cannon rounds are now shorter, as promised", "Online: presses are no longer dropped while clocks sync, peer data is checked, mismatched builds are refused, stale room status and ping floods are gone, and an error closes the match instead of freezing the game", "Keys release and the fight pauses when the window loses focus; pause works during hit-stop", "Gamepad: can't drive the menu behind the online popup (B closes it), can cancel a key rebind, and B no longer skips the ladder screen by accident", "A corrupt settings save no longer skips the Kingpin unlock or the value checks; the kill cam stops recording after its replay"], ["v97", "Hits have weight: hit-stop, screen shake and the victim's rattle scale with the damage instead of two fixed tiers", "The camera kicks in the direction the hit travels and springs back; blocks get a small kick too", "Still arcade: knockback distances and combo timing are unchanged"], ["v96", "Real ragdoll KO: the loser's body is a jointed physics ragdoll (Verlet points and sticks) that whips off the hit, flops, crashes into the floor and skids", "New K.O. screen: a black slab slams across, K.O. punches in with overshoot, the winner's tag, the victory quote, then an R.I.P. line", "27 new R.I.P. captions: dark jokes plus jokes about how much of this game was made by AI", "More AI jokes in the round tips and hit memes"], ["v95", "KO sends the loser flying off the screen in a spinning ragdoll, limbs flailing, instead of a short knockdown", "Forward dash: a low lunge with the lead hand up and the rear arm pumping back, back leg driving off the toe", "Backdash: a hop back with the guard up and the front foot tucked", "Air dashes lean into the dash with the legs trailing, or tuck up when dashing backward", "Dash streak afterimages are fainter", "Shadow frames no longer freeze in place after the round ends"], ["v94", "Block bubble: a faint shield flares around the defender on each blocked hit and fades through blockstun; white on a perfect block, red when the guard is close to breaking", "High guard holds the gloves at the chin and temple; crouching guard drops the forearms to cover the body", "Blockstun keeps the guard up and braces the back foot as the defender slides back, instead of reusing the hit reaction"], ["v93", "Grabs: both fists lock onto the collar, then heave forward or swing the body back over the shoulder on a back throw", "Grabbed fighters get pulled onto their toes, back foot dragging, both hands prying at the grabber's wrists", "Thrown and launched fighters tip back instead of cartwheeling: arms fling up, knees tuck, then arms reach back to slap the floor", "Landing settles onto the back with one knee up; getting up rocks through a kneel with a hand pushing off the floor", "Shadows stay on the floor and shrink with height instead of floating under airborne fighters", "Thrown bodies leave faint shadow frames instead of bright copies; grabs leave none", "Brutus's shoulder strap follows the torso lean"], ["v92", "Jump punches angle down at the opponent instead of punching level", "Flying kicks angle down with the other leg tucked under", "Sweeps drop low, lean over the leg, and plant a hand on the floor"], ["v91", "Hit reactions match where the hit lands: head hits whip the head back with arms flung, body hits double the fighter over clutching the gut, leg hits buckle the knees with arms out for balance"], ["v90", "Kicks look like kicks: the foot leaves the floor, the knee chambers up, the leg snaps out to the target, then re-chambers and steps back down", "The kicking leg is drawn in front of the body so high kicks no longer vanish behind the torso", "Low kicks never dip below the floor"], ["v89", "Hits make a small pop right at the point of contact instead of big circles and spark sprites", "The fist or foot that lands catches fire for a moment (longer on heavy hits and counters)", "Parry, guard break and other event rings are now small bursts, no circles", "Fewer, shorter hit streaks from the contact point"], ["v88", "Body-part hit zones: head hits do +25% damage, body hits normal, leg hits -15% (HEAD/LEGS callout on hit)", "Training hitbox viewer (key 0) shows the head, body and leg hurtboxes and the strike height of each attack", "Removed the punch/kick motion arc that showed how far an attack reaches"], ["v87", "Punches look like punches: fist starts at the chin guard, cocks back on heavies, snaps out to a fully straight arm with the shoulder driving forward, then returns to the guard", "Rear hand stays home at the chin during punches", "Boxing gloves sit on the hand: cuff at the wrist, padded fist past it, lined up with the forearm; Rex wears both gloves", "Removed the big expanding circles on hits and the circles around fighters during counter, armor and boss moves"], ["v86", "Held props (bottle, dynamite, parcel, spray can, shield, cane, gloves) follow the real hand in every pose instead of floating at a fixed spot", "Thrown props leave the hand on release and come back only once the projectile is gone (40oz bottle, Ember dynamite, Kira parcel, Charcoal's coal)"], ["v85", "Natural fighting stance: both knees bend forward, guard hands up at the chin with elbows tucked (boxing stance)", "Punches and kicks lunge the hips forward with the back foot planted instead of stretching the arm or leg", "Limbs never stretch past their real length (projectile pushes, uppercuts, blockstun)", "Runner's arm swing: hand forward, elbow driven back", "Elbows bend downward on punches, blocks and victory flex", "Swing arcs removed; strikes leave faint shadow frames instead"], ["v84", "Fix: fighters could sink below the floor after a wall bounce near the ground", "Fix: Restart Match in Survival restarts the whole run (no free full heal)", "Fix: Esc on character select goes back to the Training menu from Training, Combo Trials and Survival", "Combo Trials text moved down so it no longer overlaps the combo counter", "Audit: 256 CPU matchups, rollback replay and every mode checked with no errors"], ["v83", "Knees and elbows really bend: two-part limbs fold when crouching, jumping and guarding, and straighten on full punches and kicks", "Smoother jump legs, proper legs during air attacks, knocked-down legs lie flat", "Hit shake only during hit-stop instead of the whole hitstun", "Arcade stage screen never shows a knocked-out fighter or an empty quote box", "Version number (v0.083) shown at the top of every menu"], ["v82", "Training is now a tabbed menu: Training, Combo Trials, Survival", "Combo Trials: 12 saved challenges from a 3-hit combo up to 25 hits, air and wall juggles, damage combos", "Survival: one life against endless random CPUs, one round each, heal 30% per win, best run saved", "UI audit: joke toasts no longer cover menus and buttons", "Title outlines no longer spike; overhead callouts are outlined and no longer overlap", "Frame-advantage popups only in training", "Softer screen flashes (supers, ultimates, big hits); low-health bar pulses instead of strobing", "Floor stains fade out; K.O. text gets a dark band; combo trial list aligned"], ["v81", "Story doubled to 32 chapters: the Kingpin escapes at Chapter 16, a second act against the Board, and a final crown rematch", "Red health: 40% of each hit can heal back after 2s without being hit", "Air tech: press Grab once launched hitstun ends; mashing early locks you out for 40 frames", "Combo breaker: S+G during a 3+ hit combo, costs 50 meter (free in training)", "Training hitbox viewer (key 0)", "Super defence scaling: hits after a super/ultimate in the same combo do 70%", "Hard knockdowns: supers, ultimates and big launchers can't be ground-teched (50f down)", "Tech roll: hold left/right while teching on landing to roll", "DI: hold up/down/away while launched to change your trajectory", "Training: - freeze, = frame step, [ save state, ] load state", "In-game CHANGELOG screen on the main menu", "Air combos: juggle points (20 per combo; light 1, heavy 2, special 3, supers free) replace the 5-hit air cap", "Air hits float the opponent and hang you in the air; juggle gravity gets heavier as the combo grows", "Air jump-cancel: press up on hit in the air to chase the juggle (once per jump)", "Juggles hang longer, and longer still near the wall (wall juggles)", "Long-combo damage decay so 25–30 hit combos land 30–50%, not a kill", "Removed the green heal rings", "Frame data HUD names the move in startup/active/recovery", "Fix: moves stuck in recovery after landing a hit"], ["v80", "Story expanded to 16 chapters; roster unlocks through story mode (5 starters)"], ["v79", "Charcoal recoloured green with gold accents"], ["v78", "Balance pass: Tommy grab 16→13, Forgotten 150f, Blackout stun 18f, HP retune (CPU win rates 46–55%)"], ["v77", "Slow-motion instant replay kill cam after every KO (offline, skippable)"], ["v76", "Audit fixes: netplay determinism for samples and hit text, rollback no longer replays hit sounds or sprites, sprites follow camera, supers on platforms, round reset clears effects"], ["v75", "Hit sprites fade to soft glows, never square boxes"], ["v74", "Kenney CC0 hit/UI sounds, jingles and particle sprites; Bangers title font (credited)"], ["v73", "Super cut-ins, visuals and sounds for every new mechanic"], ["v72", "Audit fixes (Ghost invisibility, training resets, CPU supers, honest move list, low slides) and rebalance"], ["v71", "Balance pass from CPU sims; combos and fighter text match the new moves"], ["v70", "Every super and ultimate has its own mechanic: heal, bounty, armor, confuse, blackout, quake, slow, burn, grapple, invisibility, lifesteal, vortex"], ["v69", "Backstory moves for Skies, Donna, Ghost, 40oz and Charcoal; move-list text matches the new specials"], ["v68", "Backstory moves for Ember, Titan, Kingpin and Tommy"], ["v67", "Backstory moves for Rex, Danny, Brutus, Kira and Sensei"], ["v66", "Shift dashes (keyboard double-tap removed); How to Play updated"], ["v65", "Kick lean, two-hand projectile push, victory pose, flat waistband"], ["v64", "Run cycle, guard stance, jump tuck, hit recoil, grabbed and KO poses"], ["v63", "Hips so legs join the body"], ["v62", "Wider stance; back knee no longer bends forward"], ["v61", "Far arm from the rear shoulder behind the torso; legs in a front/back stance"], ["v60", "One input tracker in training, arrows and buttons only"], ["v59", "Clean text (no fake-bold Impact, kerning on), labels fit their boxes, aura particles in front of every fighter, ladder layout fix"], ["v58", "Outfit detail pass: torso shading, vests, belts, badges, aprons, sashes"], ["v57", "Every fighter gets their own body colours"], ["v56", "How to Play split into 8 short tabs that fit on one screen"], ["v55", "game-icons.net touch icons; plain-language combo key tab"], ["v54", "Special, super and ultimate are distinct for every fighter; bigger touch icons, no outline"], ["v53", "Touch buttons with dark outlines and filled icons"], ["v52", "Line-art icons on touch buttons; buttons more transparent"], ["v51", "Touch buttons: two big attack buttons, smaller icon buttons in a thumb arc"], ["v50", "Wide phone screens keep the game's shape; sides extended instead of stretched"], ["v49", "Fill the whole phone screen; auto fullscreen + landscape on first tap"], ["v48", "Tap to advance story and other button-less screens"], ["v47", "Any connected controller drives P1 (fixes ghost pad in slot 0 stealing input)"], ["v46", "How to Play shows touch controls on phones"], ["v45", "Touch controls for phones (floating joystick + action buttons)"], ["v44", "Super/Ult/Rage keys never fall back to attacks; double-tap down drops through platforms"], ["v42", "One-key Super (U), Ultimate (O), Rage (Space)"], ["v41", "Removed local Versus mode and P2 keyboard controls"], ["v40", "Clear controls table in How to Play"], ["v39", "Story props in every fighter's hand + story-matched projectiles"], ["v38", "Charcoal ultimate is now Jerk Pit Eruption (marching fire geysers)"], ["v37", "Charcoal ultimate reworked into smoke-teleport 7-hit flurry; game served directly at index.html, old links redirect to latest"], ["v36", "Updated How to Play (meter tab, full roster, super/ult/rage keys)"], ["v35", "Subtler auras"], ["v34", "Distinct per-fighter auras, Rex uppercut ult, Ember fire-pillar Inferno, Titan ground-smash Final Drive"], ["v33", "First tracked release; Pages launcher and README"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15
 const STORY=[
@@ -849,8 +849,8 @@ const addSlash=(f,m)=>{
 };
 
 function splat(v,n,col){if(cfg.vfx===0)return;if(cfg.vfx===1)n=Math.ceil(n/2);for(let i=0;i<n;i++){const a=VR()*6.28,q=2+VR()*7;PT.push({x:v.x,y:v.y-50*v.ch.z,vx:Math.cos(a)*q,vy:Math.sin(a)*q-3,r:2+VR()*3.5,c:col,l:90,f:VR()*50})}}
-function updPT(){for(const p of PT){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.l--;if(p.y>=G+p.f&&p.vy>0){p.l=0;if(ST.length<90)ST.push({x:p.x,y:G+p.f,r:p.r*2,c:p.c,l:420})}}PT=PT.filter(p=>p.l>0)}
-function drawStains(){X.save();for(const t of ST){if(t.l===undefined)t.l=420;t.l--;X.globalAlpha=.4*Math.min(1,t.l/90);X.fillStyle=t.c;X.beginPath();X.ellipse(t.x,t.y,t.r,t.r*.3,0,0,7);X.fill()}X.restore();if(ST.some(t=>t.l<=0))ST=ST.filter(t=>t.l>0)}
+function updPT(){for(const p of PT){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.l--;if(p.y>=G+p.f&&p.vy>0){p.l=0;if(ST.length<40)ST.push({x:p.x,y:G+p.f,r:p.r*2,c:p.c,l:300})}}PT=PT.filter(p=>p.l>0)}
+function drawStains(){X.save();for(const t of ST){if(t.l===undefined)t.l=420;t.l--;X.globalAlpha=.3*Math.min(1,t.l/90);X.fillStyle=t.c;X.beginPath();X.ellipse(t.x,t.y,t.r,t.r*.3,0,0,7);X.fill()}X.restore();if(ST.some(t=>t.l<=0))ST=ST.filter(t=>t.l>0)}
 function drawPT(){for(const q of PT){X.fillStyle=q.c;X.beginPath();X.arc(q.x,q.y,q.r,0,7);X.fill()}}
 function buildArcadeLadder(p1Idx){
  const pool=ROSTER.filter(i=>i!==p1Idx);
@@ -1371,7 +1371,7 @@ function go(f,k,c,i){
  }
 }
 
-function koSet(v,fc){if(mode===3){v.hp=1;return 0}v.st='ko';v.mv=null;v.lz=1;v.vy=-12;v.vx=fc*18;v.koFly=1;camZ=1.08;slo=70;kof=10;aud.sfx('ko');return 1}
+function koSet(v,fc){if(mode===3){v.hp=1;return 0}v.st='ko';v.mv=null;v.lz=1;v.vy=-12;v.vx=fc*18;v.koFly=1;camZ=1.05;slo=54;kof=6;aud.sfx('ko');return 1}
 function take(a,v,dm,st,kx,ky,fc){
  if(S==='end'){TKM=null;return} // result is decided: nothing lands on the K.O. screen
  kx=+kx||0;ky=+ky||0;fc=fc||1;dm=+dm||0;st=+st||12;
@@ -1397,14 +1397,14 @@ function take(a,v,dm,st,kx,ky,fc){
  if(tg){a.vx+=fc*.8}else if(Math.abs(a.x-v.x)<140&&a.y>=floorOf(a)-3)a.vx-=fc*(scaled>9?1.6:.9);
  if(v.lz&&v.li){const dr=((v.li.r?1:0)-(v.li.l?1:0))*fc;if(dr<0)v.vx*=.8;else if(dr>0)v.vx*=1.1}
  v.sq=scaled>9?1:.6;a.imp=scaled>9?7:4;
- addFx(v.x,v.y-60*v.ch.z,'#ffffff',scaled>9?48:30,'burst');
+ if(scaled>9)addFx(v.x,v.y-60*v.ch.z,'#ffffff',40,'burst');
  v.sp=-.18-Math.random()*.12;
- hs=Math.max(hs,Math.min(13,4+R(scaled*.55)));v.hsk=Math.min(6,2+scaled*.3);
- camK=fc*Math.min(12,2+scaled*.65); // camera kicks the way the hit travels, then springs back
- if(cfg.shake)shk=Math.max(shk,Math.min(11,1.5+scaled*.55));
- if(cfg.vfx>0)camZ=Math.max(camZ,scaled>9?1.032:1.012);
+ hs=Math.max(hs,Math.min(10,3+R(scaled*.4)));v.hsk=Math.min(4,1+scaled*.2);
+ camK=fc*Math.min(5,scaled*.35); // camera nudges the way the hit travels, then springs back
+ if(cfg.shake&&scaled>=8)shk=Math.max(shk,Math.min(7,scaled*.4)); // only heavier hits shake the screen
+ if(cfg.vfx>0&&scaled>9)camZ=Math.max(camZ,1.015);
  spark(v,a.ch.c2||a.ch.c,scaled>9?4:2);
- addDust(v.x,v.y,fc*2,a.ch.c2+'55',scaled>9?4:2);splat(v,scaled>9?14:7,v.ch.c2||v.ch.c);
+ addDust(v.x,v.y,fc*2,a.ch.c2+'55',scaled>9?3:2);splat(v,scaled>9?7:3,v.ch.c2||v.ch.c);
  if(a.ch.id==='volt')aud.sfx('elec');
  else if(a.ch.id==='ember')aud.sfx('fire');
  else if(a.ch.id==='titan')aud.sfx('metal');
@@ -1416,11 +1416,11 @@ function take(a,v,dm,st,kx,ky,fc){
 
 function detonateFire(p){
  const m=p.m,f=p.o,v=f===P1?P2:P1;
- addFx(p.x,Math.min(G,p.y),m.flash?'#ffffff':m.elec?'#00e5ff':m.smk?'#9ca3af':'#ff6a00',m.br||86,m.smk?'smoke':m.flash||m.elec?'ring':'fire');if(m.flash&&cfg.vfx>0)FLASH=14;
+ addFx(p.x,Math.min(G,p.y),m.flash?'#ffffff':m.elec?'#00e5ff':m.smk?'#9ca3af':'#ff6a00',m.br||86,m.smk?'smoke':m.flash||m.elec?'ring':'fire');if(m.flash&&cfg.vfx>0)FLASH=10;
  aud.sfx('boom');
  if(cfg.shake)shk=Math.max(shk,m.quake?16:7);
  if(m.pil)for(let q=1;q<5;q++)addFx(p.x,G-q*42,q%2?'#ffdd33':'#ff6a00',70-q*8,'fire');
- if(m.quake){addFx(p.x,G,'#5dade2',140,'ring');for(let q=-3;q<=3;q++)if(q)addDust(p.x+q*40,G,q,'#9ab4cc99',6);if(cfg.vfx>0)FLASH=8}
+ if(m.quake){addFx(p.x,G,'#5dade2',140,'ring');for(let q=-3;q<=3;q++)if(q)addDust(p.x+q*40,G,q,'#9ab4cc99',6);if(cfg.vfx>0)FLASH=5}
  const dist=Math.hypot(v.x-p.x,(v.y-50)-p.y);
  if(dist<(m.br||72)){
   const fc=v.x>=p.x?1:-1;
@@ -1465,7 +1465,7 @@ function connect(f,o,m,fc,py){
  if(o.st==='atk'&&d&&d.ult&&o.t<=d.s+2)return 0; // ultimate startup invulnerability
  if(o.st==='idle'&&o.ds>3&&o.ld===-o.face&&o.y>=floorOf(o)&&m.t!=='grab')return 0; // backdash invulnerability
  if(m.t!=='grab'&&o.y>=floorOf(o)&&(o.st==='idle'||(o.st==='hit'&&o.bst))&&fr-(o.fwT??-99)<=parWin()){
-  o.fwT=-99;o.st='idle';o.bst=0;o.mv=null;o.fx=['PARRY!',45];hs=14;
+  o.fwT=-99;o.st='idle';o.bst=0;o.mv=null;o.fx=['PARRY!',45];hs=11;
   addFx(o.x+o.face*20,o.y-60,'#7ee8fa',70,'ring');aud.sfx('ctr');
   if(f.st==='atk'&&m.t!=='proj'&&m.t!=='burst'){f.st='hit';f.mv=null;f.bst=0;f.stun=18;f.vx=-fc*2.5;f.lz=0}
   o.rg=Math.min(100,(o.rg||0)+8);mstC(o,'parry');ev('parry',{o});
@@ -1501,7 +1501,7 @@ function connect(f,o,m,fc,py){
   if(!pb&&RULE()!==5)o.hp=Math.max(1,o.hp-Math.max(1,R(m.d*.15*cfg.dmgScale)));
   o.fx=[pb?'PERFECT!':'BLOCK!',pb?30:18];
   if(pb){o.bkT=-99;addFx(o.x+o.face*16,o.y-60,'#fff',40,'ring');aud.sfx('ok');o.rg=Math.min(100,(o.rg||0)+4)}
-  hs=4;camK=fc*(m.d>=10?4:2);spark(o,'#9cf',2);aud.sfx('blk');
+  hs=4;camK=m.d>=10?fc*2:0;spark(o,'#9cf',2);aud.sfx('blk');
   const wall=o.x<=34||o.x>=W-34;
   if(f.st==='atk'&&m.t!=='proj'&&m.t!=='burst')f.vx=-fc*(wall?4:1.5);
   const adv=recFD(f,o,m,bsn,pb?'PERFECT':'BLOCK',1);
@@ -1533,9 +1533,9 @@ function connect(f,o,m,fc,py){
  const hst=m.h+(ctr===1?8:ctr===2?4:0),zn=hitZone(o,py!=null?py:strikeY(f,m)),zk=zn?ZONE[zn].k:1;
  o.hz=zn;
  take(f,o,dm*zk*(ctr===1?1.2:ctr===2?1.1:1),hst,m.kx*(ctr===1?1.2:1),m.ky+(ctr===1&&m.ky<0?-2:0),fc);
- if(ctr===1){o.fx=['COUNTER!',40];addFx(o.x,o.y-60,'#ff3355',60,'ring');hs=Math.max(hs,10)}
+ if(ctr===1){o.fx=['COUNTER!',40];addFx(o.x,o.y-60,'#ff3355',50,'ring');hs=Math.max(hs,8)}
  else if(ctr===2)o.fx=['PUNISH!',40];
- else if(zn&&ZONE[zn].t)o.fx=[ZONE[zn].t,30];
+ else if(zn&&ZONE[zn].t&&mode===3)o.fx=[ZONE[zn].t,30]; // head/legs labels are a practice-mode teaching aid
  if(f.st==='atk'&&f.mv===m&&(m.k==='p'||m.k==='k'||m.k==='b')&&m.t!=='proj'&&m.t!=='grab'){f.fireAt=fr;f.fireD=m.d>=9||ctr?20:12}
  recFD(f,o,m,hst,ctr===1?'COUNTER':ctr===2?'PUNISH':'HIT',sc);
  if(f===P1){mstC(P1,'hits');if(ctr===1)mstC(P1,'counters');if(ctr===2)mstC(P1,'punishes');if(air0)mstC(P1,'aaHits')}
@@ -1642,7 +1642,7 @@ function upd(f,o,i){
    if(m.markFoe){o.markT=m.markFoe;aud.sfx('metal');o.fx=['BOUNTY!',50];addFx(o.x,o.y-90,'#f5c542',60,'ring')}
    if(m.slowFoe){o.slowT=m.slowFoe;aud.sfx('back');o.fx=['SLOWED',50];addFx(o.x,o.y-60,'#7ee8fa',80,'ring')}
    if(m.drainAll){aud.sfx('elec');o.mt=0;o.rg=0;o.rage=0;addFx(o.x,o.y-60,'#00e5ff',90,'ring');if(o.st!=='ko'&&o.y>=floorOf(o)-3&&!(o.st==='atk'&&o.mv&&o.mv.ult)){o.st='hit';o.mv=null;o.bst=0;o.stun=18;o.lz=0;o.hflash=6}o.fx=['BLACKOUT!',55];aud.sfx('boom')}
-   if(m.quakeAll){aud.sfx('slam');if(cfg.shake)shk=18;if(cfg.vfx>0)FLASH=8;for(let q=0;q<12;q++)addDust(q*80+40,floorOf(o),q%2?1:-1,'#9ab4cc99',8);
+   if(m.quakeAll){aud.sfx('slam');if(cfg.shake)shk=14;if(cfg.vfx>0)FLASH=5;for(let q=0;q<12;q++)addDust(q*80+40,floorOf(o),q%2?1:-1,'#9ab4cc99',8);
     if(o.y>=floorOf(o)-3&&o.st!=='ko')connect(f,o,{...m,t:'burst',d:m.quakeAll,kx:3,ky:-10,h:30,lo:1},o.x>=f.x?1:-1);else o.fx=['DODGED',30]}
   }
   // Grapple: Kira reels herself in on a hook line before the kick lands
@@ -2252,11 +2252,11 @@ function drawAura(c,hy,cr,intense=false,front=0){
   X.fill=X.stroke=X.fillRect=X.strokeRect=X.fillText=function(){};
   try{AUD=2;drawAura(c,hy,cr,intense,0)}finally{AUD=0;X.fill=f0;X.stroke=s0;X.fillRect=r0;X.strokeRect=sr;X.fillText=ft}return}
  if(!front&&AUD!==2)AUD=own?0:1;
- let dn=0; const t=fr,P=Math.sin(t*.2),cy=hy-24,full=cfg.vfx===2,k=intense?1.25:1;
+ let dn=0; const t=fr,P=Math.sin(t*.2),cy=hy-24,full=cfg.vfx===2,k=intense?1.12:1;
  const glow=(rx,ry,a1,a2,yy=cy)=>{const g=X.createRadialGradient(0,yy,4,0,yy,Math.max(rx,ry)*k);g.addColorStop(0,c.c2+a1);g.addColorStop(.6,c.c+a2);g.addColorStop(1,'transparent');X.fillStyle=g;X.beginPath();X.ellipse(0,yy,rx*k,ry*k,0,0,7);X.fill()};
  const dot=(x,y,r,col)=>{const n=dn++;if(AUD===1&&n%2)return;if(AUD===2&&!(n%2))return;X.fillStyle=col;X.beginPath();X.arc(x,y,Math.max(.1,r),0,7);(AUD===2?X.__f:X.fill).call(X)};
  const rise=(i,n,h,spd)=>((t*spd+i*h/n)%h);
- X.save();const AA=intense?.6:.38;X.globalAlpha=AA;
+ X.save();const AA=intense?.42:.28;X.globalAlpha=AA;
  switch(c.id){
   case 'rex':{ // Redline: heat haze + heartbeat pulse + embers
    glow(40,62,'44','22');
@@ -2456,7 +2456,7 @@ function fig(f,idleAnim=true,showAura=true){
  if(c.id==='kingpin'&&m&&m.t==='boss'){
  }
 
- const flash=f.hflash>0;
+ const flash=f.hflash>0&&cfg.vfx===0; // with effects on, VXfig gives a brief flash instead
  const bodyDark=flash?'#ffffff':skin(c,0);
  const rim=flash?'#ffffff':c.c2;
  const legCol=flash?'#ffffff':skin(c,1);
@@ -2820,7 +2820,7 @@ function trl(f){
  if(cfg.vfx===0)return;
  const t=f.tr;if(t.length<2)return;
  X.strokeStyle=f.ch.c2||'#fff';X.lineCap='round';
- for(let j=1;j<t.length;j++){X.globalAlpha=j/t.length*(cfg.vfx===1?.28:.5);X.lineWidth=j*2.2;X.beginPath();X.moveTo(t[j-1].x,t[j-1].y);X.lineTo(t[j].x,t[j].y);X.stroke()}
+ for(let j=1;j<t.length;j++){X.globalAlpha=j/t.length*(cfg.vfx===1?.2:.34);X.lineWidth=j*1.8;X.beginPath();X.moveTo(t[j-1].x,t[j-1].y);X.lineTo(t[j].x,t[j].y);X.stroke()}
  X.globalAlpha=1;
 }
 
@@ -3538,7 +3538,7 @@ function draw0(){
 
  X.save();
  if(camZ>1.001){X.translate(480,290);X.scale(camZ,camZ);X.translate(-480,-290)}
- if(cfg.shake&&shk>.5){X.translate((VR()-.5)*shk,(VR()-.5)*shk);shk*=.85}
+ if(cfg.shake&&shk>.5){const sa=Math.min(7,shk*.55);X.translate((VR()-.5)*sa,(VR()-.5)*sa);shk*=.8}
  if(Math.abs(camK)>.2){if(cfg.shake)X.translate(camK,0);camK*=.78}
  VXtick();bg();VXpre();
  // Dust puffs
@@ -3598,10 +3598,10 @@ function draw0(){
  VXworld();
  for(const d of DN){X.globalAlpha=Math.min(1,d.l/15);X.font=(d.big?'30':'22')+'px Impact,sans-serif';X.textAlign='center';X.lineWidth=4;X.strokeStyle='#000';X.strokeText(d.n,d.x,d.y);X.fillStyle=d.c;X.fillText(d.n,d.x,d.y)}X.globalAlpha=1;
  X.restore();
- if(typeof FLASH!=='undefined'&&FLASH>0){X.fillStyle='rgba(255,255,255,'+(FLASH/32)+')';X.fillRect(0,0,W,H);FLASH--}
+ if(typeof FLASH!=='undefined'&&FLASH>0){X.fillStyle='rgba(255,255,255,'+(FLASH/40)+')';X.fillRect(0,0,W,H);FLASH--}
  VXscreen();trainTick();drawTrain();
- if(cfg.vfx>0){const vg=X.createRadialGradient(480,270,220,480,270,620);vg.addColorStop(0,'transparent');vg.addColorStop(1,slo>0?'#300a':'#0008');X.fillStyle=vg;X.fillRect(0,0,W,H)}
- if(kof>0){X.fillStyle='rgba(255,255,255,'+(kof/12)+')';X.fillRect(0,0,W,H);kof--}
+ if(cfg.vfx>0){const vg=X.createRadialGradient(480,270,220,480,270,620);vg.addColorStop(0,'transparent');vg.addColorStop(1,slo>0?'#3008':'#0006');X.fillStyle=vg;X.fillRect(0,0,W,H)}
+ if(kof>0){X.fillStyle='rgba(255,255,255,'+(kof/24)+')';X.fillRect(0,0,W,H);kof--}
  hud();
 
  if(S==='intro'){
@@ -3639,7 +3639,7 @@ function ragGet(f){
  const bend=(h,k,t)=>{const dx=t[0]-h[0],dy=t[1]-h[1],l=Math.hypot(dx,dy)||1;return(k[0]-(h[0]+t[0])/2)*(-dy/l)+(k[1]-(h[1]+t[1])/2)*(dx/l)};
  return{ox:P[0],oy:P[1]+54*z,th,L,bB:bend([-3,-54],L.kB,L.fB),bF:bend([3,-54],L.kF,L.fF),bN:bend([0,-86],L.eN,L.hN),bR:bend([-5,-85],L.eF,L.hF)};
 }const VS=f=>VX.sd[f===P1?0:1];
-function vxP(x,y,vx,vy,l,c,r,k,gy){if(VX.p.length<700)VX.p.push({x,y,vx,vy,l,m:l,c,r,k,gy})}
+function vxP(x,y,vx,vy,l,c,r,k,gy){if(VX.p.length<400)VX.p.push({x,y,vx,vy,l,m:l,c,r,k,gy})}
 function vxSnap(f,o){return Object.assign({...f,aft:[],tr:[]},o||{})}
 function VXtick(){
  if(!P1||!P2||VX.lf===fr)return;VX.lf=fr;const hi=cfg.vfx>0;
@@ -3647,29 +3647,29 @@ function VXtick(){
   const vs=VS(f),pv=vs.p||{},gy=floorOf(f),air=f.y<gy-3,m=f.st==='atk'?f.mv:null,u=!!(m&&m.ult);
   const h=vs.h||(vs.h=[]);h.push(vxSnap(f));if(h.length>9)h.shift();
   if(hi){
-   if(pv.air&&!air){for(let i=0;i<12;i++)vxP(f.x+(VR()-.5)*34,gy,(VR()-.5)*6,-VR()*2.2,24,'#cbd5e1',4+VR()*5,'dust')}
-   if(pv.air===false&&air&&f.vy<-3)for(let i=0;i<7;i++)vxP(f.x+(VR()-.5)*22,gy,(VR()-.5)*3.5,-VR(),18,'#cbd5e1',3+VR()*4,'dust');
-   if(!air&&Math.abs(f.vx)>4.5&&fr%3===0)vxP(f.x-Math.sign(f.vx)*14,gy,-f.vx*.2,-VR()*1.5,16,'#94a3b8',3+VR()*4,'dust');
-   if(f.st==='down'&&pv.st!=='down')for(let i=0;i<16;i++)vxP(f.x+(VR()-.5)*70,gy,(VR()-.5)*7,-VR()*3,30,'#a8a29e',5+VR()*6,'dust');
+   if(pv.air&&!air){for(let i=0;i<6;i++)vxP(f.x+(VR()-.5)*34,gy,(VR()-.5)*6,-VR()*2.2,24,'#cbd5e1',4+VR()*5,'dust')}
+   if(pv.air===false&&air&&f.vy<-3)for(let i=0;i<4;i++)vxP(f.x+(VR()-.5)*22,gy,(VR()-.5)*3.5,-VR(),18,'#cbd5e1',3+VR()*4,'dust');
+   if(!air&&Math.abs(f.vx)>4.5&&fr%5===0)vxP(f.x-Math.sign(f.vx)*14,gy,-f.vx*.2,-VR()*1.5,16,'#94a3b8',3+VR()*4,'dust');
+   if(f.st==='down'&&pv.st!=='down')for(let i=0;i<10;i++)vxP(f.x+(VR()-.5)*70,gy,(VR()-.5)*7,-VR()*3,30,'#a8a29e',5+VR()*6,'dust');
   }
   if(pv.hp!==undefined&&f.hp<pv.hp){
    const dmg=pv.hp-f.hp,au=!!(o.st==='atk'&&o.mv&&o.mv.ult)||PJ.some(p=>p.o===o&&p.m&&p.m.ult),big=au||dmg>=9;
-   vs.fl=big?6:3;
-   const dir=f.x>o.x?1:-1,cx=f.lastHitP?f.lastHitP[0]:f.x-dir*10,cy=f.lastHitP?f.lastHitP[1]:f.y-62,n=au?14:big?7:4;
+   vs.fl=big?4:2;
+   const dir=f.x>o.x?1:-1,cx=f.lastHitP?f.lastHitP[0]:f.x-dir*10,cy=f.lastHitP?f.lastHitP[1]:f.y-62,n=au?9:big?5:3;
    if(hi)for(let i=0;i<n;i++){const a=(VR()-.5)*1.6+(dir>0?0:Math.PI),s=(au?6:3.5)*(.4+VR());vxP(cx,cy,Math.cos(a)*s,Math.sin(a)*s-.5,au?14:8,i%3?o.ch.c2:'#fff',au?2.4:1.6,'streak')}
    if(au){
-    VX.imp=Math.max(VX.imp,dmg>=12?4:2);
-    if(cfg.shake)shk=Math.max(shk,dmg>=12?20:9);
-    if(hi){for(let i=0;i<16;i++)vxP(f.x+(VR()-.5)*44,gy-4,(VR()-.5)*10,-4-VR()*8,46,i%2?'#78716c':'#57534e',3+VR()*4,'rock',gy);
+    VX.imp=Math.max(VX.imp,dmg>=12?3:1);
+    if(cfg.shake)shk=Math.max(shk,dmg>=12?11:6);
+    if(hi){for(let i=0;i<9;i++)vxP(f.x+(VR()-.5)*44,gy-4,(VR()-.5)*10,-4-VR()*8,46,i%2?'#78716c':'#57534e',3+VR()*4,'rock',gy);
      VX.slash.push({x:f.x,y:f.y-60,a:VR()*3.14,l:10,m:10,c:o.ch.c2})}
    }
   }
-  const sp=!!(m&&m.sup);if(sp&&!pv.sp&&!VX.cut)VX.cut={f,sup:1,c:f.ch.c2,c1:f.ch.c,n:m.n,l:28,m:28,snap:vxSnap(f,{st:'idle',mv:null,x:0,y:0,vx:0,vy:0,rot:0,face:1,rage:0,sq:0,lsq:0,imp:0,cr:0,fx:null})};
-  if(u&&!pv.u)VX.cut={f,c:f.ch.c2,c1:f.ch.c,n:m.n,l:42,m:42,snap:vxSnap(f,{st:'idle',mv:null,x:0,y:0,vx:0,vy:0,rot:0,face:1,rage:0,sq:0,lsq:0,imp:0,cr:0,fx:null})};
+  const sp=!!(m&&m.sup);if(sp&&!pv.sp&&!VX.cut)VX.cut={f,sup:1,c:f.ch.c2,c1:f.ch.c,n:m.n,l:20,m:20,snap:vxSnap(f,{st:'idle',mv:null,x:0,y:0,vx:0,vy:0,rot:0,face:1,rage:0,sq:0,lsq:0,imp:0,cr:0,fx:null})};
+  if(u&&!pv.u)VX.cut={f,c:f.ch.c2,c1:f.ch.c,n:m.n,l:36,m:36,snap:vxSnap(f,{st:'idle',mv:null,x:0,y:0,vx:0,vy:0,rot:0,face:1,rage:0,sq:0,lsq:0,imp:0,cr:0,fx:null})};
   if(u&&hi){
-   for(let i=0;i<3;i++)vxP(f.x+(VR()-.5)*56,f.y-VR()*115,(VR()-.5)*1.6,-2-VR()*3.2,26,i?f.ch.c2:'#fff',2+VR()*3,'spark');
+   if(fr%2===0)for(let i=0;i<2;i++)vxP(f.x+(VR()-.5)*56,f.y-VR()*115,(VR()-.5)*1.6,-2-VR()*3.2,26,i?f.ch.c2:'#fff',2+VR()*3,'spark');
    if((m.t==='dash'||m.t==='boss')&&fr%2===0)vxP(f.x-f.face*30,f.y-30-VR()*70,-f.face*(8+VR()*6),0,12,f.ch.c2,2+VR()*2,'streak');
-   if(m.t==='boss'&&f.t>m.s&&fr%4===0)VX.slash.push({x:o.x+(VR()-.5)*30,y:o.y-50-VR()*40,a:VR()*3.14,l:9,m:9,c:VR()<.5?'#fff':f.ch.c2});
+   if(m.t==='boss'&&f.t>m.s&&fr%7===0)VX.slash.push({x:o.x+(VR()-.5)*30,y:o.y-50-VR()*40,a:VR()*3.14,l:9,m:9,c:VR()<.5?'#fff':f.ch.c2});
    if(m.t==='tele'&&f.t===1)VX.ring.push({x:f.x,y:f.y-55,r:70,l:24,m:24,c:'#000',w:26,shr:1});
    
   }
@@ -3711,7 +3711,7 @@ function VXtick(){
   vs.p={hp:f.hp,air,u,st:f.st,sp,markT:f.markT,invT:f.invT};
   if(vs.fl>0)vs.fl--;
  }
- if(hi)for(const p of PJ)if(p.m&&p.m.ult)for(let i=0;i<4;i++)vxP(p.x+(VR()-.5)*18,p.y+(VR()-.5)*18,-(p.vx||0)*.35+(VR()-.5)*2,(VR()-.5)*2,24,i?p.o.ch.c2:'#fff',3+VR()*4,'spark');
+ if(hi)for(const p of PJ)if(p.m&&p.m.ult)for(let i=0;i<2;i++)vxP(p.x+(VR()-.5)*18,p.y+(VR()-.5)*18,-(p.vx||0)*.35+(VR()-.5)*2,(VR()-.5)*2,24,i?p.o.ch.c2:'#fff',3+VR()*4,'spark');
  for(const q of VX.p){q.x+=q.vx;q.y+=q.vy;
   if(q.k==='rock'){q.vy+=.45;if(q.y>q.gy){q.y=q.gy;q.vy*=-.3;q.vx*=.6}}
   else if(q.k==='dust'){q.vx*=.9;q.vy*=.9;q.r+=.28}else{q.vx*=.9;q.vy*=.9}q.l--}
@@ -3723,10 +3723,10 @@ function vxUlt(f){return f.st==='atk'&&f.mv&&f.mv.ult}
 function VXpre(){
  if(cfg.vfx<=0)return;
  for(const f of [P1,P2])if(f&&vxUlt(f)){
-  X.save();X.fillStyle='rgba(4,4,12,.5)';X.fillRect(-200,-200,W+400,H+400);
+  X.save();X.fillStyle='rgba(4,4,12,.38)';X.fillRect(-200,-200,W+400,H+400);
   const g=X.createRadialGradient(f.x,f.y-60,10,f.x,f.y-60,260);g.addColorStop(0,f.ch.c2+'88');g.addColorStop(1,'transparent');
   X.fillStyle=g;X.fillRect(f.x-260,f.y-320,520,520);
-  X.globalAlpha=.35;X.strokeStyle=f.ch.c2;X.lineWidth=2;for(let i=0;i<10;i++){const yy=(i*61+fr*9)%H;X.beginPath();X.moveTo(0,yy);X.lineTo(W,yy+(VR()-.5)*4);X.stroke()}
+  X.globalAlpha=.14;X.strokeStyle=f.ch.c2;X.lineWidth=2;for(let i=0;i<6;i++){const yy=(i*97+fr*9)%H;X.beginPath();X.moveTo(0,yy);X.lineTo(W,yy+(VR()-.5)*4);X.stroke()}
   X.restore();break;
  }
 }
@@ -3736,10 +3736,10 @@ function VXfig(f){
  if(hi&&h&&h.length>3&&S==='fight'&&!(m&&m.t==='grab')&&((m&&(m.ult||m.sup||m.t==='dash'||m.t==='tele'||m.d>=12)&&f.t<=m.s+m.a+4)||Math.abs(f.vx)>8||f.lz)){
   const ids=m&&m.ult?[0,2,4,6]:[2,5];
   const soft=!m&&f.lz; // a thrown body gets faint shadow frames, not bright copies
-  for(const k of ids){const s=h[k];if(!s)continue;X.save();X.globalAlpha=soft?.05+k*.012:.12+k*.035;if(!soft)X.filter='saturate(2.5) brightness(1.5)';fig(s,false,false);X.restore()}
+  for(const k of ids){const s=h[k];if(!s)continue;X.save();X.globalAlpha=soft?.04+k*.01:.07+k*.022;if(!soft)X.filter='saturate(1.8) brightness(1.3)';fig(s,false,false);X.restore()}
  }
- if(hi&&m&&m.ult){X.save();X.shadowColor=f.ch.c2;X.shadowBlur=22+Math.sin(fr*.6)*10;fig(f);X.restore()}else fig(f);
- if(vs.fl>0){X.save();X.filter='brightness(0) invert(1)';X.globalAlpha=Math.min(.9,vs.fl/6);fig(vxSnap(f),false,false);X.restore()}
+ if(hi&&m&&m.ult){X.save();X.shadowColor=f.ch.c2;X.shadowBlur=14+Math.sin(fr*.6)*4;fig(f);X.restore()}else fig(f);
+ if(vs.fl>0){X.save();X.filter='brightness(0) invert(1)';X.globalAlpha=vs.fl*.14;fig(vxSnap(f),false,false);X.restore()}
 }
 function VXworld(){
  if(cfg.vfx<=0)return;
@@ -3750,21 +3750,22 @@ function VXworld(){
   else if(q.k==='rock'){X.fillStyle=q.c;X.fillRect(q.x-q.r/2,q.y-q.r/2,q.r,q.r)}
   else{if(q.k==='spark')X.globalCompositeOperation='lighter';X.fillStyle=q.c;X.beginPath();X.arc(q.x,q.y,q.r*(q.k==='spark'?a:1),0,7);X.fill();X.globalCompositeOperation='source-over'}}
  for(const r of VX.ring){X.globalAlpha=r.l/r.m;X.strokeStyle=r.c;X.lineWidth=r.w*(r.l/r.m)+1;X.beginPath();X.arc(r.x,r.y,r.r,0,7);X.stroke()}
- for(const s of VX.slash){const a=s.l/s.m,L=90*(1.2-a*.4);X.globalAlpha=a;X.strokeStyle=s.c;X.lineCap='round';X.lineWidth=7*a+1;X.beginPath();X.moveTo(s.x-Math.cos(s.a)*L,s.y-Math.sin(s.a)*L);X.lineTo(s.x+Math.cos(s.a)*L,s.y+Math.sin(s.a)*L);X.stroke();X.strokeStyle='#fff';X.lineWidth=2;X.stroke()}
+ for(const s of VX.slash){const a=s.l/s.m,L=70*(1.2-a*.4);X.globalAlpha=a*.85;X.strokeStyle=s.c;X.lineCap='round';X.lineWidth=5*a+1;X.beginPath();X.moveTo(s.x-Math.cos(s.a)*L,s.y-Math.sin(s.a)*L);X.lineTo(s.x+Math.cos(s.a)*L,s.y+Math.sin(s.a)*L);X.stroke();X.strokeStyle='#fff';X.lineWidth=2;X.stroke()}
  for(let i=IMF.length-1;i>=0;i--){const p=IMF[i],t=1-p.l/p.m,im=tintImg(p.k,p.c);if(im){const z=(p.k==='star'?110:80)*(.4+t*.9);X.save();X.globalCompositeOperation='lighter';X.globalAlpha=Math.max(0,1-t);X.translate(p.x,p.y);X.rotate(p.r+t);X.drawImage(im,-z/2,-z/2,z,z);X.restore()}if(--p.l<=0)IMF.splice(i,1)}
  X.restore();
 }
 function VXscreen(){
 
- if(VX.imp>0){X.save();X.globalAlpha=.07*VX.imp;X.fillStyle='#fff';X.fillRect(0,0,W,H);X.restore();VX.imp--}
+ if(VX.imp>0){X.save();X.globalAlpha=.045*VX.imp;X.fillStyle='#fff';X.fillRect(0,0,W,H);X.restore();VX.imp--}
  const k=VX.cut;if(!k)return;
  const e=k.m-k.l,out=Math.min(1,k.l/10),inn=Math.min(1,e/7),a=inn*out;
  X.save();
- X.fillStyle='rgba(0,0,0,'+((k.sup?.45:.7)*a)+')';X.fillRect(0,0,W,H);
+ X.fillStyle='rgba(0,0,0,'+((k.sup?.3:.62)*a)+')';X.fillRect(0,0,W,H);
  if(cfg.vfx>0){X.save();X.translate(k.f.x,k.f.y-60);X.rotate(fr*.015);X.strokeStyle=k.c;
-  for(let i=0;i<48;i++){const an=i/48*6.283+(VR()-.5)*.04,r0=90+VR()*70;X.globalAlpha=.25*a+VR()*.2*a;X.lineWidth=1+VR()*4;X.beginPath();X.moveTo(Math.cos(an)*r0,Math.sin(an)*r0);X.lineTo(Math.cos(an)*1100,Math.sin(an)*1100);X.stroke()}
+  for(let i=0;i<32;i++){const an=i/32*6.283+(VR()-.5)*.04,r0=90+VR()*70;X.globalAlpha=.16*a+VR()*.12*a;X.lineWidth=1+VR()*4;X.beginPath();X.moveTo(Math.cos(an)*r0,Math.sin(an)*r0);X.lineTo(Math.cos(an)*1100,Math.sin(an)*1100);X.stroke()}
   X.restore()}
- const lb=64*a;X.globalAlpha=1;X.fillStyle='#000';X.fillRect(0,0,W,lb);X.fillRect(0,H-lb,W,lb);
+ const lb=(k.sup?30:64)*a;X.globalAlpha=1;X.fillStyle='#000';X.fillRect(0,0,W,lb);X.fillRect(0,H-lb,W,lb);
+ if(k.sup){X.restore();if(--k.l<=0)VX.cut=null;return} // the move name already pops over the fighter
  const sl=Math.min(1,e/9),ease=1-Math.pow(1-sl,3),exit=k.l<10?(10-k.l)*110:0;
  X.save();X.translate(480+(1-ease)*-1100+exit,262);X.rotate(-.1);
  const bh=170,gr=X.createLinearGradient(-700,0,700,0);gr.addColorStop(0,k.c1);gr.addColorStop(.55,k.c);gr.addColorStop(1,'#000');
@@ -3777,7 +3778,7 @@ function VXscreen(){
  X.globalAlpha=.8;X.fillStyle='#ff2e88';X.fillText(nm,-4,2);X.fillStyle='#22d3ee';X.fillText(nm,4,-2);X.globalAlpha=1;X.lineWidth=8;X.strokeStyle='#000';X.strokeText(nm,0,0);X.fillStyle='#fff';X.fillText(nm,0,0);X.restore();
  X.font='bold 18px system-ui,sans-serif';X.textAlign='center';X.fillStyle='#fff';X.globalAlpha=Math.min(1,e/10);X.fillText(k.sup?'S U P E R':'U L T I M A T E',150,-52);
  X.restore();
- if(e<3){X.globalAlpha=(1-e/3)*.45;X.fillStyle='#fff';X.fillRect(0,0,W,H)}
+ if(e<3){X.globalAlpha=(1-e/3)*.22;X.fillStyle='#fff';X.fillRect(0,0,W,H)}
  X.restore();
  if(--k.l<=0)VX.cut=null;
 }
