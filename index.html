@@ -578,8 +578,9 @@ const SUP={
 function goSup(f){
  const u=SUP[f.ch.id];if(!u)return;
  if(u.heal&&f.hp>=f.maxHp){if(f===P1)f.fx=['FULL HP',20];return}
- f.mt-=50;f.ng=150;f.mv={ya:-4,yb:-4,...u,sup:1};f.st='atk';f.t=0;f.hit=0;f.bossHits=0;f.k='S';f.v='SUP';f.cn=0;f.chain=[];
+ const c0=f.st==='atk';f.mt-=50;f.ng=150;f.mv={ya:-4,yb:-4,...u,sup:1};f.st='atk';f.t=0;f.hit=0;f.bossHits=0;f.k='S';f.v='SUP';f.cn=0;f.chain=[];
  f.fx=[u.n+'!',50];hs=Math.max(hs,14);aud.voice(f.ch.id,'hvy');aud.sfx('ctr');addFx(f.x,f.y-60,f.ch.c2,90,'ring');
+ if(CC.on&&f===P1)ccGo('SUP','',c0,f.mv);
 }
 // Combo strings: chain these buttons on HIT (2 = hold down). Last hit becomes a named finisher.
 const CB=(a,n,e)=>({seq:a.split(' '),n,e});
@@ -611,10 +612,11 @@ function comboNext(f,k,i){
 let ULTF=null,showCmb=false,FLASH=0;
 function goUlt(f){
  const u=ULT[f.ch.id];if(!u)return;
- f.mt=0;f.ng=240;f.mv={ya:-4,yb:-4,...u,ult:1};f.st='atk';f.t=0;f.hit=0;f.bossHits=0;f.k='S';f.v='ULT';f.cn=0;f.chain=[];
+ const c0=f.st==='atk';f.mt=0;f.ng=240;f.mv={ya:-4,yb:-4,...u,ult:1};f.st='atk';f.t=0;f.hit=0;f.bossHits=0;f.k='S';f.v='ULT';f.cn=0;f.chain=[];
  f.fx=[u.n+'!',70];hs=Math.max(hs,28);aud.voice(f.ch.id,'ult');ULTF={n:u.n,c:f.ch.c2,l:56};
  aud.sfx('boom');aud.sfx('ctr');if(cfg.shake)shk=7;
  addFx(f.x,f.y-60,f.ch.c2,140,'ring');addFx(f.x,f.y-60,'#fff',90,'ring');
+ if(CC.on&&f===P1)ccGo('ULT','',c0,f.mv);
 }
 
 const STAGES=[
@@ -755,7 +757,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v106", "New fighter: Tony", "Trans man, rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Trans man, rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16
 const STORY=[
@@ -1297,6 +1299,7 @@ function drillTick(){
  if(q)drillRes(q==='ok');else if(TR.t>TR.dl+400)drillRes(false);
 }
 function ev(type,e){
+ if(CC.on)ccEv(type,e);
  if(type==='jump'&&e.f===P2&&Math.abs(P1.x-P2.x)<240)mstC(P1,'aaTry');
  if(!TR.on||TR.st!=='act'||mode!==3)return;
  const h=DRILLS[TR.id].on[type];if(!h)return;
@@ -1379,6 +1382,7 @@ function go(f,k,c,i){
   if(n>=2){const p=Math.min(.55,.15*(n-1));mv={...mv,d:Math.max(1,R(mv.d*(1-p))),r:mv.r+3*(n-1),h:Math.max(6,(mv.h||12)-3*(n-1)),stale:n};if(f===P1||mode===2)f.fx=['STALE -'+R(p*100)+'%',30]}}
  f.rec.push(key);if(f.rec.length>6)f.rec.shift();
  f.mv=mv;f.st='atk';f.t=0;f.hit=0;f.bossHits=0;
+ if(CC.on&&f===P1)ccGo('atk',tok,c,mv);
  if(k!=='L'||VR()<.45)aud.voice(f.ch.id,k==='L'?'atk':'hvy');
  pushHist(f,d,(d!==5?d:'')+k);
  if(f.ch.id==='shade'&&mv.t!=='grab'&&mv.t!=='tele')aud.sfx('slash');
@@ -1793,7 +1797,7 @@ function ai(f,o){
 
 // --- Menu & Mode Transitions ---
 function survBank(){if(SURV.on&&SURV.n>SURV.best){SURV.best=SURV.n;try{localStorage.setItem('sba_surv',SURV.n)}catch(_){}}}
-function goMenu(){if(NET.on){netClose('You left the online match');return}survBank();TR.on=0;REC.play=0;REC.rec=0;SM.on=0;CT.on=0;SURV.on=0;S='menu';menuIdx=0;aud.sfx('back')}
+function goMenu(){if(NET.on){netClose('You left the online match');return}survBank();TR.on=0;REC.play=0;REC.rec=0;SM.on=0;CT.on=0;CC.on=0;SURV.on=0;S='menu';menuIdx=0;aud.sfx('back')}
 function openSettings(from){prevS=from;draftCfg=clone(cfg);setTab=0;setIdx=0;rebindTarget=null;S='settings';aud.sfx('ok')}
 function openHowTo(from){prevS=from;howtoTab=0;S='howto';aud.sfx('ok')}
 
@@ -1874,7 +1878,7 @@ function selU(){
  if((pr.Enter||pr.Space||pr.KeyJ||padP('pok')||padP('pL'))&&isLocked(cur)){aud.sfx('back');selLock=90;return}
  if(pr.Enter||pr.Space||pr.KeyJ||padP('pok')||padP('pL')){
   pick[who]=cur;
-  if(mode===3){pick[1]=(cur===0?7:0);startMatch()}
+  if(mode===3){pick[1]=(cur===0?7:0);if(CC.pend)ccOpen();else startMatch()}
   else confirmCharSelect();
  }
 }
@@ -1996,24 +2000,27 @@ function survNext(){
 const TM_TABS=[
  {n:'TRAINING',d:['Free practice against a dummy.','Drills, frame data, recording and playback.','0 hitboxes  ·  - freeze  ·  = step  ·  [ save  ·  ] load']},
  {n:'COMBO TRIALS',d:['12 combo challenges, from 3 hits to 25.','Air juggles, wall juggles and big damage combos.','Progress is saved.']},
- {n:'SURVIVAL',d:['One life against endless random CPUs.','One round each. You heal 30% after every win.','How many can you beat?']}];
-function tmGo(){aud.sfx('ok');CT.on=0;SURV.on=0;who=0;SM.on=0;TR.on=0;REC.play=0;REC.rec=0;
+ {n:'SURVIVAL',d:['One life against endless random CPUs.','One round each. You heal 30% after every win.','How many can you beat?']},
+ {n:'COMBO CHALLENGE',d:['Watch the CPU do a combo with your fighter, then do it yourself.','Every step is checked by the engine and timed: PERFECT, GOOD, EARLY, LATE.','Beginner to Expert, graded D to S+. Best grades are saved.']}];
+function tmGo(){aud.sfx('ok');CT.on=0;CC.on=0;CC.pend=0;SURV.on=0;who=0;SM.on=0;TR.on=0;REC.play=0;REC.rec=0;
  if(tmTab===0){mode=3;S='sel'}
  else if(tmTab===1){mode=3;CT.on=1;CT.i=Math.min(CT.done,TRIALS.length-1);CT.lc=CT.a=CT.bc=CT.ba=CT.ok=0;S='sel'}
- else{mode=1;SURV.on=1;SURV.n=0;SURV.hp=0;S='sel'}}
+ else if(tmTab===2){mode=1;SURV.on=1;SURV.n=0;SURV.hp=0;S='sel'}
+ else{mode=3;CC.pend=1;S='sel'}}
 function tmenuU(){
- if(pr.ArrowLeft||pr.KeyA||padP('pl')){tmTab=(tmTab+2)%3;aud.sfx('move')}
- if(pr.ArrowRight||pr.KeyD||padP('pr')){tmTab=(tmTab+1)%3;aud.sfx('move')}
+ const nT=TM_TABS.length;if(pr.ArrowLeft||pr.KeyA||padP('pl')){tmTab=(tmTab+nT-1)%nT;aud.sfx('move')}
+ if(pr.ArrowRight||pr.KeyD||padP('pr')){tmTab=(tmTab+1)%nT;aud.sfx('move')}
  if(pr.Enter||pr.Space||pr.KeyJ||padP('pok'))tmGo();
  else if(pr.Escape||pr.Backspace||padP('pbk')){S='menu';aud.sfx('back')}}
 function tmenuD(){X.fillStyle='#07080f';X.fillRect(0,0,W,H);big('TRAINING',70,52,'#f5c542');
- TM_TABS.forEach((t,i)=>btn(90+i*265,110,250,48,t.n,i===tmTab,'#3fc1d9',()=>{tmTab=i;aud.sfx('move')}));
+ TM_TABS.forEach((t,i)=>btn(40+i*222,110,210,48,t.n,i===tmTab,'#3fc1d9',()=>{tmTab=i;aud.sfx('move')}));
  const t=TM_TABS[tmTab];X.textAlign='center';X.fillStyle='#dce2f5';X.font='17px system-ui,sans-serif';
  t.d.forEach((l,k)=>X.fillText(l,480,210+k*28));
  X.font='14px system-ui,sans-serif';X.fillStyle='#878ca8';
  if(tmTab===1){X.fillText('Cleared '+CT.done+' / '+TRIALS.length,480,300);
   TRIALS.forEach((r,k)=>{X.fillStyle=k<CT.done?'#5fe08a':'#5a5f7a';X.textAlign='left';X.fillText((k<CT.done?'✓  ':'•  ')+r[0],k<6?250:540,325+(k%6)*20)});X.textAlign='center'}
  if(tmTab===2)X.fillText('Best run: '+SURV.best+' wins',480,300);
+ if(tmTab===3){const v=Object.values(CCS);X.fillText('Challenges cleared: '+v.filter(b=>b.g>0).length+'  ·  S or better: '+v.filter(b=>b.g>=4).length,480,300)}
  btn(380,450,200,46,'START',true,'#ff2e88',()=>tmGo());
  btn(40,470,130,38,'BACK',false,'#3fc1d9',()=>{S='menu';aud.sfx('back')});
  X.font='13px system-ui,sans-serif';X.fillStyle='#6b7090';X.textAlign='center';X.fillText('← → change tab  ·  Enter start  ·  Esc back',480,525)}
@@ -2041,7 +2048,7 @@ function pauseU(){
  if(pr.Enter||pr.Space||padP('pok')){
   if(pauseIdx===0){S=pauseFrom;inputLock=10;aud.sfx('ok')}
   else if(pauseIdx===1){showCmb=true;mlPage=0;aud.sfx('ok')}
-  else if(pauseIdx===2){if(SURV.on){survBank();SURV.n=0;SURV.hp=0;survNext()}else startMatch()}
+  else if(pauseIdx===2){if(CC.on){S='fight';inputLock=10;if(CC.ph!=='demo')CC.att++;ccReset();CC.ph='try';CC.res=null}else if(SURV.on){survBank();SURV.n=0;SURV.hp=0;survNext()}else startMatch()}
   else if(pauseIdx===3)openHowTo('pause');
   else if(pauseIdx===4)openSettings('pause');
   else goMenu();
@@ -2077,7 +2084,7 @@ function drawPlats(){
  const left=PLPER-(PLT%PLPER);
  if(left<PLWARN){const nx=PLAY[(((PLT/PLPER)|0)+1)%PLAY.length].map(p=>({...p,x:platX(p,PLT)}));X.strokeStyle='#ffffff55';X.setLineDash([6,6]);for(const p of nx)X.strokeRect(p.x,p.y,p.w,14);X.setLineDash([])}
 }
-function getAB(){return [inputLock>0?{}:(NET.live?NET.cur[0]:inp(0)),inputLock>0?{}:(NET.live?NET.cur[1]:mode===2?inp(1):ai(P2,P1))]}
+function getAB(){if(CC.on&&mode===3&&!NET.on)return [inputLock>0?{}:ccInput(),{}];return [inputLock>0?{}:(NET.live?NET.cur[0]:inp(0)),inputLock>0?{}:(NET.live?NET.cur[1]:mode===2?inp(1):ai(P2,P1))]}
 const PK=['pL','pH','pS','pG'],hasP=i=>PK.some(k=>i[k]);
 function preBlk(f,o,i){if(f.st!=='idle')return;const dir=(i.r?1:0)-(i.l?1:0);f.blk=f.y>=G&&!(f.ds>0)&&!hasP(i)&&dir*(o.x>f.x?1:-1)<0?1:0} // guard from this frame's input, not last frame's
 function holdHQ(f,i){if(!hasP(i))return;(f.hq=f.hq||[]).push({pL:i.pL,pH:i.pH,pS:i.pS,pG:i.pG,d:i.d,l:i.l,r:i.r,u:0});if(f.hq.length>3)f.hq.shift()}
@@ -2085,9 +2092,10 @@ function takeHQ(f,i){if(!f.hq||!f.hq.length)return i;if(hasP(i))holdHQ(f,i);cons
 function fightU(){
  if(S==='fight')PLT++;
  if(!NET.live&&(pr[cfg.pauseKey]||pr.Escape||padP('pst'))){pauseFrom='fight';pauseIdx=0;S='pause';aud.sfx('move');return}
- if(pr.Digit1){cfg.fdHud=cfg.fdHud?0:1;if(!NET.on)saveCfg();aud.sfx('move')}
+ if(pr.Digit1&&!CC.on){cfg.fdHud=cfg.fdHud?0:1;if(!NET.on)saveCfg();aud.sfx('move')}
  if(fr%300===0)saveMst();
- if(mode===3){
+ if(mode===3&&CC.on)ccKeys();
+ else if(mode===3){
   if(pr.KeyR||padP('ptb')){if(TR.on)drillStart(TR.id);else resetPractice()}
   if(pr.Tab&&!TR.on){cfg.pracAi=(cfg.pracAi+1)%DUMMY.length;saveCfg();aud.sfx('move')}
   if(pr.Digit2&&!TR.on){REC.rec=!REC.rec;if(REC.rec){REC.buf=[];REC.play=0}aud.sfx('ok')}
@@ -2142,6 +2150,7 @@ function fightU(){
 
  if(mode===3){
   if(TR.on)drillTick();
+  if(CC.on)ccTick();
   if(P1.hp<1)P1.hp=1;
   if(P2.hp<1)P2.hp=1;
   if(cfg.pracHeal&&P1.st==='idle'&&P2.st==='idle'){
@@ -2203,6 +2212,7 @@ function step(){
  else if(S==='howto')howtoU();
  else if(S==='clog')clogU();
  else if(S==='tmenu')tmenuU();
+ else if(S==='ccsel')ccSelU();
  else if(S==='pause')pauseU();
  else if(S==='ladder'){
   T++;
@@ -2988,7 +2998,7 @@ function hud(){
    X.fillStyle=f.fx[0]==='GUARD BREAK!'?'#ff4d6d':f.fx[0]==='BLOCK!'?'#9cf':f.fx[0]==='COMMAND!'?'#f5c542':'#8f8';
    X.font='22px Impact,sans-serif';X.textAlign='center';X.lineWidth=4;X.lineJoin='round';X.strokeStyle='#000';{const fo=f===P2&&P1.fx&&Math.abs(P1.x-P2.x)<170&&Math.abs(P1.y-P2.y)<60?28:0;X.strokeText(f.fx[0],f.x,f.y-150-fo);X.fillText(f.fx[0],f.x,f.y-150-fo)}
   }
-  if(f.adv&&cfg.frameAdv!==0&&mode===3){const a=f.adv[0],al=Math.min(1,f.adv[1]/15);X.globalAlpha=al;
+  if(f.adv&&cfg.frameAdv!==0&&mode===3&&!CC.on){const a=f.adv[0],al=Math.min(1,f.adv[1]/15);X.globalAlpha=al;
    X.font='20px Impact,sans-serif';X.textAlign='center';X.lineWidth=4;X.strokeStyle='#000';
    const t=(a>0?'+':'')+a+(a>=3?' YOUR TURN':a<=-4?' UNSAFE':a<0?' MINUS':' EVEN');
    X.strokeText(t,f.x,f.y-186+f.adv[1]*.2);X.fillStyle=a>0?'#4ade80':a<=-4?'#ff4d6d':a<0?'#fbbf24':'#e5e7eb';X.fillText(t,f.x,f.y-186+f.adv[1]*.2);
@@ -3004,12 +3014,12 @@ function hud(){
   X.fillStyle='#d8e4ff';X.font='bold 13px system-ui,sans-serif';X.textAlign='center';
   X.fillText(`TRAINING  |  Last Hit: ${pracLastDmg} DMG  |  ${TR.on?'Drill: '+DRILLS[TR.id].n:REC.play?'Dummy: PLAYBACK':'Dummy: '+DUMMY[cfg.pracAi]}${REC.rec?'  |  REC '+(REC.buf.length/60).toFixed(1)+'s':''}`,480,504);
   X.fillStyle='#8892b0';X.font='12px system-ui,sans-serif';
-  X.fillText('[R] Reset · [TAB] Dummy · [1] Frame Data · [2] Record · [3] Playback · [4] Drills · [5] Drill Diff · [6] Mastery · [7] Combos   [8] Trials   [9] Inputs',480,521,900);
+  if(CC.on)X.fillText('COMBO CHALLENGE  ·  [1] Demo · [2] Step Practice · [ ] Pick Step · [3] Loop · [4] Slow-mo · [5] Hide Prompts · [6] Timing · [R] Reset',480,521,900);else X.fillText('[R] Reset · [TAB] Dummy · [1] Frame Data · [2] Record · [3] Playback · [4] Drills · [5] Drill Diff · [6] Mastery · [7] Combos   [8] Trials   [9] Inputs',480,521,900);
   if(TR.on)drawDrill();
   if(showMst)drawMst();
   if(showCmb)drawCombos();
  }
- if(cfg.fdHud)drawFD();
+ if(cfg.fdHud&&!CC.on)drawFD();
  // Scrolling Input Command Display (Practice / Always On)
  if((cfg.inputDisp===2||(cfg.inputDisp===1&&mode===3))&&!(mode===3&&IND.on)){
   const arrows={1:'↙',2:'↓',3:'↘',4:'←',5:'·',6:'→',7:'↖',8:'↑',9:'↗'};
@@ -3561,6 +3571,7 @@ function draw0(){
  if(S==='howto'){howtoD();return}
  if(S==='clog'){clogD();return}
  if(S==='tmenu'){tmenuD();return}
+ if(S==='ccsel'){ccSelD();return}
 
  X.save();
  if(camZ>1.001){X.translate(480,290);X.scale(camZ,camZ);X.translate(-480,-290)}
@@ -3625,7 +3636,7 @@ function draw0(){
  for(const d of DN){X.globalAlpha=Math.min(1,d.l/15);X.font=(d.big?'30':'22')+'px Impact,sans-serif';X.textAlign='center';X.lineWidth=4;X.strokeStyle='#000';X.strokeText(d.n,d.x,d.y);X.fillStyle=d.c;X.fillText(d.n,d.x,d.y)}X.globalAlpha=1;
  X.restore();
  if(typeof FLASH!=='undefined'&&FLASH>0){X.fillStyle='rgba(255,255,255,'+(FLASH/40)+')';X.fillRect(0,0,W,H);FLASH--}
- VXscreen();trainTick();drawTrain();
+ VXscreen();trainTick();drawTrain();ccDraw();
  if(cfg.vfx>0){const vg=X.createRadialGradient(480,270,220,480,270,620);vg.addColorStop(0,'transparent');vg.addColorStop(1,slo>0?'#3008':'#0006');X.fillStyle=vg;X.fillRect(0,0,W,H)}
  if(kof>0){X.fillStyle='rgba(255,255,255,'+(kof/24)+')';X.fillRect(0,0,W,H);kof--}
  hud();
@@ -3842,6 +3853,249 @@ function drawTrain(){
   X.restore()}
 }
 
+// ---- COMBO CHALLENGE (Training tab 4) ----
+// The CPU performs a combo with YOUR fighter on the real engine, then you repeat it.
+// Every step is verified from the engine itself, never from a button press alone:
+//  - go()/goSup()/goUlt() must start the right move (right button, right direction, chained off the last hit)
+//  - connect() must report the hit (ev 'hit'), and a named combo must trigger its engine finisher (mv.cmbN)
+const CCD=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT'],CCC=['#5fe08a','#3fc1d9','#f5c542','#ff4d6d'];
+const CCW=[[6,14],[4,9],[3,6],[2,4]];   // PERFECT / GOOD half-windows in frames around the ideal press, per difficulty
+const CCLEN=[.5,.75,1,1.5,2],CCSPD=[1,2,4],CCG=['D','C','B','A','S','S+'],CCGC=['#8892b0','#cbd5e1','#3fc1d9','#5fe08a','#f5c542','#ff7ad9'];
+const CCAIR=6;                          // fallback air-attack reference if the foe never came into reach
+const ccInR=()=>{const dx=(P2.x-P1.x)*P1.face;return dx>-20&&dx<90&&Math.abs(P2.y-P1.y)<50}; // air H reach on a launched foe
+// [super base, ultimate base] per fighter: chains the engine actually lands the cancel from (found by running every
+// combo and combo prefix through the real engine). '' = no landable super (Rex/Tony heal only below full HP, Ghost's is a grab).
+const CCX={rex:['','L L6 H H'],volt:['L L6 L H','L L6 L H H S'],brutus:['L H H6 H','H6 H H H S'],kira:['L2 L L6 H','L2 L L6 H'],
+ sensei:['L L H','L L H L H6 H'],ember:['L L L H6 H','L L L H6 H'],shade:['L L L L','L L L L'],titan:['H6 H6 H H S','L2 H2 S'],
+ tommy:['L L6 H L H6 S','L L6 H L H6 S'],danny:['H H L','L L L H'],will:['L L H','L L H'],donna:['L L H','L L6 L H L H6'],
+ ghost:['','L L6 L L H S'],fortyoz:['L L6 H6 L H','L L6 H6 L H S'],charcoal:['L L6 L H H6','L L6 L H H6 S'],tony:['','L L6 L H H6 S'],kingpin:['L L H','L L H']};
+let CCS={};try{CCS=JSON.parse(localStorage.getItem('sba_cc')||'{}')||{}}catch(_){CCS={}}
+const CC={on:0,pend:0,L:[],ci:0,sel:0,ph:'',t:0,att:0,slow:0,sa:0,len:2,hide:0,sp:0,sk:0,loop:0,fb:null,res:null,si:0,cur:-1,r:[],pq:[],bp:-1};
+const ccSteps=seq=>seq.map(t=>({k:t[0],tok:t}));
+function ccBuild(id){
+ const ch=CH.find(c=>c.id===id),L=(COMBOS[id]||[]).map((c,j)=>({...c,j})),by=[...L].sort((a,b)=>a.seq.length-b.seq.length||a.j-b.j);
+ if(!by.length)return [{d:0,n:'FIRST CHAIN',steps:ccSteps(['L','H'])}];
+ const projS=ch.S.t==='proj',endsProj=c=>c.seq[c.seq.length-1][0]==='S'&&projS;
+ const short=by.find(c=>!c.seq.includes('S'))||by[0],long=by[by.length-1],mid=by.filter(c=>c!==short&&c!==long).slice(0,2);
+ const nm=(c,d,ex=[],n)=>({d,n:n||c.n,name:c.n,at:c.seq.length-1,steps:[...ccSteps(c.seq),...ex]});
+ const out=[{d:0,n:'FIRST CHAIN',steps:ccSteps(['L','H'])},nm(short,0),...mid.map(c=>nm(c,1)),nm(long,2)];
+ const lau=by.find(c=>c.e==='launch'&&!endsProj(c));
+ if(lau)out.push(nm(lau,2,[{k:'J'},{k:'AH'}],lau.n+' + AIR'));
+ const cx=(q,k,tag)=>{if(!q)return;const seq=q.split(' '),c=L.find(c=>c.seq.join(' ')===q);
+  out.push({d:3,n:(c?c.n:seq.length+'-HIT CHAIN')+' + '+tag,name:c&&c.n,at:seq.length-1,steps:[...ccSteps(seq),{k}]})};
+ const X=CCX[id]||[];cx(X[1],'ULT','ULTIMATE');cx(X[0],'SUP','SUPER');
+ return out;
+}
+const ccTL=t=>(t[1]==='2'?'↓':t[1]==='6'?'→':'')+t[0];
+const ccLbl=s=>s.k==='J'?'↗':s.k==='AH'?'air H':s.k==='AL'?'air L':s.k==='SUP'?'L+S':s.k==='ULT'?'G+S':ccTL(s.tok);
+const ccBtns=s=>s.k==='SUP'?['L','S','SU']:s.k==='ULT'?['G','S','UL']:s.k==='J'?['U']:s.k[0]==='A'?[s.k[1]]:[s.k];
+const ccHint=(s,i)=>i===0?'Get in close, then press '+ccLbl(s)+'.':s.k==='J'?'Hold UP-FORWARD the moment the launcher connects to jump-cancel after them.':s.k[0]==='A'?'Keep holding forward, press '+s.k[1]+' once they are in reach.':
+ s.k==='SUP'?'Press L+S together (or the Super key) as the hit lands.':s.k==='ULT'?'Press G+S together (or the Ultimate key) as the hit lands.':
+ (s.tok[1]==='2'?'Hold DOWN and press ':s.tok[1]==='6'?'Hold FORWARD and press ':'Press ')+s.k+' as the last hit connects.';
+const ccCh=()=>CC.L[CC.ci];
+const ccWin=i=>{const c=ccCh(),m=CCLEN[CC.len]*(c.steps[i]&&c.steps[i].k[0]==='A'?2:1);return [CCW[c.d][0]*m,CCW[c.d][1]*m]};
+const ccKey=()=>P1.ch.id+':'+CC.ci;
+function ccOpen(){CC.L=ccBuild(CH[pick[0]].id);CC.sel=Math.min(CC.sel,CC.L.length-1);S='ccsel';aud.sfx('ok')}
+function ccStart(j){
+ if(CC.L[j].x){aud.sfx('back');return}
+ CC.ci=j;CC.on=1;CC.sp=0;CC.sk=0;CC.att=0;CC.res=null;CC.slow=0;CC.sa=0;TRL.on=0;TR.on=0;REC.play=0;REC.rec=0;showMst=false;showCmb=false;
+ startMatch();PLON=0;S='fight';inputLock=0;ccReset();CC.ph='demo';aud.sfx('start');
+}
+function ccReset(){ // fighters back on their marks, every bit of combo state cleared
+ resetPractice(1);
+ for(const p of[P1,P2]){p.rot=0;p.wb=0;p.bn=0;p.hkd=0;p.chain=[];p.cn=0;p.k='';p.v='';for(const k of'LHSG')p.b[k]=0;p.hq=null;p.bi=null;p.jc=0;p.ff=0;p.adu=0;p.ds=0;p.dscd=0;p.fx=0;p.hflash=0;p.hpT=p.hp;p.cr=0;p.blk=0;p.tchT=0;p.wk=0;p.t=0;p.hit=0;p.phit=-99;p.rage=0;p.adv=0}
+ P1.x=W/2-34;P2.x=W/2+34;P1.face=1;P2.face=-1;P1.mt=100;hs=0;slo=0;kof=0;camZ=1;camK=0;shk=0;
+ const c=ccCh();CC.si=0;CC.cur=-1;CC.r=c.steps.map(()=>({}));CC.t=0;CC.dmg=0;CC.hpL=P2.hp;CC.hits=0;CC.wrong=0;CC.mist=[];CC.drop=null;CC.pq=[];CC.bp=-1;CC.pu=0;CC.pst='idle';CC.fb=null;CC.rin=null;CC.dm=0;
+}
+// P1 input while a challenge runs: the CPU drives your fighter for the demo (and the lead-in of step practice)
+function ccInput(){
+ const me=inp(0),mine=CC.ph==='try'&&!(CC.sp&&CC.si<CC.sk);
+ const a=CC.ph==='demo'||(CC.ph==='try'&&!mine)?ccBot():mine?me:{};
+ if(CC.ph==='demo'||CC.ph==='try')ccIn(a,mine);
+ return a;
+}
+function ccIn(a,mine){ // press log (for timing) and stray presses (WRONG INPUT)
+ const ps=[];for(const k of['L','H','S','G','SU','UL'])if(a['p'+k])ps.push(k);
+ const up=!!a.u;if(up&&!CC.pu)ps.push('U');CC.pu=up;
+ for(const b of ps)CC.pq.push({b,f:fr});if(CC.pq.length>24)CC.pq.splice(0,CC.pq.length-24);
+ if(!mine||CC.drop)return;
+ const w=ccCh().steps[CC.si];if(!w)return;
+ const ok=ccBtns(w),nx=ccCh().steps[CC.si+1],t0=CC.si>0?(CC.r[CC.si-1].st??-99):-99,buf=nx&&CC.pq.some(e=>e.f>=t0&&ok.includes(e.b));
+ for(const b of ps)if(b!=='U'&&!ok.includes(b)&&!(buf&&ccBtns(nx).includes(b))&&!(CC.si>0&&ccBtns(ccCh().steps[CC.si-1]).includes(b)&&fr-(CC.r[CC.si-1].pf??-99)<3)){
+  CC.wrong++;CC.lwf=fr;CC.mist.push('Step '+(CC.si+1)+': WRONG INPUT, pressed '+b+', needed '+ccLbl(w));ccFb('WRONG INPUT','#ff4d6d')}
+}
+const ccFb=(t,c,sub='')=>{CC.fb=[t,50,c,sub]};
+function ccPressF(w){const ok=ccBtns(w);for(let j=CC.pq.length-1;j>=0;j--){const e=CC.pq[j];if(fr-e.f>24)break;if(ok.includes(e.b))return e.f}return fr}
+// engine hook: P1 started a move (go / goSup / goUlt)
+function ccGo(kind,tok,c,mv){
+ if(!(CC.ph==='demo'||CC.ph==='try')||CC.drop)return;
+ const st=ccCh().steps,i=CC.si;if(i>=st.length)return;
+ const w=st[i],air=P1.y<floorOf(P1)-3,r=CC.r[i];
+ r.got=kind==='atk'?(air?'air ':'')+ccTL(tok):kind;
+ const ok=w.k==='SUP'?kind==='SUP':w.k==='ULT'?kind==='ULT':w.k==='J'?false:w.k[0]==='A'?kind==='atk'&&air&&tok[0]===w.k[1]:kind==='atk'&&!air&&tokOk(w.tok,tok);
+ if(!ok){if(CC.ph==='try'&&fr-(CC.lwf??-99)>12){CC.wrong++;CC.mist.push('Step '+(i+1)+': WRONG INPUT, did '+r.got+', needed '+ccLbl(w))}return ccDrop('WRONG INPUT',i,'Needed '+ccLbl(w)+'. The engine did '+r.got+'.')}
+ if(i>0&&w.k[0]!=='A'&&!c){r.pf=ccPressF(w);return ccDrop('COMBO DROPPED',i,'Too late: the last attack had ended, so '+r.got+' started fresh.','LATE')}
+ r.st=fr;r.pf=ccPressF(w);r.mv=mv;r.cm=mv&&mv.cmbN;CC.cur=i;CC.si++;
+ if(mv&&mv.t==='buff')ccLand(i); // buffs never hit: the engine applying them is the proof
+}
+// engine hook: a hit or block event
+function ccEv(type,e){
+ if(type!=='hit'||e.f!==P1||!(CC.ph==='demo'||CC.ph==='try')||CC.drop)return;
+ const i=CC.cur;if(i<0)return;const r=CC.r[i];if(r.hit)return;
+ if(r.mv&&r.mv.t!=='proj'&&r.mv.t!=='burst'&&P1.mv!==r.mv)return;
+ ccLand(i);
+}
+function ccLand(i){
+ const c=ccCh(),r=CC.r[i],st=c.steps;r.hit=fr;
+ if(i>0){const p=CC.r[i-1],ref=st[i].k[0]==='A'?(CC.rin??(p.hit||fr)+CCAIR):(p.hit||fr)+2,off=(r.pf??fr)-ref,[pw,gw]=ccWin(i);r.off=off;
+  r.tm=Math.abs(off)<=pw?'PERFECT':Math.abs(off)<=gw?'GOOD':off<0?'EARLY':'LATE';
+  if((r.tm==='EARLY'||r.tm==='LATE')&&CC.ph==='try')CC.mist.push('Step '+(i+1)+': '+r.tm+' by '+Math.abs(R(off))+' frames')}
+ else r.tm='PERFECT';
+ if(c.name&&i===c.at&&r.cm!==c.name){r.hit=0;return ccDrop('COMBO DROPPED',i,'The chain broke, so '+c.name+' never triggered.')}
+ if(CC.ph==='try')ccFb(r.tm,{PERFECT:'#ff7ad9',GOOD:'#5fe08a',EARLY:'#f5c542',LATE:'#f5c542'}[r.tm]);
+ if(CC.ph==='try'&&CC.sp&&i===CC.sk){CC.ph='ok';CC.t=0;return}
+ if(i===st.length-1){CC.ph=CC.ph==='demo'?'gap':'fin';CC.t=0;aud.sfx('ok')}
+}
+function ccDrop(k,i,why,tm){
+ if(CC.drop)return;CC.drop={k,i,why};const r=CC.r[i];if(r){r.bad=1;if(tm)r.tm=tm}
+ const demo=CC.ph==='demo';CC.dm=demo;CC.ph='fail';CC.t=0;ccFb(demo?'DEMO MISSED':k,'#ff4d6d',why);aud.sfx('back');
+ if(!demo&&!CC.sp){CC.mist.push('Step '+(i+1)+': '+k);ccFinish(0)}
+}
+function ccScore(done){
+ const st=ccCh().steps,r=CC.r,n=st.length,land=r.filter(x=>x.hit).length,tm=r.slice(1).filter(x=>x.hit&&x.tm);
+ const V={PERFECT:100,GOOD:75,EARLY:40,LATE:40},off=tm.filter(x=>x.tm==='EARLY'||x.tm==='LATE').length,gd=tm.filter(x=>x.tm==='GOOD').length;
+ const tAcc=tm.length?R(tm.reduce((a,x)=>a+V[x.tm],0)/tm.length):(land?100:0),exe=R(land/Math.max(1,land+CC.wrong+(done?0:1))*100);
+ let g=0;if(done)g=!CC.wrong&&!off&&!gd?5:!CC.wrong&&!off&&tAcc>=90?4:CC.wrong<=1&&!off?3:CC.wrong<=1&&off<=2?2:1;
+ return {g,done,comp:R(land/n*100),exe,tAcc,dmg:R(CC.dmg),hits:CC.hits,mist:CC.mist.slice(-6),att:CC.att+1};
+}
+const ccStat=()=>{if(P2.hp<CC.hpL)CC.dmg+=CC.hpL-P2.hp;CC.hpL=P2.hp;CC.hits=Math.max(CC.hits,P2.cmb||0)}; // damage and hits as the engine applied them
+function ccFinish(done){
+ ccStat();const s=ccScore(done),k=ccKey(),b=CCS[k];CC.res=s;
+ const better=!b||s.g>b.g||(s.g===b.g&&(s.comp>b.comp||(s.comp===b.comp&&s.tAcc>b.tAcc)));
+ if(better){CCS[k]={g:s.g,comp:s.comp,exe:s.exe,tAcc:s.tAcc,dmg:s.dmg};try{localStorage.setItem('sba_cc',JSON.stringify(CCS))}catch(_){}}
+ s.best=CCS[k];if(done)aud.sfx('clear');
+}
+// the CPU's hands: presses each step at the ideal moment, exactly the inputs a player would use
+function ccBot(){
+ const st=ccCh().steps,i=CC.si,w=st[i],o={},fw=P2.x>P1.x?'r':'l';
+ if(!w||CC.drop)return o;
+ if(CC.bp===i){if(fr-CC.bf<3&&w.tok&&w.tok[1]==='2')o.d=1;if(w.k==='J'){o.u=1;o[fw]=1}return o}
+ if(w.k[0]==='A'){o[fw]=1;if(i>0&&CC.r[i-1].hit&&ccInR()){CC.bp=i;CC.bf=fr;o['p'+w.k[1]]=1}return o}
+ const prev=i>0?CC.r[i-1]:null;
+ if(!prev){if(CC.t<24)return o;if(Math.abs(P2.x-P1.x)>72){o[fw]=1;return o}}
+ else{if(!prev.hit)return o;if(fr-prev.hit<(w.k[0]==='A'?CCAIR:2))return o}
+ CC.bp=i;CC.bf=fr;
+ if(w.k==='SUP'){o.pL=o.pS=1}else if(w.k==='ULT'){o.pG=o.pS=1}else if(w.k==='J'){o.u=1;o[fw]=1}
+ else{o['p'+(w.k[0]==='A'?w.k[1]:w.k)]=1;if(w.tok&&w.tok[1]==='2')o.d=1;if(w.tok&&w.tok[1]==='6')o[fw]=1}
+ return o;
+}
+function ccTick(){
+ CC.t++;if(CC.fb&&--CC.fb[1]<=0)CC.fb=null;ccStat();
+ const pst=CC.pst;CC.pst=P1.st;
+ if(CC.ph==='gap'){if(CC.t>75){ccReset();CC.ph='try'}return}
+ if(CC.ph==='fail'){if(CC.t>80){if(CC.dm){ccCh().x=1;CC.on=0;S='ccsel';return}if(!CC.sp)CC.att++;ccReset();CC.ph='try'}return}
+ if(CC.ph==='ok'){if(CC.t>50){if(!CC.loop){CC.sk++;if(CC.sk>=ccCh().steps.length){CC.sp=0;CC.sk=0}}ccReset();CC.ph='try'}return}
+ if(CC.ph==='fin'){if(CC.t>60){ccFinish(1);CC.ph='res'}return} // results once the finisher has played out
+ if(CC.ph!=='demo'&&CC.ph!=='try')return;
+ const st=ccCh().steps,i=CC.si,w=st[i];
+ if(w&&w.k[0]==='A'&&CC.rin==null&&ccInR())CC.rin=fr+1;
+ // jump cancel: proven by the fighter leaving the ground straight out of the launcher
+ if(w&&w.k==='J'&&i>0&&CC.r[i-1].hit&&P1.st==='idle'&&P1.y<floorOf(P1)-3&&P1.vy<0){
+  const r=CC.r[i];r.got='↑';r.pf=ccPressF(w);
+  if(pst!=='atk')return ccDrop('COMBO DROPPED',i,'Jumped after the launcher finished. Hold UP as it connects.','LATE');
+  r.st=fr;CC.si++;CC.cur=i;ccLand(i);return}
+ const c=CC.cur,r=CC.r[c];
+ if(c>=0&&!r.hit){
+  const m=r.mv,live=(P1.st==='atk'&&P1.mv===m)||(m&&(m.t==='proj'||m.t==='burst')&&PJ.some(p=>p.o===P1));
+  if(!live&&fr-r.st>2)ccDrop('COMBO DROPPED',c,ccLbl(st[c])+' missed: it never connected.');
+ }else if(c>=0&&r.hit&&i<st.length){
+  if(!(P2.cmb>0)||P2.st==='idle'||P2.st==='down'||fr-r.hit>90)ccDrop('COMBO DROPPED',i,'Too late: they recovered before '+ccLbl(w)+'.','LATE');
+ }else if(c<0&&CC.ph==='demo'&&CC.t>240)ccDrop('COMBO DROPPED',0,'Demo timed out.');
+}
+function ccKeys(){
+ if(CC.ph==='res'){
+  if(pr.Enter||padP('pok')){ccStart((CC.ci+1)%CC.L.length);return}
+  if(pr.Backspace||pr.KeyC){S='ccsel';CC.on=0;aud.sfx('back');return}
+ }
+ if(pr.KeyR||padP('ptb')){if(CC.ph!=='demo'&&CC.ph!=='gap'&&!CC.sp)CC.att++;ccReset();CC.ph='try';CC.res=null;aud.sfx('ok')}
+ if(pr.Digit1){CC.sp=0;ccReset();CC.ph='demo';CC.res=null;aud.sfx('ok')}
+ if(pr.Digit2){CC.sp=!CC.sp;CC.sk=0;ccReset();CC.ph='try';CC.res=null;aud.sfx('move')}
+ if(pr.Digit3){CC.loop=!CC.loop;aud.sfx('move')}
+ if(pr.Digit4){CC.slow=(CC.slow+1)%CCSPD.length;aud.sfx('move')}
+ if(pr.Digit5){CC.hide=!CC.hide;aud.sfx('move')}
+ if(pr.Digit6){CC.len=(CC.len+1)%CCLEN.length;aud.sfx('move')}
+ if(CC.sp&&(pr.BracketLeft||pr.BracketRight)){const n=ccCh().steps.length;CC.sk=(CC.sk+(pr.BracketRight?1:n-1))%n;ccReset();CC.ph='try';aud.sfx('move')}
+}
+// challenge list (after picking a fighter)
+function ccSelU(){
+ const n=CC.L.length;
+ if(pr.ArrowUp||pr.KeyW||padP('pu')){CC.sel=(CC.sel+n-1)%n;aud.sfx('move')}
+ if(pr.ArrowDown||pr.KeyS||padP('pd')){CC.sel=(CC.sel+1)%n;aud.sfx('move')}
+ if(pr.Enter||pr.Space||pr.KeyJ||padP('pok'))ccStart(CC.sel);
+ else if(pr.Escape||pr.Backspace||padP('pbk')){S='sel';aud.sfx('back')}
+}
+function ccSelD(){
+ X.fillStyle='#07080f';X.fillRect(0,0,W,H);big('COMBO CHALLENGE',62,46,'#f5c542');
+ const ch=CH[pick[0]];X.textAlign='center';X.font='15px system-ui,sans-serif';X.fillStyle=ch.c2;X.fillText(ch.full,480,88);
+ CC.L.forEach((c,j)=>{const y=102+j*42,b=CCS[ch.id+':'+j];
+  btn(150,y,660,36,'',j===CC.sel,CCC[c.d],()=>{if(CC.sel===j)ccStart(j);else{CC.sel=j;aud.sfx('move')}});
+  X.textAlign='left';X.font='bold 11px system-ui,sans-serif';X.fillStyle=CCC[c.d];X.fillText(CCD[c.d],172,y+22);
+  X.font='17px Impact,"Arial Black",sans-serif';X.fillStyle='#fff';X.fillText(c.n,280,y+24,300);
+  X.font='bold 12px monospace';X.fillStyle='#aab2ce';X.fillText(c.steps.map(ccLbl).join(' › '),560,y+23,180);
+  X.textAlign='right';X.font='18px Impact,sans-serif';X.fillStyle=b?CCGC[b.g]:'#3b4170';X.fillText(c.x?'N/A':b?CCG[b.g]:'–',790,y+25)});
+ X.textAlign='center';X.font='13px system-ui,sans-serif';X.fillStyle='#6b7090';
+ X.fillText('↑↓ choose  ·  Enter start  ·  Esc back  ·  The CPU shows each combo first, then it is your turn',480,525);
+}
+// in-fight panel: the combo, your inputs underneath, timing marks, stats and feedback
+function ccDraw(){
+ if(!CC.on||!P1)return;
+ const c=ccCh(),st=c.steps,n=st.length,bw=58,gap=6,w=Math.max(560,n*(bw+gap)+150),x0=480-w/2,y0=94;
+ X.save();X.fillStyle='#05060cdd';X.fillRect(x0,y0,w,146);X.strokeStyle=CCC[c.d];X.lineWidth=2;X.strokeRect(x0,y0,w,146);
+ X.textAlign='center';X.font='bold 13px system-ui,sans-serif';X.fillStyle=CCC[c.d];
+ const ph=CC.ph==='demo'?'CPU DEMO':CC.sp?'STEP PRACTICE: STEP '+(CC.sk+1)+(CC.loop?' (LOOP)':''):'ATTEMPT '+(CC.att+1);
+ X.fillText(CCD[c.d]+'  ·  '+c.n+'  ·  '+ph,480,y0+17,w-20);
+ X.textAlign='left';X.font='bold 10px system-ui,sans-serif';X.fillStyle='#8892b0';X.fillText('COMBO',x0+12,y0+43);X.fillText('YOU',x0+12,y0+75);X.fillText('TIMING',x0+12,y0+97);
+ const bx=j=>x0+78+j*(bw+gap);
+ st.forEach((s,j)=>{const x=bx(j),r=CC.r[j]||{},cpu=CC.sp&&j<CC.sk,act=j===CC.si&&(CC.ph==='try'||CC.ph==='demo'),pressed=CC.ph==='demo'&&CC.bp===j&&fr-CC.bf<14;
+  X.globalAlpha=cpu?.45:1;
+  X.fillStyle=r.bad?'#7f1d1d':r.hit?'#166534':pressed?'#a16207':act?'#1e2a55':'#151829';X.fillRect(x,y0+26,bw,26);
+  X.strokeStyle=r.bad?'#f87171':r.hit?'#4ade80':act?(fr%20<10?'#fff':CCC[c.d]):'#3b4170';X.lineWidth=act?2:1;X.strokeRect(x,y0+26,bw,26);
+  X.textAlign='center';X.fillStyle='#fff';X.font='bold 14px monospace';
+  X.fillText(CC.hide&&CC.ph==='try'&&!r.hit&&!r.bad?'?':ccLbl(s),x+bw/2,y0+44,bw-4);
+  if(cpu){X.font='bold 9px system-ui';X.fillStyle='#aab2ce';X.fillText('CPU',x+bw/2,y0+62)}
+  if(r.got){X.font='bold 12px monospace';X.fillStyle=r.bad?'#f87171':'#e2e8f0';X.fillText(r.got,x+bw/2,y0+76,bw)}
+  if(r.tm){X.font='bold 9px system-ui';X.fillStyle={PERFECT:'#ff7ad9',GOOD:'#5fe08a',EARLY:'#f5c542',LATE:'#f5c542'}[r.tm]||'#aaa';X.fillText(r.tm,x+bw/2,y0+87)}
+  if(j>0){const [pw,gw]=ccWin(j),sc=(bw/2-2)/Math.max(gw*1.6,1),cx=x+bw/2,yy=y0+93; // timing bar: perfect zone, good zone, then early / late
+   X.fillStyle='#3f2d0c';X.fillRect(x,yy,bw,5);X.fillStyle='#14532d';X.fillRect(cx-gw*sc,yy,gw*2*sc,5);X.fillStyle='#9d174d';X.fillRect(cx-pw*sc,yy,pw*2*sc,5);
+   if(r.off!=null){const mx=Math.max(x,Math.min(x+bw,cx+r.off*sc));X.fillStyle='#fff';X.fillRect(mx-1,yy-3,2,11)}}
+  X.globalAlpha=1});
+ const s=ccScore(CC.ph==='fin'||CC.ph==='res'),lan=CC.r.filter(x=>x.hit).length;
+ X.textAlign='center';X.font='bold 12px system-ui,sans-serif';X.fillStyle='#dce2f5';
+ X.fillText('HITS '+CC.hits+'   ·   DAMAGE '+R(CC.dmg)+'   ·   '+R(lan/n*100)+'% COMPLETE   ·   MISTAKES '+CC.wrong+'   ·   SPEED '+(100/CCSPD[CC.slow])+'%   ·   TIMING x'+CCLEN[CC.len],480,y0+116,w-20);
+ X.font='11px system-ui,sans-serif';X.fillStyle='#8892b0';
+ const nx=st[Math.min(CC.si,n-1)];
+ X.fillText(c.d===0&&CC.ph==='try'&&!CC.drop?'NEXT: '+ccHint(nx,CC.si):'1 demo  ·  2 step practice  ·  [ ] pick step  ·  3 loop  ·  4 slow-mo  ·  5 hide prompts  ·  6 timing  ·  R reset  ·  Esc pause',480,y0+136,w-20);
+ X.restore();
+ if(CC.ph==='gap'){big('YOUR TURN',300,52,'#5fe08a')}
+ if(CC.fb){X.save();X.globalAlpha=Math.min(1,CC.fb[1]/15);big(CC.fb[0],290,CC.fb[0].length>10?44:52,CC.fb[2]);
+  if(CC.fb[3]){X.font='bold 15px system-ui,sans-serif';X.fillStyle='#fff';X.textAlign='center';X.fillText(CC.fb[3],480,318,W-80)}X.restore()}
+ if(CC.ph==='res'&&CC.res)ccResD(CC.res);
+}
+function ccResD(s){
+ X.save();X.fillStyle='#05060cf0';X.fillRect(210,150,540,340);X.strokeStyle=CCGC[s.g];X.lineWidth=3;X.strokeRect(210,150,540,340);
+ X.textAlign='center';X.font='bold 14px system-ui,sans-serif';X.fillStyle='#aab2ce';X.fillText(ccCh().n+'  ·  CHALLENGE COMPLETE',480,176);
+ X.font='86px Bangers,Impact,sans-serif';X.fillStyle=CCGC[s.g];X.fillText(CCG[s.g],330,272);
+ X.textAlign='left';X.font='14px system-ui,sans-serif';
+ [['Combo completion',s.comp+'%'],['Execution accuracy',s.exe+'%'],['Timing accuracy',s.tAcc+'%'],['Damage',s.dmg],['Hits',s.hits],['Attempts',s.att],['Best',s.best?CCG[s.best.g]+'  ('+s.best.tAcc+'% timing)':'-']]
+  .forEach(([a,b],k)=>{X.fillStyle='#8892b0';X.fillText(a,430,200+k*21);X.fillStyle='#fff';X.textAlign='right';X.fillText(String(b),730,200+k*21);X.textAlign='left'});
+ X.font='12px system-ui,sans-serif';X.fillStyle=s.mist.length?'#f5c542':'#5fe08a';
+ (s.mist.length?s.mist.slice(0,4):['No mistakes. Clean execution.']).forEach((m,k)=>X.fillText(m,232,360+k*17,500));
+ X.restore();
+ btn(232,440,150,36,'RETRY (R)',false,'#3fc1d9',()=>{CC.att++;ccReset();CC.ph='try';CC.res=null});
+ btn(405,440,150,36,'NEXT (ENTER)',true,'#ff2e88',()=>ccStart((CC.ci+1)%CC.L.length));
+ btn(578,440,150,36,'LIST (C)',false,'#3fc1d9',()=>{S='ccsel';CC.on=0});
+}
+
 loadSave();
 let last=0,acc=0;
 let LERR=0;
@@ -3849,7 +4103,7 @@ function loop(t){
  if(!last)last=t;
  acc+=Math.min(50,t-last);last=t;
  try{
- while(acc>=16.67){if(NET.on&&NET.live)netTick();else if(NET.on){slo=0;step()}else if(slo>0){slo--;if(slo%3===0)step()}else step();acc-=16.67}
+ while(acc>=16.67){if(NET.on&&NET.live)netTick();else if(NET.on){slo=0;step()}else if(slo>0){slo--;if(slo%3===0)step()}else if(CC.on&&CC.slow&&S==='fight'){if(++CC.sa>=CCSPD[CC.slow]){CC.sa=0;step()}}else step();acc-=16.67}
  if(NET.on&&t-(NET.pT||0)>=1000){NET.pT=t;netSend({t:'ping',ts:performance.now()})}
  draw();if(LERR>0)LERR-=.02;
  }catch(e){console.error(e);acc=0;if(NET.on){try{netClose('Match error: '+(e.message||e))}catch(_){}}else if(++LERR>30){LERR=0;try{goMenu()}catch(_){}}}

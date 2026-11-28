@@ -1,5 +1,11 @@
 # Changelog
 
+## v107
+- Combo Challenge training mode
+- CPU demos, then you try
+- Timing grades D to S+
+- Step practice, loop, slow-mo
+
 ## v106
 - New fighter: Tony
 - Trans man, rushdown boxer
