@@ -1,13 +1,13 @@
-# Move Mechanics (v111)
+# Move Mechanics
 
-100 mechanics, each attached to existing moves. Terms follow common fighting-game usage (see Infil's glossary, Dustloop, SuperCombo wiki).
+100 mechanics, each attached to existing moves. Terms follow common fighting-game usage (Infil's glossary, Dustloop, SuperCombo wiki).
 
 | # | Mechanic | What it does | On moves |
 |---|---|---|---|
-| 1 | Ground Bounce | Spikes an airborne foe into the floor; they bounce back up, comboable. | Brutus Air Heavy, Titan Air Heavy |
-| 2 | Crumple | Grounded foe slowly folds over with long hitstun. | Rex Heavy, Tommy Heavy |
+| 1 | Ground Bounce | Spikes an airborne foe into the floor; they bounce back up, comboable. | Brutus Air Heavy, Titan Air Heavy, Anvil Air Heavy |
+| 2 | Crumple | Grounded foe slowly folds over with long hitstun. | Rex Heavy, Tommy Heavy, Anvil Heavy |
 | 3 | Spin Knockdown | Spins the foe into a hard knockdown. | Danny Heavy |
-| 4 | Hard Knockdown | Foe cannot tech the landing. | Brutus Grab, Will Grab |
+| 4 | Hard Knockdown | Foe cannot tech the landing. | Brutus Grab, Will Grab, Anvil Grab |
 | 5 | Stagger | Foe stumbles back with extra stun. | 40oz Heavy, Rex Light |
 | 6 | Pull-In | Yanks the foe toward you on hit. | Donna Special, Kira Special |
 | 7 | Cross-Under | Swaps sides with the foe on hit. | Shade Heavy |
@@ -23,7 +23,7 @@
 | 17 | Tumble | Airborne foe tumbles with extra stun. | Kira Air Heavy |
 | 18 | Vacuum | Sucks the foe in while the move is active. | Danny Ultimate, Volt Ultimate |
 | 19 | Juggle Refresh | Gives back some juggle points: longer air combos. | Tommy Light, Rex Air Light |
-| 20 | Corner Carry | Drives you and the foe toward the wall. | Titan Special, Brutus Heavy |
+| 20 | Corner Carry | Drives you and the foe toward the wall. | Titan Special, Brutus Heavy, Oda Heavy |
 | 21 | Poison | Drains 1 HP every 20 frames for 4 seconds. Cannot K.O. | Donna Light, Donna Super |
 | 22 | Bleed | Foe loses HP while moving for 3 seconds. | Shade Light, Shade Air Light |
 | 23 | Ignite | Sets the foe on fire. | Ember Heavy, Charcoal Special |
@@ -37,7 +37,7 @@
 | 31 | Weaken | Foe deals 25% less damage. | Ghost Special, Kingpin Special |
 | 32 | Armor Break | Foe takes 15% more damage. | Titan Grab, Rex Grab |
 | 33 | Meter Lock | Foe cannot gain meter. | Kingpin Heavy |
-| 34 | Meter Drain | Steals 15 meter. | Kingpin Grab, Volt Special |
+| 34 | Meter Drain | Steals 15 meter. | Kingpin Grab, Volt Special, Chairman Light |
 | 35 | Rage Drain | Burns 25 of the foe's rage. | Sensei Grab |
 | 36 | Guard Crush | Cracks the foe's guard meter on hit or block. | Brutus Special, Titan Ultimate |
 | 37 | Leg Lock | Foe cannot dash. | Tommy Grab, Kira Grab |
@@ -57,15 +57,15 @@
 | 51 | Power Charge | Your next attack deals 20% more. | Titan Air Light, Tony Heavy |
 | 52 | Focus | Doubles your meter gain for 3 seconds. | Sensei Air Light |
 | 53 | Regeneration | Heals 1 HP every half second for 3 seconds. | Tony Super, Charcoal Light |
-| 54 | Iron Skin | You take 20% less damage for 3 seconds. | Titan Super, Brutus Air Special |
+| 54 | Iron Skin | You take 20% less damage for 3 seconds. | Titan Super, Brutus Air Special, Chairman Super |
 | 55 | Momentum | Each hit in a combo stacks +5% damage (max 5). | Tommy Air Light, Kira Ultimate |
 | 56 | Hit and Run | Hops back after the hit. | Kira Air Special, Shade Air Special |
 | 57 | Lunge | Surges forward as it starts. | Tommy Super, Charcoal Grab |
 | 58 | Homing | Turns and closes distance during startup. | Shade Super, Tony Ultimate |
 | 59 | Free Cancel | Recovery is cut on hit: act straight away. | Tony Air Light, Danny Air Light |
 | 60 | Dash Cancel | Dashes through after the hit. | Kira Super |
-| 61 | Hyper Armor | Absorbs every hit during active frames (takes half damage). | Titan Ultimate, Brutus Ultimate |
-| 62 | Super Armor | Absorbs the first hit during startup. | Brutus Heavy, 40oz Special |
+| 61 | Hyper Armor | Absorbs every hit during active frames (takes half damage). | Titan Ultimate, Brutus Ultimate, Mammoth Ultimate |
+| 62 | Super Armor | Absorbs the first hit during startup. | Brutus Heavy, 40oz Special, Mammoth Heavy, Oda Special |
 | 63 | Invincible Start | Cannot be hit for the first frames. | Rex Heavy, Ember Super |
 | 64 | Projectile Invuln | Passes through projectiles. | Kira Special, Danny Super |
 | 65 | Low Crush | Hops over low attacks. | Kira Heavy, Tommy Heavy |
@@ -80,7 +80,7 @@
 | 74 | Recovery Guard | Recovery frames auto-block. | Will Special, Titan Special |
 | 75 | Evasive Step | Strikes miss during the first 6 frames. | Shade Light, Ghost Light |
 | 76 | Backstab | +25% when hitting a foe from behind. | Shade Heavy, Ghost Heavy |
-| 77 | Execution | +50% against a foe under 20% HP. | Shade Ultimate, Kingpin Ultimate |
+| 77 | Execution | +50% against a foe under 20% HP. | Shade Ultimate, Kingpin Ultimate, Chairman Ultimate |
 | 78 | Desperation | +25% while you are under 25% HP. | 40oz Ultimate, Rex Ultimate |
 | 79 | Cornered | +15% when the foe is near a wall. | Brutus Grab, Titan Light |
 | 80 | Anti-Air | +20% against airborne foes. | Sensei Light, Will Light |
@@ -94,7 +94,7 @@
 | 88 | Echo Hit | An echo strikes again 18 frames later for 40%. | Ghost Special, Sensei Super |
 | 89 | Double Tap | A second hit lands 6 frames later for 30%. | Tony Air Heavy, Rex Light |
 | 90 | Shockwave | If it whiffs, a floor ripple still hits a grounded foe in front. | Titan Air Special, Brutus Super |
-| 91 | Tremor | Shakes the floor: grounded foe is stunned 6 frames longer. | Brutus Air Special, 40oz Air Special |
+| 91 | Tremor | Shakes the floor: grounded foe is stunned 6 frames longer. | Brutus Air Special, 40oz Air Special, Oda Air Special, Mammoth Air Special |
 | 92 | Blink Strike | Teleports behind the foe after the hit. | Ghost Air Light, Shade Special |
 | 93 | Time Stop | Huge hit-stop for a dramatic impact. | Kingpin Special, Sensei Ultimate |
 | 94 | Slow-Mo Finish | A K.O. with it plays in slow motion. | Rex Ultimate, Tommy Ultimate |

@@ -151,7 +151,8 @@ const aud=(()=>{
   danny:{p:165,v:[650,1400],g:.05,w:0,b:.3},   will:{p:108,v:[580,1000],g:.3,w:0,b:.2},
   donna:{p:235,v:[600,1700],g:.1,w:0,b:.45},   ghost:{p:68,v:[350,800],g:.2,w:.3,b:.9},
   fortyoz:{p:100,v:[700,1050],g:.75,w:.6,b:.25},charcoal:{p:115,v:[680,1150],g:.35,w:.15,b:.2},
-  tony:{p:120,v:[660,1200],g:.2,w:0,b:.25}
+  tony:{p:120,v:[660,1200],g:.2,w:0,b:.25},
+  mammoth:{p:68,v:[500,800],g:.75,w:0,b:.3},anvil:{p:150,v:[650,1050],g:.4,w:0,b:.25},oda:{p:74,v:[500,850],g:.6,w:0,b:.35},chairman:{p:88,v:[600,950],g:.35,w:0,b:.2}
  };
  // formant "voice": buzzy source -> 2 vowel filters, pitch contour per grunt type
  function voice(id,kind){
@@ -181,7 +182,7 @@ const aud=(()=>{
    case 'volt':noise(.08,.12*sv*h,2000,6000);tone(1400,.05,'square',.05*sv,700);break;
    case 'ember':noise(.14,.14*sv*h,300,1400);break;
    case 'shade':case 'kira':noise(.05,.1*sv*h,3000,7000);tone(1800,.04,'sine',.05*sv,1200);break;
-   case 'titan':case 'brutus':case 'kingpin':tone(60,.16,'sine',.25*sv*h,30);break;
+   case 'titan':case 'brutus':case 'kingpin':case 'mammoth':case 'anvil':case 'oda':case 'chairman':tone(60,.16,'sine',.25*sv*h,30);break;
    case 'will':tone(700,.1,'square',.08*sv*h,400);tone(1050,.08,'triangle',.06*sv,600);break;
    case 'donna':noise(.04,.16*sv*h,2500,7500);tone(2200,.03,'square',.05*sv,900);break;
    case 'fortyoz':tone(2600,.12,'triangle',.07*sv*h,1900);tone(3400,.09,'sine',.05*sv,2500,.02);noise(.1,.09*sv,4000,9000);break;
@@ -490,6 +491,59 @@ const CH=[
   {rex:{me:"You taught half this city to box, Rex. Watch what I learned.",them:"Keep that guard up, Monarch. I don't go easy."}},
   ['Still standing. Still me.','Float in. Hit hard. Go home.'],
   ['Tony takes the Circuit belt and opens a boxing club where everyone trains as who they are.','His first fight poster hangs above the door, his name finally printed right.']
+
+ ),
+ mk('mammoth','MAMMOTH','MARCUS "MAMMOTH" REYES','MAMMOTH','Heavy Brawler','#a8a29e','#facc15','#3f3f46','Advanced',
+  135,2.3,-12,1.26,1.5,1.34,
+  M(14,6,28,14,84,30,10,-7,{t:'dash',dx:8.5,arm:1,k:'p'}),
+  'Demolition Charge','Armored shoulder charge that plows straight through jabs.',72,7,
+  'Everything comes down eventually.',
+  'Twenty years swinging a wrecking ball for the city. The Board bought his crew and pointed him at the fighters.',
+  'Slow, armored, every hit knocks you across the stage.',
+  'Quiet, tired, honest, enormous.',
+  ['Hard hat stays on.','I knock down buildings for a living.'],
+  {titan:{me:"Big man. Let us see who moves first.",them:"Nobody has moved me since the draft, Mammoth."}},
+  ['Site cleared.','Another one for the rubble pile.'],
+  ['Mammoth buys his old crew out from under the Board and rebuilds the gyms he was paid to tear down.','Every new ring in the city has his initials stamped in the steel.']
+ ),
+ mk('anvil','ANVIL','GRETA "THE ANVIL" VOLKOVA','THE ANVIL','Heavy Grappler','#dc2626','#f97316','#450a0a','Advanced',
+  130,2.5,-12.5,1.22,1.42,1.32,
+  M(10,3,26,16,76,30,5,-12,{t:'grab',k:'b',slam:1}),
+  'Deadlift Slam','Command grab: picks the foe up off the floor and drops them like a barbell.',70,2,
+  'Lift with your legs. Hit with everything.',
+  'World-record strongwoman. The Board covers her federation fees, and in return she guards the chairman.',
+  'Command grabs, armored slams, huge damage up close.',
+  'Blunt, proud, precise, competitive.',
+  ['Chalk up.','I lift more than you weigh. Twice.'],
+  {brutus:{me:"They call you a beast. I call you a warm-up set.",them:"Come lift THIS, Anvil!"}},
+  ['New personal best.','Rack it.'],
+  ['Greta quits the Board and opens a free strongman hall under the Iron Pit.','Brutus spots her on every lift. Neither will admit who is stronger.']
+ ),
+ mk('oda','ODA','KENJI "MOUNTAIN" ODA','MOUNTAIN','Heavy Sumo','#1d4ed8','#e0e7ff','#1e1b4b','Intermediate',
+  140,2.2,-11.5,1.28,1.45,1.3,
+  M(9,8,22,12,74,26,12,-3,{t:'dash',dx:11,arm:1,k:'p'}),
+  'Oshidashi Charge','Armored push-out charge that shoves the foe toward the wall.',64,4,
+  'The ring is small. You are leaving it.',
+  'Former top-division sumo wrestler. Retired after a rigged bout, then hired by the Board to guard its arena.',
+  'Pushes, palms and body presses. Owns the space in front of him.',
+  'Calm, polite, ritual-minded, immovable.',
+  ['Salt for the ring.','Bow. Then fall.'],
+  {sensei:{me:"Old master. Your stance is good. Mine is heavier.",them:"A mountain still bows to the wind, Oda."}},
+  ['Out of the ring.','The mountain does not move.'],
+  ['Kenji opens an honest stable for street kids and teaches them to bow before every fight.','The Board’s arena becomes a public dohyo. Entry is free.']
+ ),
+ mk('chairman','CHAIRMAN','AUGUSTUS CRANE, THE CHAIRMAN','THE CHAIRMAN','Heavy Boss','#e5e7eb','#94a3b8','#1f2937','Expert',
+  132,2.4,-12,1.22,1.38,1.3,
+  M(13,2,26,10,50,24,7,-6,{t:'proj',vx:7,k:'b'}),
+  'Hostile Bid','Flicks a heavy silver coin that cracks across the stage.',60,8,
+  'Everyone has a price. Yours was low.',
+  'Head of the Board, the money behind the money. Built like a vault and wears armor under a tailored suit.',
+  'Zoning coins, armored buffs and a crushing ultimate.',
+  'Cold, patient, smug, ruthless.',
+  ['The meeting is called to order.','Let us discuss your contract.'],
+  {kingpin:{me:"You were a useful employee, Kingpin. Were.",them:"I built this city. You just bought it."}},
+  ['Motion carried.','Meeting adjourned.'],
+  ['Augustus takes the Circuit public and owns every share. For one night.','By morning the fighters have bought him out with his own ledgers.']
  )
 ];
 
@@ -511,10 +565,14 @@ const AS={
  tony:{n:'MONARCH DIVE',t:'dash',s:6,a:12,r:16,d:11,w:62,h:22,dx:7,vy:7,kx:6,ky:-8,k:'k',ya:10,yb:30},
  charcoal:{n:'ASH DROP',t:'proj',s:8,a:2,r:18,d:9,w:50,h:30,vx:4,vy:6,g:.15,k:'p',burst:1,smk:1},
  donna:{n:'WHIP SNAP',s:8,a:4,r:16,d:10,w:140,h:26,kx:4,ky:-4,k:'b',whip:1},
+ mammoth:{n:'STEEL BEAM DROP',t:'dash',s:8,a:16,r:24,d:16,w:80,h:30,dx:2,vy:15,kx:7,ky:-7,k:'b',arm:1,ya:30,yb:46},
+ anvil:{n:'PLATE DROP',t:'dash',s:8,a:16,r:22,d:15,w:74,h:30,dx:3,vy:14,kx:7,ky:-7,k:'b',ya:20,yb:40},
+ oda:{n:'BODY PRESS',t:'dash',s:8,a:18,r:26,d:16,w:86,h:30,dx:3,vy:14,kx:7,ky:-6,k:'b',ya:20,yb:30},
+ chairman:{n:'GOLDEN PARACHUTE',t:'dash',s:6,a:14,r:18,d:12,w:66,h:22,dx:5,vy:6,kx:6,ky:-8,k:'b',ya:10,yb:30},
  kingpin:{n:'GOLDEN JUDGMENT',t:'boss',s:6,a:16,r:16,d:7,w:78,h:18,dx:8,vy:6,kx:6,ky:-6,k:'b'}
 };
 
-const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16];   // selectable (Kingpin = 8, unlockable)
+const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20];   // selectable (Kingpin = 8, unlockable)
 // Ultimates: G+S with a FULL special meter. Super-freeze, startup invulnerable, high min damage scaling.
 const ULT={
  rex:{n:'FLATLINE',t:'proj',s:8,a:2,r:26,d:10,w:50,h:30,vx:.01,pl:4,k:'b',burst:1,elec:1,bd:30,br:140,kx:6,ky:-14},
@@ -533,6 +591,10 @@ const ULT={
  fortyoz:{n:'LAST CALL MOLOTOV',t:'proj',s:10,a:2,r:26,d:10,w:50,h:30,vx:6,vy:-7,g:.3,k:'b',burst:1,bd:30,br:120,pil:1},
  tony:{n:'METAMORPHOSIS',t:'boss',s:5,a:28,r:22,d:6,hits:6,hi2:4,w:76,h:18,dx:6,k:'p'},
  charcoal:{n:'JERK PIT',t:'proj',s:10,a:2,r:24,d:14,w:60,h:30,vx:5,low:1,pl:120,k:'b',burn:360,kx:4,ky:-6},
+ mammoth:{n:'CONTROLLED DEMOLITION',t:'proj',s:14,a:4,r:30,d:12,w:50,h:40,vx:.01,pl:1,hop:-9,k:'b',burst:1,bd:34,br:180,quake:1,arm:1},
+ anvil:{n:'WORLD RECORD',t:'grab',slam:1,reps:2,s:8,a:5,r:30,d:28,w:92,h:34,kx:8,ky:-14,k:'b',quake:1},
+ oda:{n:'YOKOZUNA',t:'boss',s:5,a:30,r:24,d:6,hits:8,hi2:4,w:80,h:16,dx:6,k:'p'},
+ chairman:{n:'MARKET CRASH',t:'proj',s:10,a:2,r:28,d:12,w:50,h:30,vx:6,vy:-7,g:.3,k:'b',burst:1,bd:32,br:140,pil:1},
  donna:{n:'BLACK WIDOW WEB',t:'proj',s:10,a:2,r:26,d:30,w:70,h:90,vx:4.5,pl:110,k:'b',kx:4,ky:-10}
 };
 // 4 airborne moves each: air Light, air Heavy, air Down+Heavy, air Special (AS table)
@@ -553,6 +615,10 @@ const AIR={
  ghost:{L:{n:'COLD TOUCH',s:-1,w:6,h:20},H:{n:'SOUL GRASP',q:1.1,kx:-4,ky:-6,w:10},D:{n:'SPECTRAL DIVE',t:'dash',dx:6,vy:9,q:1.05,ky:-8,ya:10,yb:30}},
  fortyoz:{L:{n:'SLOPPY SWING',s:0,w:2,q:1.1},H:{n:'BOTTLE BONK',q:1.25,ky:5,kx:4,ya:-30,yb:20},D:{n:'KEG STAND',t:'dash',dx:0,vy:13,q:1.2,ky:-7,ya:30,yb:46}},
  tony:{L:{n:'FLUTTER JAB',s:-1,w:6},H:{n:'WING KICK',k:'k',q:1.1,kx:6,ky:-4,w:10},D:{n:'DROP HAMMER',t:'dash',dx:3,vy:13,q:1.15,ky:-7,ya:20,yb:40}},
+ mammoth:{L:{n:'HARD HAT',s:0,w:-2,q:1.15},H:{n:'SLEDGE SWING',s:2,q:1.3,ky:6,kx:3,ya:-30,yb:30},D:{n:'GIRDER FALL',t:'dash',dx:1,vy:16,q:1.35,w:24,arm:1,ky:-8,ya:30,yb:46}},
+ anvil:{L:{n:'CHALK SLAP',s:0,w:-2,q:1.1},H:{n:'PRESS OUT',s:2,q:1.3,kx:6,ky:-3},D:{n:'DROP SET',t:'dash',dx:1,vy:15,q:1.3,w:22,ky:-8,ya:30,yb:46}},
+ oda:{L:{n:'TSUPPARI',s:0,w:2,q:1.1},H:{n:'FLYING PALM',s:2,q:1.25,kx:9,ky:-2},D:{n:'MOUNTAIN FALL',t:'dash',dx:0,vy:16,q:1.35,w:28,ky:-8,ya:30,yb:46}},
+ chairman:{L:{n:'CUFFLINK',s:-1,w:4},H:{n:'BRIEFCASE',q:1.2,kx:8,ky:-3,w:8},D:{n:'STOCK DROP',t:'dash',dx:2,vy:14,q:1.2,ky:-7,ya:20,yb:40}},
  charcoal:{L:{n:'EMBER FLICK',s:-1,w:6},H:{n:'SMOKE KICK',k:'k',q:1.1,kx:6,ky:-4,smk:1},D:{n:'COAL STOMP',t:'dash',dx:2,vy:14,k:'k',q:1.2,ky:-7,ya:30,yb:46}}
 };
 // Super: LIGHT + SPECIAL with half meter (50)
@@ -573,6 +639,10 @@ const SUP={
  ghost:{n:'POSSESS',t:'grab',s:6,a:4,r:26,d:20,w:80,h:44,kx:-8,ky:-8,k:'p'},
  fortyoz:{n:'BEER BURP',t:'proj',s:8,a:2,r:20,d:6,w:50,h:20,vx:3.2,pl:40,k:'b',conf:240,kx:2,ky:-3},
  tony:{n:'CHRYSALIS',t:'buff',heal:16,armT:150,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
+ mammoth:{n:'JACKHAMMER',t:'boss',s:6,a:26,r:24,d:5,hits:6,hi2:4,w:70,h:16,dx:2,k:'p'},
+ anvil:{n:'CLEAN AND JERK',t:'grab',slam:1,s:6,a:4,r:24,d:28,w:84,h:30,kx:8,ky:-12,k:'b'},
+ oda:{n:'SHIKO STOMP',t:'proj',s:12,a:2,r:24,d:14,w:60,h:30,vx:5,low:1,pl:60,k:'b',kx:4,ky:-8},
+ chairman:{n:'HOSTILE TAKEOVER',t:'buff',heal:18,armT:150,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
  charcoal:{n:'SCOTCH BONNET BREATH',t:'proj',s:7,a:2,r:22,d:8,w:50,h:30,vx:6,pl:22,k:'p',burst:1,bd:16,br:70}
 };
 function goSup(f){
@@ -599,6 +669,10 @@ const COMBOS={
  will:[CB('H H H','RIOT CONTROL','wall'),CB('L L H','BATON JAB','stun'),CB('L2 H6 S','SHIELD RUSH','knock'),CB('L H H6','BREACH','launch'),CB('L L H L H S','TEN-CODE','wall')],
  ghost:[CB('L L H','PHASE CUT','stun'),CB('L H S','POLTERGEIST','launch'),CB('L2 L2 H','COLD SPOT','knock'),CB('H L H6','POSSESSION','wall'),CB('L L6 L L H S','UNFINISHED BUSINESS','launch')],
  fortyoz:[CB('H H H','BAR FIGHT','wall'),CB('L L H','STUMBLE JAB','stun'),CB('L H S','HAPPY HOUR','launch'),CB('L2 H2 H','LAST ORDERS','knock'),CB('L L6 H6 L H S','ONE MORE ROUND','wall')],
+ mammoth:[CB('H H H','WRECKING CREW','knock'),CB('L L H6','HARD HAT ZONE','stun'),CB('L H H6 S','TEARDOWN','wall'),CB('L2 H2 H','FOUNDATION CRACK','launch'),CB('H6 H H S','CONDEMNED','wall')],
+ anvil:[CB('L L H','WARM-UP SET','knock'),CB('H H6 H','SUPERSET','wall'),CB('L2 H2 S','DEADLIFT','launch'),CB('L H L H','REP SCHEME','stun'),CB('L L H6 H S','MAX OUT','wall')],
+ oda:[CB('L L L H','TSUPPARI RUSH','wall'),CB('L H S','OSHIDASHI','wall'),CB('L2 H2 H','SHIKO','knock'),CB('H L H6','YORIKIRI','launch'),CB('L L L H6 H S','GRAND CHAMPION','wall')],
+ chairman:[CB('L L H','FINE PRINT','stun'),CB('L H S','BUYOUT','wall'),CB('L2 H2 H','LIQUIDATION','knock'),CB('H L H6','DIVIDEND','launch'),CB('L L H L H6 S','HOSTILE MERGER','wall')],
  tony:[CB('L L H','ONE-TWO WING','knock'),CB('L H S','TAKE FLIGHT','launch'),CB('L2 L2 H2','LOW FLUTTER','knock'),CB('H L H6','TRUE NAME','wall'),CB('L L6 L H H6 S','FULL BLOOM','launch')],
  charcoal:[CB('L L H','SMOKE RING','stun'),CB('L H S','SMOKESTACK','launch'),CB('L2 L2 H2','COAL SWEEP','knock'),CB('H H6 S','JERK PIT','wall'),CB('L L6 L H H6 S','SCOTCH BONNET','launch')],
  donna:[CB('L L H','LASH COMBO','stun'),CB('L H S','VENOM STRIKE','wall'),CB('L2 L2 H2','COILING SWEEP','knock'),CB('H L H','WIDOW BITE','launch'),CB('L L6 L H L H6','DIRTY COP','wall')]
@@ -757,9 +831,9 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
-// CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16
+// CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16 mammoth17 anvil18 oda19 chairman20
 const STORY=[
  {t:'THE COMEBACK',p:0,o:2,lv:0,pre:['Rex’s heart stopped in the ring two years ago.','Tonight he walks into the Iron Pit with a pacemaker set to redline.','The house monster is waiting, chains and all.'],post:['Brutus hits the floor. The crowd goes silent.','"The Kingpin sold me too," Brutus growls. "Find him. I’ll be right behind you."']},
  {t:'THE PACKAGE',p:3,o:6,lv:1,pre:['Kira kept the Kingpin’s package. Inside: the Circuit’s rigging ledger.','The syndicate sends its best assassin to get it back.'],post:['Nightshade vanishes into the dark, empty-handed.','Kira hands the ledger to the one fighter she trusts: Rex.']},
@@ -792,7 +866,17 @@ const STORY=[
  {t:'QUALIFIERS',p:7,o:2,lv:3,pre:['The qualifiers pit old friends against each other on live TV.','Titan and Brutus promised they’d never hold back.'],post:['They don’t. The arena shakes. The crowd chants both names.','Backstage, Danny finds the Board rigging the bracket.']},
  {t:'BLACKOUT',p:1,o:13,lv:3,pre:['Danny cuts the power to stop the rigged bracket.','Ghost is waiting in the dark, under orders to stop him.'],post:['Ghost lets the switch drop. "I’m done counting for crooks."','Every screen in the arena shows the Board’s ledgers live.']},
  {t:'THE BOARDROOM',p:3,o:6,lv:3,pre:['The Board’s chairman flees into the private boxes.','Kira and Nightshade race for him. Old rivals, one target.'],post:['They corner him together. Neither one admits who got there first.','The chairman laughs. "You think I’m the top? Look at the roof."']},
- {t:'CROWN OF THE CITY',p:0,o:8,lv:4,pre:['The Kingpin is back on his throne, now wearing the Board’s silver crown.','Every fighter in the city is in the stands. Rex steps into the ring alone.'],post:['The crown hits the canvas and rolls to Rex’s feet. He kicks it into the crowd.','The Circuit belongs to the fighters now. Rex’s pacemaker beats steady and slow.']}
+ {t:'CROWN OF THE CITY',p:0,o:8,lv:4,pre:['The Kingpin is back on his throne, now wearing the Board’s silver crown.','Every fighter in the city is in the stands. Rex steps into the ring alone.'],post:['The crown hits the canvas and rolls to Rex’s feet. He kicks it into the crowd.','The Circuit belongs to the fighters now. Rex’s pacemaker beats steady and slow.']},
+ {t:'DEMOLITION DAY',p:7,o:17,lv:4,pre:['The Board answers the fighters with a wrecking crew.','At the front walks Mammoth, a man who knocks down buildings for a living.','Titan plants his feet at the gym door.'],post:['Mammoth sits down in the rubble, breathing hard.','"They own my crew’s pensions," he says. "I swing where they point."']},
+ {t:'SALVAGE',p:17,o:14,lv:1,pre:['Mammoth wants out. First he needs the crew’s contracts.','Earl is guarding the Board’s filing cabinets. Badly.'],post:['Earl hands over the keys without much of a fight.','"Didn’t like those guys anyway," he mutters.']},
+ {t:'THE ANVIL',p:12,o:18,lv:4,pre:['The contracts lead to the chairman’s private gym.','His bodyguard is Greta Volkova: world-record strongwoman.','Donna thinks she can talk her way past. She can’t.'],post:['Greta drops to one knee and laughs. "Good. Finally someone strong."','"The chairman pays my federation," she says. "Not my loyalty."']},
+ {t:'MAX OUT',p:18,o:2,lv:2,pre:['Greta wants to know what the Iron Pit is really made of.','Brutus has been waiting all week for this.'],post:['They both hit the floor at the same time.','Brutus offers a hand. Greta offers chalk.']},
+ {t:'THE MOUNTAIN',p:9,o:19,lv:4,pre:['The Board’s arena has one guard at the ring: Kenji Oda.','A retired sumo champion who lost his title in a rigged bout.','Tommy has to push a mountain out of the ring.'],post:['Kenji steps out of the ring and bows.','"The same men rigged my bout," he says. "I see that now."']},
+ {t:'SALT AND SAND',p:19,o:4,lv:2,pre:['Kenji asks Sensei for a lesson. Sensei asks for one back.','Two old masters. One small ring.'],post:['Neither will admit who won.','They drink tea until sunrise.']},
+ {t:'HEAVY HITTERS',p:17,o:18,lv:3,pre:['Mammoth and Greta argue over who leads the assault on the Board tower.','Only one way to settle it on the Circuit.'],post:['Greta wins by an inch. Mammoth swears it was a foot.','The heavies march on the tower together.']},
+ {t:'THE AUDIT',p:3,o:8,lv:3,pre:['The Kingpin is the only one who has seen the chairman’s face.','Kira finds him hiding in a parking garage, crown in his lap.'],post:['"Augustus Crane," the Kingpin spits. "He bought me. He’ll buy you."','Kira takes the crown. "He can try."']},
+ {t:'WEIGHT CLASS',p:19,o:7,lv:3,pre:['The tower lift only takes so much weight.','Titan and Kenji agree: whoever wins rides up first.'],post:['Kenji wins. Titan takes the stairs, all ninety floors.','At the top, a door with a silver crown on it.']},
+ {t:'THE CHAIRMAN',p:0,o:20,lv:4,pre:['Augustus Crane waits behind a desk the size of a car.','"Everyone has a price, champ. Name yours."','Rex takes off his jacket.'],post:['The chairman’s armor cracks down the middle.','The Circuit’s fighters own the Board now. Rex hands the gavel to the kids from Tommy’s gym.']}
 ];
 let SM={i:0,ph:'pre',lost:0,on:0},storyBest=0,HBX=false,TFZ=false,TSV=null,TKM=null;
 try{storyBest=+localStorage.getItem('sba_story2')||0}catch(_){}
@@ -834,8 +918,8 @@ function storyD(){
  X.fillStyle='#f5c542';X.fillText(SM.ph==='pre'?'ENTER: FIGHT   ·   ←/→: Chapter   ·   ESC: Menu':'ENTER: Continue',480,400);
 }
 
-const STAGE_TITLES=['STAGE 1: OPENING BOUT','STAGE 2: STREET CONTENDER','STAGE 3: BACK-ALLEY BRAWL','STAGE 4: RIVAL BATTLE','STAGE 5: INTO THE PIT','STAGE 6: CIRCUIT ELITE','STAGE 7: THE RIGHT HAND','FINAL BOSS: THE KINGPIN'];
-const ALEN=STAGE_TITLES.length,ARST=[0,2,4,3,1,0,4]; // arcade bouts and the arena for each non-boss bout
+const STAGE_TITLES=['STAGE 1: OPENING BOUT','STAGE 2: STREET CONTENDER','STAGE 3: BACK-ALLEY BRAWL','STAGE 4: RIVAL BATTLE','STAGE 5: INTO THE PIT','STAGE 6: CIRCUIT ELITE','STAGE 7: THE RIGHT HAND','STAGE 8: HEAVY DIVISION','STAGE 9: NEON GAUNTLET','STAGE 10: DOCKSIDE DUEL','STAGE 11: THE ANVIL','STAGE 12: ROOFTOP RUMBLE','STAGE 13: UNDERGROUND KINGS','STAGE 14: THE MOUNTAIN','STAGE 15: LAST STAND','STAGE 16: TITLE ELIMINATOR','STAGE 17: THE CHAIRMAN','FINAL BOSS: THE KINGPIN'];
+const ALEN=STAGE_TITLES.length,ARST=[0,2,4,3,1,0,4,1,2,3,0,4,2,1,3,0,4]; // arcade bouts and the arena for each non-boss bout
 const isBossLV=()=>mode===1&&!SURV.on&&LV===(SM.on?4:ALEN-1); // Story chapters still use lv 4 for the boss arena
 
 const nf=(ch,id,x,bossScale=false)=>({
@@ -873,15 +957,17 @@ function splat(v,n,col){if(cfg.vfx===0)return;if(cfg.vfx===1)n=Math.ceil(n/2);fo
 function updPT(){for(const p of PT){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.l--;if(p.y>=G+p.f&&p.vy>0){p.l=0;if(ST.length<40)ST.push({x:p.x,y:G+p.f,r:p.r*2,c:p.c,l:300})}}PT=PT.filter(p=>p.l>0)}
 function drawStains(){X.save();for(const t of ST){if(t.l===undefined)t.l=420;t.l--;X.globalAlpha=.3*Math.min(1,t.l/90);X.fillStyle=t.c;X.beginPath();X.ellipse(t.x,t.y,t.r,t.r*.3,0,0,7);X.fill()}X.restore();if(ST.some(t=>t.l<=0))ST=ST.filter(t=>t.l>0)}
 function drawPT(){for(const q of PT){X.fillStyle=q.c;X.beginPath();X.arc(q.x,q.y,q.r,0,7);X.fill()}}
+const HVY=[17,18,19,20]; // the Board's heavyweights
 function buildArcadeLadder(p1Idx){
  const pool=ROSTER.filter(i=>i!==p1Idx);
  const rival=CH[p1Idx].rival;
- const others=pool.filter(i=>i!==rival);
+ const others=pool.filter(i=>i!==rival&&!HVY.includes(i));
  // deterministic-feeling shuffle so each run is fresh
  for(let i=others.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[others[i],others[j]]=[others[j],others[i]]}
  const rOpp=rival===p1Idx?others.pop():rival;
- // 7 bouts with the rival 4th, then the Kingpin (8) last
- return [others[0],others[1],others[2],rOpp,others[3],others[4],others[5],p1Idx===8?others[6]:8];
+ // 17 bouts: rival 4th, the Board's heavies at 8 / 11 / 14 / 17, then the Kingpin (8) last
+ let q=0;const nx=()=>others[q++%others.length],hv=HVY.map(h=>h===p1Idx?nx():h);
+ return [nx(),nx(),nx(),rOpp,nx(),nx(),nx(),hv[0],nx(),nx(),hv[1],nx(),nx(),hv[2],nx(),nx(),hv[3],p1Idx===8?nx():8];
 }
 
 function getPreFightDialogue(p1Idx,p2Idx){
@@ -1505,10 +1591,10 @@ const MXA=o=>o.y<floorOf(o)-5;
 const MXF=f=>f.st==='atk'&&f.mv&&f.t>=f.mv.s&&f.t<=f.mv.s+f.mv.a; // active frames
 const MECH=[
  // knockback and hit states
- {id:'gbounce',n:'Ground Bounce',d:'Spikes an airborne foe into the floor; they bounce back up, comboable.',w:'brutus.AH,titan.AH',on:{hit:(f,o)=>{if(MXA(o)){o.vy=13;o.gbx=1;MXT(o,'GROUND BOUNCE!','#ffaa55')}}}},
- {id:'crumple',n:'Crumple',d:'Grounded foe slowly folds over with long hitstun.',w:'rex.H,tommy.H',on:{hit:(f,o)=>{if(!MXA(o)){o.stun=Math.max(o.stun,46);o.vx*=.2;MXT(o,'CRUMPLE!','#ff8866')}}}},
+ {id:'gbounce',n:'Ground Bounce',d:'Spikes an airborne foe into the floor; they bounce back up, comboable.',w:'brutus.AH,titan.AH,anvil.AH',on:{hit:(f,o)=>{if(MXA(o)){o.vy=13;o.gbx=1;MXT(o,'GROUND BOUNCE!','#ffaa55')}}}},
+ {id:'crumple',n:'Crumple',d:'Grounded foe slowly folds over with long hitstun.',w:'rex.H,tommy.H,anvil.H',on:{hit:(f,o)=>{if(!MXA(o)){o.stun=Math.max(o.stun,46);o.vx*=.2;MXT(o,'CRUMPLE!','#ff8866')}}}},
  {id:'spinkd',n:'Spin Knockdown',d:'Spins the foe into a hard knockdown.',w:'danny.H',on:{hit:(f,o)=>{o.hkd=1;o.spin=28;if(!MXA(o)){o.lz=1;o.vy=-6;o.y=floorOf(o)-1}}}},
- {id:'hkd',n:'Hard Knockdown',d:'Foe cannot tech the landing.',w:'brutus.G,will.G',on:{hit:(f,o)=>{o.hkd=1}}},
+ {id:'hkd',n:'Hard Knockdown',d:'Foe cannot tech the landing.',w:'brutus.G,will.G,anvil.G',on:{hit:(f,o)=>{o.hkd=1}}},
  {id:'stagger',n:'Stagger',d:'Foe stumbles back with extra stun.',w:'fortyoz.H,rex.L',on:{hit:(f,o,m,c)=>{o.stun+=8;o.vx=c.fc*7}}},
  {id:'pull',n:'Pull-In',d:'Yanks the foe toward you on hit.',w:'donna.S,kira.S',on:{hit:(f,o,m,c)=>{o.vx=-c.fc*6}}},
  {id:'swap',n:'Cross-Under',d:'Swaps sides with the foe on hit.',w:'shade.H',on:{hit:(f,o,m,c)=>{o.x=Math.max(40,Math.min(W-40,f.x-c.fc*44))}}},
@@ -1524,7 +1610,7 @@ const MECH=[
  {id:'tumble',n:'Tumble',d:'Airborne foe tumbles with extra stun.',w:'kira.AH',on:{hit:(f,o,m,c)=>{if(MXA(o)){o.stun+=8;o.vx=c.fc*4;o.spin=20}}}},
  {id:'vacuum',n:'Vacuum',d:'Sucks the foe in while the move is active.',w:'danny.ULT,volt.ULT',on:{act:(f,o)=>{if(MXF(f)&&Math.abs(o.x-f.x)<220&&Math.abs(o.x-f.x)>50&&o.st!=='grabbed')o.x+=Math.sign(f.x-o.x)*2}}},
  {id:'refresh',n:'Juggle Refresh',d:'Gives back some juggle points: longer air combos.',w:'tommy.L,rex.AL',on:{hit:(f,o)=>{o.jgp=Math.max(0,(o.jgp||0)-4)}}},
- {id:'carry',n:'Corner Carry',d:'Drives you and the foe toward the wall.',w:'titan.S,brutus.H',on:{hit:(f,o,m,c)=>{f.vx+=c.fc*4;o.vx=c.fc*7}}},
+ {id:'carry',n:'Corner Carry',d:'Drives you and the foe toward the wall.',w:'titan.S,brutus.H,oda.H',on:{hit:(f,o,m,c)=>{f.vx+=c.fc*4;o.vx=c.fc*7}}},
  // status effects on the foe
  {id:'poison',n:'Poison',d:'Drains 1 HP every 20 frames for 4 seconds. Cannot K.O.',w:'donna.L,donna.SUP',on:{hit:(f,o)=>{MXS(o,'poison',240);MXT(o,'POISONED','#7CFC8A')}}},
  {id:'bleed',n:'Bleed',d:'Foe loses HP while moving for 3 seconds.',w:'shade.L,shade.AL',on:{hit:(f,o)=>{MXS(o,'bleed',180)}}},
@@ -1539,7 +1625,7 @@ const MECH=[
  {id:'weaken',n:'Weaken',d:'Foe deals 25% less damage.',w:'ghost.S,kingpin.S',on:{hit:(f,o)=>{MXS(o,'weak',200);MXT(o,'WEAKENED','#99a')}}},
  {id:'vuln',n:'Armor Break',d:'Foe takes 15% more damage.',w:'titan.G,rex.G',on:{hit:(f,o)=>{MXS(o,'vuln',200)}}},
  {id:'mlock',n:'Meter Lock',d:'Foe cannot gain meter.',w:'kingpin.H',on:{hit:(f,o)=>{MXS(o,'mlock',200);o.mlv=o.mt}}},
- {id:'mdrain',n:'Meter Drain',d:'Steals 15 meter.',w:'kingpin.G,volt.S',on:{hit:(f,o)=>{const q=Math.min(15,o.mt||0);o.mt-=q;f.mt=Math.min(100,(f.mt||0)+q)}}},
+ {id:'mdrain',n:'Meter Drain',d:'Steals 15 meter.',w:'kingpin.G,volt.S,chairman.L',on:{hit:(f,o)=>{const q=Math.min(15,o.mt||0);o.mt-=q;f.mt=Math.min(100,(f.mt||0)+q)}}},
  {id:'rdrain',n:'Rage Drain',d:'Burns 25 of the foe\'s rage.',w:'sensei.G',on:{hit:(f,o)=>{o.rg=Math.max(0,(o.rg||0)-25)}}},
  {id:'gcrush',n:'Guard Crush',d:'Cracks the foe\'s guard meter on hit or block.',w:'brutus.S,titan.ULT',on:{hit:(f,o)=>{o.grd=Math.max(1,(o.grd||100)-25)},blk:(f,o)=>{o.grd=Math.max(1,(o.grd||100)-25)}}},
  {id:'legs',n:'Leg Lock',d:'Foe cannot dash.',w:'tommy.G,kira.G',on:{hit:(f,o)=>{MXS(o,'legs',150)}}},
@@ -1560,7 +1646,7 @@ const MECH=[
  {id:'power',n:'Power Charge',d:'Your next attack deals 20% more.',w:'titan.AL,tony.H',on:{hit:f=>{MXS(f,'power',300)}}},
  {id:'focus',n:'Focus',d:'Doubles your meter gain for 3 seconds.',w:'sensei.AL',on:{hit:f=>{MXS(f,'focus',180);f.pmt=f.mt}}},
  {id:'regen',n:'Regeneration',d:'Heals 1 HP every half second for 3 seconds.',w:'tony.SUP,charcoal.L',on:{hit:f=>{MXS(f,'regen',180)}}},
- {id:'iron',n:'Iron Skin',d:'You take 20% less damage for 3 seconds.',w:'titan.SUP,brutus.AS',on:{hit:f=>{MXS(f,'iron',180)}}},
+ {id:'iron',n:'Iron Skin',d:'You take 20% less damage for 3 seconds.',w:'titan.SUP,brutus.AS,chairman.SUP',on:{hit:f=>{MXS(f,'iron',180)}}},
  {id:'momentum',n:'Momentum',d:'Each hit in a combo stacks +5% damage (max 5).',w:'tommy.AL,kira.ULT',on:{hit:f=>{f.mom=Math.min(5,(f.mom||0)+1)},mul:f=>1+.05*(f.mom||0)}},
  {id:'retreat',n:'Hit and Run',d:'Hops back after the hit.',w:'kira.AS,shade.AS',on:{hit:(f,o,m,c)=>{if(!MXA(f))f.vx=-c.fc*6}}},
  {id:'lunge',n:'Lunge',d:'Surges forward as it starts.',w:'tommy.SUP,charcoal.G',on:{start:f=>{if(!MXA(f))f.vx=f.face*7}}},
@@ -1568,8 +1654,8 @@ const MECH=[
  {id:'fcancel',n:'Free Cancel',d:'Recovery is cut on hit: act straight away.',w:'tony.AL,danny.AL',on:{hit:f=>{if(f.mv)f.mv.upc=1}}},
  {id:'dashc',n:'Dash Cancel',d:'Dashes through after the hit.',w:'kira.SUP',on:{hit:(f,o,m,c)=>{if(f.mv&&f.mv.t!=='proj'){f.mv.upc=1;f.vx=c.fc*8}}}},
  // defensive properties while you are in the move
- {id:'hyper',n:'Hyper Armor',d:'Absorbs every hit during active frames (takes half damage).',w:'titan.ULT,brutus.ULT',on:{def:(o,f,m)=>MXF(o)?'armor':0}},
- {id:'sarmor',n:'Super Armor',d:'Absorbs the first hit during startup.',w:'brutus.H,fortyoz.S',on:{def:(o,f,m)=>o.mv&&o.t<o.mv.s&&!o.arU?(o.arU=1,'armor'):0}},
+ {id:'hyper',n:'Hyper Armor',d:'Absorbs every hit during active frames (takes half damage).',w:'titan.ULT,brutus.ULT,mammoth.ULT',on:{def:(o,f,m)=>MXF(o)?'armor':0}},
+ {id:'sarmor',n:'Super Armor',d:'Absorbs the first hit during startup.',w:'brutus.H,fortyoz.S,mammoth.H,oda.S',on:{def:(o,f,m)=>o.mv&&o.t<o.mv.s&&!o.arU?(o.arU=1,'armor'):0}},
  {id:'iframe',n:'Invincible Start',d:'Cannot be hit for the first frames.',w:'rex.H,ember.SUP',on:{def:(o,f,m)=>o.mv&&o.t<=o.mv.s?'miss':0}},
  {id:'projinv',n:'Projectile Invuln',d:'Passes through projectiles.',w:'kira.S,danny.SUP',on:{def:(o,f,m)=>m.t==='proj'||m.t==='burst'?'miss':0}},
  {id:'lowcrush',n:'Low Crush',d:'Hops over low attacks.',w:'kira.H,tommy.H',on:{def:(o,f,m)=>m.lo||m.swp?'miss':0}},
@@ -1585,7 +1671,7 @@ const MECH=[
  {id:'evade',n:'Evasive Step',d:'Strikes miss during the first 6 frames.',w:'shade.L,ghost.L',on:{def:(o,f,m)=>o.t<6&&m.t!=='proj'?'miss':0}},
  // situational damage
  {id:'backstab',n:'Backstab',d:'+25% when hitting a foe from behind.',w:'shade.H,ghost.H',on:{mul:(f,o,m,c)=>o.face===c.fc?1.25:1}},
- {id:'execute',n:'Execution',d:'+50% against a foe under 20% HP.',w:'shade.ULT,kingpin.ULT',on:{mul:(f,o)=>o.hp<o.maxHp*.2?1.5:1}},
+ {id:'execute',n:'Execution',d:'+50% against a foe under 20% HP.',w:'shade.ULT,kingpin.ULT,chairman.ULT',on:{mul:(f,o)=>o.hp<o.maxHp*.2?1.5:1}},
  {id:'desperate',n:'Desperation',d:'+25% while you are under 25% HP.',w:'fortyoz.ULT,rex.ULT',on:{mul:f=>f.hp<f.maxHp*.25?1.25:1}},
  {id:'cornered',n:'Cornered',d:'+15% when the foe is near a wall.',w:'brutus.G,titan.L',on:{mul:(f,o)=>MXW(o)?1.15:1}},
  {id:'antiair',n:'Anti-Air',d:'+20% against airborne foes.',w:'sensei.L,will.L',on:{mul:(f,o,m,c)=>c.air?1.2:1}},
@@ -1600,7 +1686,7 @@ const MECH=[
  {id:'echo',n:'Echo Hit',d:'An echo strikes again 18 frames later for 40%.',w:'ghost.S,sensei.SUP',on:{hit:(f,o,m,c)=>{MXS(o,'echo',18);o.ecD=Math.max(1,R(c.dm*.4));o.ecBy=f}}},
  {id:'dtap',n:'Double Tap',d:'A second hit lands 6 frames later for 30%.',w:'tony.AH,rex.L',on:{hit:(f,o,m,c)=>{MXS(o,'echo',6);o.ecD=Math.max(1,R(c.dm*.3));o.ecBy=f}}},
  {id:'wave',n:'Shockwave',d:'If it whiffs, a floor ripple still hits a grounded foe in front.',w:'titan.AS,brutus.SUP',on:{act:(f,o)=>{const m=f.mv;if(m&&f.t===m.s+m.a&&!f.hit&&!MXA(o)&&(o.x-f.x)*f.face>0&&Math.abs(o.x-f.x)<220&&o.st!=='down'&&o.st!=='ko'){addFx(o.x,floorOf(o),'#ffaa55',60,'ring');take(f,o,5,14,4,0,f.face)}}}},
- {id:'tremor',n:'Tremor',d:'Shakes the floor: grounded foe is stunned 6 frames longer.',w:'brutus.AS,fortyoz.AS',on:{hit:(f,o)=>{if(cfg.shake)shk=Math.max(shk,8);if(!MXA(o))o.stun+=6}}},
+ {id:'tremor',n:'Tremor',d:'Shakes the floor: grounded foe is stunned 6 frames longer.',w:'brutus.AS,fortyoz.AS,oda.AS,mammoth.AS',on:{hit:(f,o)=>{if(cfg.shake)shk=Math.max(shk,8);if(!MXA(o))o.stun+=6}}},
  {id:'blink',n:'Blink Strike',d:'Teleports behind the foe after the hit.',w:'ghost.AL,shade.S',on:{hit:(f,o,m,c)=>{f.x=Math.max(40,Math.min(W-40,o.x+c.fc*50));f.face=-c.fc}}},
  {id:'timestop',n:'Time Stop',d:'Huge hit-stop for a dramatic impact.',w:'kingpin.S,sensei.ULT',on:{hit:()=>{hs=Math.max(hs,20)}}},
  {id:'slomo',n:'Slow-Mo Finish',d:'A K.O. with it plays in slow motion.',w:'rex.ULT,tommy.ULT',on:{hit:(f,o)=>{if(o.hp<=0)slo=Math.max(slo,80)}}},
@@ -2055,7 +2141,7 @@ function selU(){
  const up=pr.KeyW||pr.ArrowUp||padP('pu'),dn=pr.KeyS||pr.ArrowDown||padP('pd');
  if(lt){cur=LST[(ix-1+LST.length)%LST.length];aud.sfx('move')}
  if(rt){cur=LST[(ix+1)%LST.length];aud.sfx('move')}
- if(up||dn){const ri=ROSTER.indexOf(cur);const nn=ri+(ri<8?8:-8);cur=ri<0?cur:ROSTER[nn<ROSTER.length?nn:ri];aud.sfx('move')}
+ if(up||dn){const ri=ROSTER.indexOf(cur);const nn=ri+(ri<10?10:-10);cur=ri<0?cur:ROSTER[nn<ROSTER.length?nn:ri];aud.sfx('move')}
  if(pr.KeyF&&mode!==1&&(!NET.on||NET.host)){stagePick=(stagePick+1)%(STAGES.length+1);aud.sfx('move')}
  if(NET.on&&NET.host&&(stagePick!==NET.ls||cfg.rule!==NET.lr)){NET.ls=stagePick;NET.lr=cfg.rule;netSend({t:'cfg',st:stagePick,rule:cfg.rule})}
  if(mode===2&&(!NET.on||NET.host)&&pr.KeyR){cfg.rule=((cfg.rule||0)+1)%RULES.length;aud.sfx('move')}
@@ -2594,13 +2680,15 @@ const SK={
  danny:['#475569','#334155','#f1c27d','#f1c27d'],will:['#1e3a8a','#172554','#1e3a8a','#e0ac69'],
  donna:['#701a75','#2e1065','#ffdbac','#ffdbac'],ghost:['#94a3b8','#64748b','#cbd5e1','#e2e8f0'],
  fortyoz:['#a16207','#3f2a14','#c68642','#c68642'],charcoal:['#16a34a','#14532d','#3b2a1e','#3b2a1e'],
- tony:['#1f2937','#7c2d12','#c68642','#c68642']};
+ tony:['#1f2937','#7c2d12','#c68642','#c68642'],
+ mammoth:['#f59e0b','#44403c','#8d5524','#8d5524'],anvil:['#b91c1c','#1f2937','#f1c27d','#f1c27d'],oda:['#1e3a8a','#e0e7ff','#e0ac69','#e0ac69'],chairman:['#374151','#111827','#f1c27d','#f1c27d']};
 const skin=(c,i)=>(SK[c.id]||SK.charcoal)[i];
 // Title-screen signature poses: hips hy, lean bk, feet lb/lf and hands an (near) / af (far) as [x,y,bend] in the body frame
 const PZ=(t,per,len)=>{const u=(t%per)/len;return u<1?Math.sin(u*Math.PI):0};
 const POSE={
  rex:t=>{const b=Math.sin(t*.2)*2,j=PZ(t,150,14),hy=-50+b,sy=hy-32,bk=7;return{hy,bk,lb:[-26,0,-8],lf:[24,0,-10],an:[bk+20+22*j,sy-6+2*j,8-4*j],af:[bk+13,sy-10,6]}}, // peek-a-boo, pops a jab
  volt:t=>{const hy=-54,sy=hy-32,bk=-3,w=Math.sin(t*.1)*2;return{hy,bk,lb:[-24,0,-6],lf:[22,0,-8],an:[bk+12,sy-44+w,-8],af:[bk+16,sy+16,7]}}, // jumper clamp raised to the sky
+ mammoth:t=>POSE.brutus(t),anvil:t=>POSE.brutus(t+30),oda:t=>{const q=PZ(t,120,40)*6,hy=-40+q,sy=hy-30,bk=4;return{hy,bk,lb:[-40,0,-4],lf:[38,-q*2,-6],an:[bk+30,sy+10,10],af:[bk-30,sy+10,-10]}},chairman:t=>(POSE.kingpin||POSE.brutus)(t), // heavies: flex, sumo shiko squat
  brutus:t=>{const q=PZ(t,90,30)*3,hy=-48,sy=hy-32,bk=0;return{hy:hy+q*.3,bk,lb:[-34,0,-6],lf:[30,0,-8],an:[bk+24,sy-24-q,12],af:[bk-28,sy-24-q,-12]}}, // double-biceps flex
  kira:t=>{const b=PZ(t,40,20),hy=-53,sy=hy-32,bk=4;return{hy,bk,lb:[-20,0,-5],lf:[24,-5*PZ(t,30,10),-6],an:[bk+12,sy+16,10],af:[bk+36-6*b,sy-12+3*b,6]}}, // parcel tucked, waves you in, toe tapping
  sensei:t=>{const w=Math.sin(t*.08)*3,hy=-58,sy=hy-32,bk=0;return{hy,bk,lb:[-2,0,-3],lf:[16,-30,-18],an:[bk+20,sy-4,7],af:[bk-34,sy-22+w,-6]}}, // crane stance
@@ -2676,7 +2764,7 @@ function fig(f,idleAnim=true,showAura=true){
  const bodyDark=flash?'#ffffff':skin(c,0);
  const rim=flash?'#ffffff':c.c2;
  const legCol=flash?'#ffffff':skin(c,1);
- const legW=c.id==='brutus'||c.id==='titan'?14:11;
+ const legW=['brutus','titan','mammoth','anvil','oda','chairman'].includes(c.id)?14:11;
 
  // Pose state from the stick-figure reference sheets: run cycle, wide guard, jump tuck, hit recoil, grabbed dangle, limp KO
  const PS=PO?'pose':RGD?'rag':S==='end'&&f.st==='idle'&&!m&&!air&&f.hp>0&&(f===P1?wins[0]:wins[1])>=Math.max(...wins)?'win':FLY?'fly':f.st==='hit'?(f.bst?'guard':'hit'):f.st==='grabbed'?'grab':RISE?'rise':dn?'down':m?'atk':DSH?'dash':ADS?'adash':air?'air':(f.st==='idle'&&idleAnim&&Math.abs(f.vx)>.5)?'run':'idle';
@@ -2738,7 +2826,7 @@ function fig(f,idleAnim=true,showAura=true){
 
  // Arms: far arm behind the torso from the rear shoulder, near arm drawn after it
  LL=24;
- const sy=hy-32,armW=c.id==='brutus'||c.id==='titan'?12:9.5;
+ const sy=hy-32,armW=['brutus','titan','mammoth','anvil','oda','chairman'].includes(c.id)?12:9.5;
  const armCol=flash?'#ffffff':skin(c,2),FA=[];
  let NH=[22,sy-5,0],nsx=bk; // where the near hand really is (props follow it); nsx = near shoulder x
  const NA=(x,y,...r)=>{const d=Math.hypot(x-nsx,y-sy);if(d>48){x=nsx+(x-nsx)*48/d;y=sy+(y-sy)*48/d}NH=limb(nsx,sy,x,y,...r)};
@@ -2815,7 +2903,7 @@ function fig(f,idleAnim=true,showAura=true){
   else{FA.push(()=>NA(22,sy-5,7,armW,armCol,rim));FL(bk-5,sy+1,bk+13,sy-9,5,armW,dk(armCol))}
  }
  // Torso
- const torsoW=c.id==='titan'?28:c.id==='brutus'?27:20;
+ const torsoW=c.id==='titan'||c.id==='oda'||c.id==='mammoth'?28:c.id==='brutus'||c.id==='anvil'||c.id==='chairman'?27:20;
  X.lineCap='round';X.strokeStyle=bodyDark;X.lineWidth=torsoW;
  X.beginPath();X.moveTo(0,hy);X.lineTo(bk,hy-36);X.stroke();
  // Hips/pants: a pelvis in the leg colour so the legs grow out of the body instead of hiding behind it
@@ -3407,14 +3495,14 @@ function selD(){
 
  // Roster grid: 2 rows x 6 glowing banners
  for(let j=0;j<ROSTER.length;j++){
-  const i=ROSTER[j],c=CH[i],col=j%8,row=(j/8)|0,bx=28+col*114,by=80+row*152,bw=108,bh=146;
+  const i=ROSTER[j],c=CH[i],col=j%10,row=(j/10)|0,bx=28+col*91,by=80+row*152,bw=87,bh=146;
   const isCur=i===cur,isP1=mode===2&&who===1&&i===pick[0];
   const bgG=X.createLinearGradient(0,by,0,by+bh);
   bgG.addColorStop(0,c.c+(isCur?'66':'30'));bgG.addColorStop(.6,c.c2+(isCur?'44':'18'));bgG.addColorStop(1,'#0a0b12');
   X.fillStyle=bgG;X.fillRect(bx,by,bw,bh);
   X.strokeStyle=isCur?'#fff':isP1?'#f5c542':c.c2+'66';X.lineWidth=isCur?3:isP1?2.5:1.2;X.strokeRect(bx,by,bw,bh);
   X.save();X.beginPath();X.rect(bx+2,by+2,bw-4,104);X.clip();
-  X.translate(bx+bw/2,by+102);X.scale(isCur?.55:.46,isCur?.55:.46);X.translate(0,-G);
+  X.translate(bx+bw/2,by+102);X.scale(isCur?.5:.4,isCur?.5:.4);X.translate(0,-G);
   fig({ch:c,x:0,y:G,face:1,st:'idle',vx:0,mv:null,cr:0,blk:0,t:0},isCur,isCur||cfg.vfx===2);
   X.restore();
   X.textAlign='center';X.fillStyle='#fff';X.font='15px Impact,sans-serif';X.fillText(c.n,bx+bw/2,by+124,bw-6);
@@ -3472,12 +3560,12 @@ function ladderD(){
 
  // Tournament bracket nodes
  for(let i=0;i<ALEN;i++){
-  const bx=130+i*100,by=108;
+  const stp=Math.min(100,700/(ALEN-1)),bx=130+i*stp,by=108;
   X.fillStyle=i<LV?'#2ecc71':i===LV?(isBoss?'#f5c542':'#ff2e88'):'#25293e';
-  X.beginPath();X.arc(bx,by,14,0,7);X.fill();
-  X.fillStyle='#000';X.font='bold 12px sans-serif';X.textAlign='center';
+  X.beginPath();X.arc(bx,by,ALEN>10?12:14,0,7);X.fill();
+  X.fillStyle='#000';X.font=(ALEN>10?'bold 10px':'bold 12px')+' sans-serif';X.textAlign='center';
   X.fillText(i===ALEN-1?'★':(i+1),bx,by+4);
-  if(i<ALEN-1){X.strokeStyle=i<LV?'#2ecc71':'#2c3048';X.lineWidth=3;X.beginPath();X.moveTo(bx+15,by);X.lineTo(bx+85,by);X.stroke()}
+  if(i<ALEN-1){X.strokeStyle=i<LV?'#2ecc71':'#2c3048';X.lineWidth=3;X.beginPath();X.moveTo(bx+15,by);X.lineTo(bx+stp-15,by);X.stroke()}
  }
 
  // Fighter showcase
@@ -3606,7 +3694,7 @@ function howtoD(){
  }else{
   const p=howtoTab-6;title('FIGHTERS '+(p?'9–'+CH.length:'1–8'));
   X.font='bold 13px system-ui,sans-serif';[['SPECIAL','#d2d8ef',260],['SUPER','#3fc1d9',460],['ULTIMATE','#f5c542',660]].forEach(([t,c,x])=>{X.fillStyle=c;X.fillText(t,x,156)});
-  CH.slice(p*8,p?CH.length:8).forEach((c,i)=>{const y=190+i*33;if(i%2){X.fillStyle='#ffffff08';X.fillRect(84,y-21,792,31)}
+  const rh=p?Math.min(33,280/(CH.length-8)):33;CH.slice(p*8,p?CH.length:8).forEach((c,i)=>{const y=190+i*rh;if(i%2){X.fillStyle='#ffffff08';X.fillRect(84,y-rh+12,792,rh-2)}
    X.fillStyle=c.c2;X.font='bold 15px system-ui,sans-serif';X.fillText(c.n,100,y,150);
    X.font='14px system-ui,sans-serif';X.fillStyle='#d2d8ef';X.fillText(c.sn,260,y,190);
    X.fillStyle='#3fc1d9';X.fillText(SUP[c.id]?SUP[c.id].n:'-',460,y,190);X.fillStyle='#f5c542';X.fillText(ULT[c.id]?ULT[c.id].n:'-',660,y,200)});

@@ -1,5 +1,12 @@
 # Changelog
 
+## v112
+- 4 new heavyweight fighters: Mammoth, Anvil, Oda, The Chairman
+- 10 new story chapters, 4 heavyweight boss fights
+- Beat a heavy in Story to unlock them
+- Arcade: 10 more bouts (18), heavies as mid-bosses
+- Select screen fits 20 fighters
+
 ## v111
 - 100 new mechanics on existing moves
 - Bounces, splats, statuses, armor, crushes, bonuses
