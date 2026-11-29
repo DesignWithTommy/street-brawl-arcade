@@ -1,5 +1,10 @@
 # Changelog
 
+## v115
+- Balance pass from 1,190 simulated CPU fights: HP retuned for every fighter
+- Playable Kingpin is slower with longer recovery (arcade boss still 165 HP)
+- Biggest buffs: Kira, Titan, Kalari, Inês, Nadia, Kendo; biggest nerfs: Donna, Charcoal, Will
+
 ## v114
 - Broken or interrupted throws now reset combo and juggle scaling
 - Bomb, shock and echo pops can no longer hit downed, grabbed or invincible foes

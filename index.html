@@ -246,7 +246,7 @@ const mk=(id,n,full,nick,st,c,c2,a,diff,hp,sp,jp,z,f,q,S,sn,sd,scdMax,rival,quot
 
 const CH=[
  mk('rex','REX','REX "REDLINE" VEGA','REDLINE','Brawler','#e74c3c','#ff4422','#7b241c','Beginner',
-  106,3.6,-15,1,1,1,
+  96,3.6,-15,1,1,1,
   M(6,2,20,0,30,0,0,0,{t:'buff',buff:210,k:'b'}),
   'Redline','Cranks his pacemaker into the red: +30% damage for a few seconds.',55,7,
   "I'm not done... not yet.",
@@ -262,7 +262,7 @@ const CH=[
   ['With The Kingpin defeated, Rex exposes the rigged Underground Circuit to the city press.','His boxing license is restored—and every fighter in the Circuit knows nobody owns Redline Vega.']
  ),
  mk('volt','DANNY','DANNY "STATIC" KANE','STATIC','Ranged','#0088ff','#00f0ff','#0e3660','Intermediate',
-  89,3.4,-15,1,1.05,.95,
+  96,3.4,-15,1,1.05,.95,
   M(13,2,26,9,50,20,7,-5,{t:'proj',vx:7.4,k:'b'}),
   'Energy Orb','Launches a high-voltage electric orb across the arena.',50,6,
   'Power never lies.',
@@ -279,7 +279,7 @@ const CH=[
   {w:84}
  ),
  mk('brutus','BRUTUS','BRUTUS "THE BEAST" COLE','THE BEAST','Grappler','#e67e22','#ff7700','#6e2c00','Advanced',
-  122,2.6,-13,1.18,1.4,1.28,
+  113,2.6,-13,1.18,1.4,1.28,
   M(10,3,26,17,78,30,4,-11,{t:'grab',k:'b',slam:1}),
   'Pit Driver','Command grab: hoists the foe upside down and spike-drives them into the floor. Can’t be teched.',70,0,
   'No one beats me.',
@@ -295,7 +295,7 @@ const CH=[
   ['The Kingpin confesses to buying off Brutus’s former manager years ago.','Having settled his debt in full, Brutus walks away from the pit—his honor untarnished.']
  ),
  mk('kira','KIRA','KIRA "FLASH" MORI','FLASH','Rushdown','#e91e8c','#ff44cc','#7d1050','Intermediate',
-  79,4.5,-16,.93,.72,.85,
+  103,4.5,-16,.93,.72,.85,
   M(9,2,22,9,50,22,5,-6,{t:'proj',vx:10,ret:1,k:'p'}),
   'Express Delivery','Hurls a parcel that boomerangs back. Hits going out and coming home.',50,6,
   'Too slow.',
@@ -311,7 +311,7 @@ const CH=[
   ['Kira outpaces even The Kingpin’s elite bodyguards on her way to the title.','Crowned the fastest fighter alive, she turns the Circuit’s arena rooftops into her personal playground.']
  ),
  mk('sensei','SENSEI','SENSEI "IRON PALM" TAKEDA','IRON PALM','Counter','#27ae60','#22ff66','#145a32','Advanced',
-  110,3.5,-15,1,1,1,
+  102,3.5,-15,1,1,1,
   M(2,24,22,0,38,0,0,0,{t:'ctr',k:'b'}),
   'Perfect Reversal','Enters a defensive stance that reverses incoming strikes.',65,3,
   'Discipline creates strength.',
@@ -326,7 +326,7 @@ const CH=[
   ['Confronting The Kingpin reveals the truth behind his ruined dojo.','With the Circuit shattered, Takeda rebuilds his school—welcoming new fighters seeking honor over greed.']
  ),
  mk('ember','EMBER','EMBER "WILDFIRE" CROSS','WILDFIRE','Zoner','#ffaa00','#ffdd33','#7d4500','Intermediate',
-  106,3.4,-15,.97,1.1,.9,
+  100,3.4,-15,.97,1.1,.9,
   M(13,2,28,8,50,20,5,-6,{t:'proj',vx:9,vy:-5.2,g:.28,k:'b',burst:1,bd:11}),
   'Fire Lob / Flame Burst','Arcs a fireball that detonates into an AoE Flame Burst.',72,1,
   'Burn it all.',
@@ -341,7 +341,7 @@ const CH=[
   ['Ember blasts open The Kingpin’s ledger vault and torches every blackmail file inside.','Free from her past, Wildfire becomes an untouchable legend of the city’s neon nights.']
  ),
  mk('shade','SHADE','SHADE "NIGHTSHADE" SABLE','NIGHTSHADE','Ninja','#8e44ad','#b967ff','#2a143d','Advanced',
-  70,4.4,-17,.95,.8,.9,
+  69,4.4,-17,.95,.8,.9,
   M(13,4,14,13,62,22,5,-9,{t:'tele',lau:1,k:'k'}),
   'Shadow Step','Vanishes into smoke and ambushes from behind.',65,1,
   "You can't see me.",
@@ -357,7 +357,7 @@ const CH=[
   ['The Kingpin turns out to be the syndicate client who ordered Shade’s final contract.','With the bounty erased in blood and smoke, Ghost vanishes into the city once more.']
  ),
  mk('titan','TITAN','TITAN "THE WALL" MORROW','THE WALL','Heavy','#dce8f5','#3aa8ff','#2b425c','Beginner',
-  110,2.4,-12,1.25,1.7,1.45,
+  131,2.4,-12,1.25,1.7,1.45,
   M(16,6,30,18,82,32,10,-11,{t:'dash',dx:6.2,lau:1,k:'b',arm:1}),
   'Wrecking Charge','Slow armored shoulder rush with crushing knockback.',75,2,
   'I never quit.',
@@ -373,7 +373,7 @@ const CH=[
   ['Titan crushes The Kingpin’s empire and walks away with the tournament purse.','His family’s future secured, The Wall retires from the Underground Circuit as its most respected champion.']
  ),
  mk('kingpin','THE KINGPIN','THE KINGPIN','MASTERMIND','Boss','#1c1c26','#f5c542','#7d5a00','Boss',
-  145,3.9,-15,1.1,1,1.15,
+  118,3.3,-14.5,1.1,1,1.25,
   M(10,2,24,12,50,30,6,-5,{t:'proj',vx:8,k:'b'}),
   'Hush Money','Flicks a stack of gold coins at the foe. Everyone has a price.',70,0,
   'Fight. Survive. Become legend.',
@@ -389,7 +389,7 @@ const CH=[
   {arm:0}
  ),
  mk('tommy','TOMMY','TOMMY "TOMCAT" REYES','TOMCAT','Striker','#14b8a6','#5eead4','#0f4c47','Intermediate',
-  106,3.9,-15,1,.95,1.02,
+  110,3.9,-15,1,.95,1.02,
   M(6,3,26,13,70,34,10,-6,{t:'grab',k:'p'}),
   'Thai Clinch','Grabs the neck and drives knees in, then shoves the foe away.',60,10,
   'Eight limbs. Zero mercy.',
@@ -402,7 +402,7 @@ const CH=[
   ['Tommy wins the Circuit purse and buys back the family gym.','Kids from all over the city now train under the Tomcat, for free.']
  ),
  mk('danny','SKIES','SKIES "AIRBORNE" PARK','AIRBORNE','Aerial','#38bdf8','#e0f2fe','#0c4a6e','Advanced',
-  100,4.5,-17,.92,.85,.9,
+  105,4.5,-17,.92,.85,.9,
   M(7,14,22,12,66,24,5,-11,{t:'dash',dx:5,vy:-13,k:'k',lau:1}),
   'Sky Splitter','Rocketing flip kick straight into the sky. Launches on hit.',55,9,
   'Feel the rhythm.',
@@ -415,7 +415,7 @@ const CH=[
   ['Skies wins back his crew\'s spot and turns the Kingpin\'s penthouse into a block party.','Skies\'s battles become the most watched streams in the city.']
  ),
  mk('will','WILL','WILL "IRONCLAD" HART','IRONCLAD','Guardian','#3b6ea5','#93c5fd','#1e3a5f','Beginner',
-  105,3.0,-13,1.12,1.15,1.12,
+  93,3.0,-13,1.12,1.15,1.12,
   M(12,2,26,6,50,46,2,-3,{t:'proj',vx:5,vy:-5,g:.45,k:'p',burst:1,flash:1,bd:7,br:95}),
   'Flashbang','Tosses a flashbang. Anyone caught in the blast is stunned for ages.',70,12,
   'Nobody gets through.',
@@ -428,7 +428,7 @@ const CH=[
   ['Will hands the Kingpin\'s ledgers to an honest prosecutor.','The Circuit is shut down for good, and Ironclad finally takes off the shield.']
  ),
  mk('donna','DONNA','DONNA "VENOM" VALE','VENOM','Whip Zoner','#c026d3','#f0abfc','#581c87','Intermediate',
-  100,3.5,-15,.98,1.05,.95,
+  87,3.5,-15,.98,1.05,.95,
   M(11,4,24,11,150,30,5,-4,{k:'b',whip:1}),
   'Venom Lash','Long whip crack that reaches across half the stage. Long stun.',70,11,
   'One bite is all it takes.',
@@ -442,7 +442,7 @@ const CH=[
   {w:96}
  ),
  mk('ghost','GHOST','GHOST','PHANTOM','Phantom','#cbd5e1','#f8fafc','#334155','Advanced',
-  81,4.3,-16,.94,.85,.92,
+  75,4.3,-16,.94,.85,.92,
   M(12,2,22,10,50,24,4,-6,{t:'proj',vx:4.2,home:1,k:'p'}),
   'Wisp','Releases a slow spirit that drifts after the opponent.',75,6,
   'You never saw me.',
@@ -455,7 +455,7 @@ const CH=[
   ['Ghost takes the Circuit trophy and vanishes. Nobody is sure they were ever there.','Every arena in the city now keeps one seat empty, just in case.']
  ),
  mk('fortyoz','40OZ','EARL "40OZ" BANKS','40OZ','Bottle Brawler','#d97706','#fcd34d','#78350f','Intermediate',
-  91,3.0,-14,1.08,1.1,1.08,
+  93,3.0,-14,1.08,1.1,1.08,
   M(14,2,24,10,50,22,6,-7,{t:'proj',vx:7,vy:-6,g:.34,k:'b',bnc:1}),
   'Bottle Toss','Skips his bottle off the floor like a stone. Hard to read.',75,15,
   'Last call, buddy.',
@@ -468,7 +468,7 @@ const CH=[
   ['Earl wins the Circuit and buys the whole block a round.','40oz opens a bar with the prize money and names it after his bottle.']
  ),
  mk('charcoal','CHARCOAL','CHARCOAL "YARDIE" CAMPBELL','YARDIE','Rude Boy','#15803d','#fbbf24','#052e16','Intermediate',
-  106,3.6,-15,1.06,1.15,1.05,
+  92,3.6,-15,1.06,1.15,1.05,
   M(12,2,24,9,50,34,3,-3,{t:'proj',vx:4.6,k:'p',smk:1}),
   'Smoke Signal','Blows a slow, thick smoke cloud. Victims choke and stay stunned longer.',68,10,
   'Wah gwaan? Yuh ready fi dis?',
@@ -481,7 +481,7 @@ const CH=[
   ['Charcoal wins and throws the biggest dancehall party the city has ever seen.','The Yardie sound system plays every corner of the city, and Kingston is proud.']
  ),
  mk('tony','TONY','TONY "MONARCH" SANTOS','MONARCH','Rushdown Boxer','#f08a24','#ffd166','#5a2a0a','Beginner',
-  100,3.8,-15,1,1.02,1,
+  92,3.8,-15,1,1.02,1,
   M(11,6,24,12,72,24,8,-7,{t:'dash',dx:7,k:'p'}),
   'Monarch Rush','Darts in with a flurry and a hook. Fast and hard to react to.',60,0,
   'Took me years to become me. You get three rounds.',
@@ -495,7 +495,7 @@ const CH=[
 
  ),
  mk('mammoth','MAMMOTH','MARCUS "MAMMOTH" REYES','MAMMOTH','Heavy Brawler','#a8a29e','#facc15','#3f3f46','Advanced',
-  135,2.3,-12,1.26,1.5,1.34,
+  121,2.3,-12,1.26,1.5,1.34,
   M(14,6,28,14,84,30,10,-7,{t:'dash',dx:8.5,arm:1,k:'p'}),
   'Demolition Charge','Armored shoulder charge that plows straight through jabs.',72,7,
   'Everything comes down eventually.',
@@ -508,7 +508,7 @@ const CH=[
   ['Mammoth buys his old crew out from under the Board and rebuilds the gyms he was paid to tear down.','Every new ring in the city has his initials stamped in the steel.']
  ),
  mk('anvil','ANVIL','GRETA "THE ANVIL" VOLKOVA','THE ANVIL','Heavy Grappler','#dc2626','#f97316','#450a0a','Advanced',
-  130,2.5,-12.5,1.22,1.42,1.32,
+  124,2.5,-12.5,1.22,1.42,1.32,
   M(10,3,26,16,76,30,5,-12,{t:'grab',k:'b',slam:1}),
   'Deadlift Slam','Command grab: picks the foe up off the floor and drops them like a barbell.',70,2,
   'Lift with your legs. Hit with everything.',
@@ -521,7 +521,7 @@ const CH=[
   ['Greta quits the Board and opens a free strongman hall under the Iron Pit.','Brutus spots her on every lift. Neither will admit who is stronger.']
  ),
  mk('oda','ODA','KENJI "MOUNTAIN" ODA','MOUNTAIN','Heavy Sumo','#1d4ed8','#e0e7ff','#1e1b4b','Intermediate',
-  140,2.2,-11.5,1.28,1.45,1.3,
+  128,2.2,-11.5,1.28,1.45,1.3,
   M(9,8,22,12,74,26,12,-3,{t:'dash',dx:11,arm:1,k:'p'}),
   'Oshidashi Charge','Armored push-out charge that shoves the foe toward the wall.',64,4,
   'The ring is small. You are leaving it.',
@@ -534,7 +534,7 @@ const CH=[
   ['Kenji opens an honest stable for street kids and teaches them to bow before every fight.','The Board’s arena becomes a public dohyo. Entry is free.']
  ),
  mk('chairman','CHAIRMAN','AUGUSTUS CRANE, THE CHAIRMAN','THE CHAIRMAN','Heavy Boss','#e5e7eb','#94a3b8','#1f2937','Expert',
-  132,2.4,-12,1.22,1.38,1.3,
+  124,2.4,-12,1.22,1.38,1.3,
   M(13,2,26,10,50,24,7,-6,{t:'proj',vx:7,k:'b'}),
   'Hostile Bid','Flicks a heavy silver coin that cracks across the stage.',60,8,
   'Everyone has a price. Yours was low.',
@@ -547,7 +547,7 @@ const CH=[
   ['Augustus takes the Circuit public and owns every share. For one night.','By morning the fighters have bought him out with his own ledgers.']
  ),
  mk('ciclon','CICLÓN','MARISOL "LA CICLÓN" PEÑA','LA CICLÓN','Fastball Striker','#1d4ed8','#ef4444','#0b1f4d','Beginner',
-  100,3.7,-15,1,1.02,1,
+  111,3.7,-15,1,1.02,1,
   M(12,2,22,10,50,18,6,-4,{t:'proj',vx:11,k:'b'}),
   'Fastball','Fires a 100-mph heater straight across the stage.',58,22,
   'Strike three. You are out.',
@@ -560,7 +560,7 @@ const CH=[
   ['Marisol builds a ball field in Santo Domingo with her prize money.','Every kid who plays there gets a free glove.']
  ),
  mk('morna','MORNA','DJONI "MORNA" SEMEDO','MORNA','Rhythm Kicker','#facc15','#2563eb','#1e3a8a','Intermediate',
-  100,3.6,-15,1,1.05,1.02,
+  112,3.6,-15,1,1.05,1.02,
   M(10,7,22,11,70,22,7,-6,{t:'dash',dx:7.5,k:'k'}),
   'Funaná Rush','Sweeps in on a fast funaná step and snaps a kick.',60,21,
   'Keep the rhythm. Lose the fight.',
@@ -573,7 +573,7 @@ const CH=[
   ['Djoni buys a new fishing boat for his whole village and names it after his mother.','He plays funaná on the deck every night it sails.']
  ),
  mk('dambe','DAMBE','ZARA "STRONG HAND" OKAFOR','STRONG HAND','Dambe Boxer','#16a34a','#f5f5f4','#052e16','Intermediate',
-  105,3.4,-14,1.05,1.12,1.06,
+  110,3.4,-14,1.05,1.12,1.06,
   M(13,5,24,13,74,26,9,-7,{t:'dash',dx:7,k:'p',arm:1}),
   'Spear Hand','Armored lunge with her wrapped strong hand.',62,24,
   'One hand. That is all I need.',
@@ -586,7 +586,7 @@ const CH=[
   ['Zara opens a Dambe hall where anyone can learn.','The champion belt hangs from a single nail.']
  ),
  mk('enforcer','ENFORCER','MIKA "THE ENFORCER" LAINE','ENFORCER','Ice Brawler','#38bdf8','#e0f2fe','#0c4a6e','Beginner',
-  112,3.1,-13.5,1.12,1.18,1.12,
+  120,3.1,-13.5,1.12,1.18,1.12,
   M(12,6,26,12,80,26,10,-6,{t:'dash',dx:8,k:'p'}),
   'Body Check','Skates in shoulder-first like a hockey check.',62,23,
   'Penalty? Worth it.',
@@ -599,7 +599,7 @@ const CH=[
   ['Mika starts a street hockey league with fights only on weekends.','Everyone gets a penalty box seat.']
  ),
  mk('kalari','KALARI','PRIYA "TIGERSTAFF" NAIR','TIGERSTAFF','Staff Fighter','#ea580c','#fde047','#431407','Advanced',
-  96,3.8,-15.5,0.98,1.04,1,
+  113,3.8,-15.5,0.98,1.04,1,
   M(11,8,22,11,86,20,7,-6,{t:'dash',dx:6,k:'k'}),
   'Tiger Sweep','Long staff sweep with huge reach.',58,26,
   'You are inside my reach. Bad idea.',
@@ -612,7 +612,7 @@ const CH=[
   ['Priya finds her teacher training kids under a bridge and joins him.','The school grows to three hundred students.']
  ),
  mk('lucha','LUCHA','"EL RELÁMPAGO" ORTEGA','RELÁMPAGO','Luchador','#a855f7','#fbbf24','#3b0764','Intermediate',
-  104,3.6,-16,1.03,1.08,1.05,
+  110,3.6,-16,1.03,1.08,1.05,
   M(10,3,24,14,70,30,6,-12,{t:'grab',k:'b',slam:1}),
   'Hurricanrana','Flipping command grab that spikes the foe.',64,25,
   'The mask stays on.',
@@ -625,7 +625,7 @@ const CH=[
   ['El Relámpago headlines a sold-out arena show.','His mask goes in the hall of fame. He keeps a spare.']
  ),
  mk('hana','HANA','KIM HA-NA','THUNDERFOOT','Taekwondo','#f43f5e','#f8fafc','#4c0519','Beginner',
-  96,3.9,-15.5,0.98,1,0.98,
+  99,3.9,-15.5,0.98,1,0.98,
   M(9,6,20,10,70,22,7,-8,{t:'dash',dx:7,k:'k',lau:1}),
   'Tornado Kick','Spinning kick that lifts the foe off their feet.',56,28,
   'Feet faster than your eyes.',
@@ -638,7 +638,7 @@ const CH=[
   ['Hana wins the Circuit and finally gets her Olympic spot.','She brings home gold.']
  ),
  mk('tide','TIDE','SIONE "THE TIDE" MOANA','THE TIDE','Rugby Bruiser','#0ea5e9','#f8fafc','#082f49','Intermediate',
-  115,3.2,-13.5,1.12,1.2,1.14,
+  124,3.2,-13.5,1.12,1.2,1.14,
   M(12,6,26,12,82,28,11,-7,{t:'dash',dx:8.5,k:'p',arm:1}),
   'Big Hit','Armored rugby tackle that drives through jabs.',64,23,
   'You cannot stop the tide.',
@@ -651,7 +651,7 @@ const CH=[
   ['Sione flies his whole family to the city for the title fight.','His grandmother leads the haka.']
  ),
  mk('nadia','NADIA','NADIA "RUNNER" HADDAD','RUNNER','Parkour Rushdown','#14b8a6','#f97316','#042f2e','Advanced',
-  92,4.2,-16.5,0.95,0.98,0.96,
+  106,4.2,-16.5,0.95,0.98,0.96,
   M(8,6,18,9,64,22,6,-6,{t:'dash',dx:9.5,k:'k'}),
   'Wall Run','Blitzes in from range with a flying knee.',52,30,
   'Catch me first.',
@@ -677,7 +677,7 @@ const CH=[
   ['Bao’s noodle stall becomes the most famous in the city.','Fighters train in the back.']
  ),
  mk('kofi','KOFI','KOFI "TALKING DRUM" MENSAH','TALKING DRUM','Drum Zoner','#f59e0b','#22c55e','#451a03','Intermediate',
-  98,3.4,-15,1,1.04,1,
+  106,3.4,-15,1,1.04,1,
   M(13,2,22,11,50,40,8,-5,{t:'proj',vx:7,k:'b'}),
   'Drum Wave','Beats a shockwave out of his talking drum.',60,32,
   'Listen. The drum is talking about you.',
@@ -690,7 +690,7 @@ const CH=[
   ['Kofi records an album live in the arena.','It goes platinum in Accra.']
  ),
  mk('ines','INÊS','INÊS "LA ESGRIMA" DUARTE','THE POINT','Fencer','#e5e7eb','#16a34a','#1f2937','Advanced',
-  94,3.9,-15,0.97,1,0.98,
+  109,3.9,-15,0.97,1,0.98,
   M(9,4,18,10,96,14,6,-3,{t:'dash',dx:9,k:'p'}),
   'Flèche','Lightning lunge with the longest reach on the Circuit.',54,31,
   'En garde.',
@@ -703,7 +703,7 @@ const CH=[
   ['Inês opens a fencing club in a dockside warehouse.','Her students win every junior title.']
  ),
  mk('ginga','GINGA','THIAGO "GINGA" SOUZA','GINGA','Capoeira','#22c55e','#facc15','#14532d','Intermediate',
-  98,3.7,-15.5,1,1.04,1,
+  105,3.7,-15.5,1,1.04,1,
   M(11,8,22,11,76,22,7,-7,{t:'dash',dx:7,k:'k',lau:1}),
   'Meia Lua','Cartwheel into a spinning crescent kick.',58,34,
   'Never stop moving.',
@@ -716,7 +716,7 @@ const CH=[
   ['Thiago brings the roda to the Circuit final.','The whole arena claps the rhythm.']
  ),
  mk('kendo','KENDO','YUKI "SHINAI" MORI','SHINAI','Kendoka','#4338ca','#e2e8f0','#1e1b4b','Expert',
-  96,3.6,-15,1,1.06,1.02,
+  109,3.6,-15,1,1.06,1.02,
   M(10,5,20,12,90,18,8,-5,{t:'dash',dx:8,k:'p'}),
   'Men Strike','Explosive forward strike to the head.',58,33,
   'One cut. Clean.',
@@ -1084,7 +1084,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16 mammoth17 anvil18 oda19 chairman20 ciclon21 morna22 dambe23 enforcer24 kalari25 lucha26 hana27 tide28 nadia29 bao30 kofi31 ines32 ginga33 kendo34
 const STORY=[
