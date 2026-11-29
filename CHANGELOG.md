@@ -1,5 +1,13 @@
 # Changelog
 
+## v109
+- Brutus: wrestler moveset
+- Pit Driver command grab (special)
+- German Suplex super
+- Triple Powerbomb ultimate
+- Flying Elbow Drop air special
+- Grabs catch airborne foes in hitstun
+
 ## v108
 - Tony: new monarch colours
 - Tony's bio reworded

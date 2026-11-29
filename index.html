@@ -278,8 +278,8 @@ const CH=[
  ),
  mk('brutus','BRUTUS','BRUTUS "THE BEAST" COLE','THE BEAST','Grappler','#e67e22','#ff7700','#6e2c00','Advanced',
   122,2.6,-13,1.18,1.4,1.28,
-  M(9,4,24,11,140,28,-7,-5,{k:'b',whip:1}),
-  'Chain Hook','Lashes out with his old pit chain and drags the foe into arm’s reach.',70,0,
+  M(10,3,26,17,78,30,4,-11,{t:'grab',k:'b',slam:1}),
+  'Pit Driver','Command grab: hoists the foe upside down and spike-drives them into the floor. Can’t be teched.',70,0,
   'No one beats me.',
   'Ten years chained in the Kingpin’s pit. He ripped the shackles out of the wall and kept them.',
   'Chain pulls, thrown shackles, heavy punishment, high HP.',
@@ -497,7 +497,7 @@ const CH=[
 const AS={
  rex:{n:'METEOR HOOK',t:'dash',s:6,a:12,r:14,d:12,w:64,h:22,dx:6,vy:8,kx:6,ky:-9,k:'p',ya:10,yb:30},
  volt:{n:'STORM ORB',t:'proj',s:8,a:2,r:14,d:9,w:50,h:20,vx:6.5,vy:4.2,g:0,k:'b'},
- brutus:{n:'BODY SLAM',t:'dash',s:8,a:16,r:22,d:16,w:70,h:30,dx:4,vy:13,kx:7,ky:-7,k:'b',ya:20,yb:40},
+ brutus:{n:'FLYING ELBOW DROP',t:'dash',s:8,a:16,r:22,d:16,w:70,h:30,dx:4,vy:13,kx:7,ky:-7,k:'b',ya:20,yb:40},
  kira:{n:'DRILL KICK',t:'dash',s:4,a:14,r:12,d:10,w:66,h:20,dx:9,vy:6,kx:5,ky:-8,k:'k',lau:1,ya:20,yb:40},
  sensei:{n:'CRANE ASCENT',t:'dash',s:5,a:12,r:18,d:11,w:62,h:24,dx:5,vy:-9,kx:3,ky:-12,k:'k',lau:1,ya:-10,yb:-50},
  ember:{n:'NAPALM DROP',t:'proj',s:10,a:2,r:22,d:8,w:50,h:22,vx:5.5,vy:3.5,g:.25,k:'b',burst:1},
@@ -519,7 +519,7 @@ const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16];   // selectable (Kingpin 
 const ULT={
  rex:{n:'FLATLINE',t:'proj',s:8,a:2,r:26,d:10,w:50,h:30,vx:.01,pl:4,k:'b',burst:1,elec:1,bd:30,br:140,kx:6,ky:-14},
  volt:{n:'BLACKOUT',t:'buff',drainAll:1,s:10,a:2,r:24,d:0,w:30,h:0,k:'b',elec:1},
- brutus:{n:'RIP THE WALLS',t:'buff',quakeAll:30,s:14,a:2,r:28,d:0,w:30,h:0,k:'b'},
+ brutus:{n:'TRIPLE POWERBOMB',t:'grab',slam:1,reps:3,s:8,a:5,r:30,d:22,w:92,h:34,kx:6,ky:-14,k:'b',quake:1},
  kira:{n:'GRAPPLE LINE',grapple:1,s:8,a:14,r:22,d:30,w:70,h:30,kx:6,ky:-14,lau:1,k:'k'},
  sensei:{n:'STILL WATER',t:'buff',slowFoe:300,s:8,a:2,r:20,d:0,w:30,h:0,k:'b'},
  ember:{n:'INFERNO',t:'proj',s:12,a:2,r:30,d:10,w:50,h:30,vx:.01,at:'o',pl:26,k:'b',burst:1,bd:30,br:80,pil:1},
@@ -559,7 +559,7 @@ const AIR={
 const SUP={
  rex:{n:'SECOND WIND',t:'buff',heal:34,s:10,a:2,r:18,d:0,w:30,h:0,k:'b'},
  volt:{n:'SURGE TRAP',t:'proj',s:8,a:2,r:18,d:16,w:40,h:20,vx:.01,low:1,pl:300,k:'b',elec:1,kx:3,ky:-9},
- brutus:{n:'SHACKLE THROW',t:'proj',s:10,a:2,r:24,d:18,w:50,h:30,vx:7.5,vy:-6,g:.3,k:'b',burst:1,smk:1,bd:18,br:90},
+ brutus:{n:'GERMAN SUPLEX',t:'grab',slam:1,back:1,s:6,a:4,r:24,d:30,w:84,h:30,kx:-5,ky:-12,k:'b'},
  kira:{n:'PARKOUR SLIDE',t:'dash',s:5,a:6,r:20,d:16,w:70,h:20,dx:13,kx:3,ky:-12,k:'k',lo:1,lau:1},
  sensei:{n:'ECHO PALM',t:'proj',s:8,a:2,r:22,d:16,w:60,h:60,vx:5,pl:70,k:'p',kx:9,ky:-4},
  ember:{n:'C4 CHARGE',t:'proj',s:8,a:2,r:20,d:6,w:40,h:20,vx:.01,low:1,pl:70,k:'b',burst:1,bd:22,br:120,kx:8,ky:-10},
@@ -757,7 +757,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16
 const STORY=[
@@ -1456,14 +1456,17 @@ function finishThrow(f,o,m){TKM={a:f,m};
  const fc=f.face;
  const dm=m.d*(RULE()===5?2:1)*Math.max(m.ult?.6:o.lz&&o.cmb>8?.25:.35,1-.12*o.cmb)*(o.cmb>8?Math.max(.3,1-(o.cmb-8)*.035):1)*(o.lz?Math.max(.4,1-.04*(o.jgp||0)):1)*(o.markT>0?1.4:1);
  if(m.slam){
-  o.x=Math.max(40,Math.min(W-40,f.x+fc*46));
+  const sx=m.back?-1:1;o.x=Math.max(40,Math.min(W-40,f.x+fc*46*sx));
   const tF=floorOf(f);o.y=tF-92;
-  addFx(f.x+fc*46,tF,'#ff7700',98,'ring');
-  addDust(f.x+fc*46,tF,0,'#ffaa5599',8);
+  addFx(o.x,tF,'#ff7700',98,'ring');
+  addDust(o.x,tF,0,'#ffaa5599',8);
   aud.sfx('slam');
-  if(cfg.shake)shk=13;
-  take(f,o,dm,m.h,m.kx,m.ky,fc);
-  o.fx=['SLAM!',50];
+  if(m.quake){addFx(o.x,tF,'#fff',150,'ring');for(let q=-3;q<=3;q++)if(q)addDust(o.x+q*40,tF,q,'#ffaa5599',6);if(cfg.vfx>0)FLASH=4}
+  if(cfg.shake)shk=m.quake?16:13;
+  const more=m.reps>1&&o.hp>0&&S!=='end';
+  take(f,o,dm,m.h,more?0:m.kx*sx,more?0:m.ky,fc*sx);
+  o.fx=[m.reps?['ONE!','TWO!','THREE!'][Math.max(0,3-m.reps)]:m.back?'SUPLEX!':'SLAM!',50];
+  if(more&&o.st==='hit'){o.st='grabbed';o.mv=null;o.vx=o.vy=0;o.grabT=12;o.grabStart=fr;o.grabbedBy=f;o.grabM={...m,reps:m.reps-1};if(f.mv)f.t=f.mv.s+f.mv.a;f.gRel=null}
  }else{
   aud.sfx('grab');
   addDust(o.x,G,fc*3,'#ffffff77',5);
@@ -1685,8 +1688,8 @@ function upd(f,o,i){
     }
    }else if(!f.hit){
     const dx=(o.x-f.x)*f.face;
-    const grabOk=m.t!=='grab'||(!(o.wk>0)&&o.y>=G-4&&o.st!=='down'&&o.st!=='ko'&&o.st!=='grabbed'&&o.st!=='hit'&&!o.bst);
-    if(dx>-14&&dx<m.w+26&&Math.abs(o.y-f.y)<80&&!(o.cr&&m.hi)&&grabOk&&connect(f,o,m,f.face)){
+    const oAir=o.y<floorOf(o)-5,grabOk=m.t!=='grab'||(!(o.wk>0)&&o.st!=='down'&&o.st!=='ko'&&o.st!=='grabbed'&&!o.bst&&(o.st==='hit'?oAir||m.sup||m.ult:o.y>=G-4));
+    if(dx>-14&&dx<m.w+26&&Math.abs(o.y-f.y)<(m.t==='grab'&&oAir?150:80)&&!(o.cr&&m.hi)&&grabOk&&connect(f,o,m,f.face)){
      f.hit=1;
      if(ch.id==='titan'&&m.t==='dash'){addFx(o.x,o.y-60,'#5dade2',68,'ring');if(cfg.shake)shk=10}
      if(ch.id==='rex'&&m.t==='dash'){addFx(o.x,o.y-65,'#ff8c24',56,'fire')}
