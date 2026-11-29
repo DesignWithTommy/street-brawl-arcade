@@ -1,5 +1,10 @@
 # Changelog
 
+## v113
+- 14 new fighters, including Ciclón (Dominican Republic) and Morna (Cape Verde)
+- 7 unlock by clearing Arcade (1 to 7 clears), 7 by reaching Story chapters
+- Select screen fits 34 fighters
+
 ## v112
 - 4 new heavyweight fighters: Mammoth, Anvil, Oda, The Chairman
 - 10 new story chapters, 4 heavyweight boss fights
