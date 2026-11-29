@@ -1,5 +1,11 @@
 # Changelog
 
+## v111
+- 100 new mechanics on existing moves
+- Bounces, splats, statuses, armor, crushes, bonuses
+- Full list in MECHANICS.md
+- Fix: grab moves now run their move effects
+
 ## v110
 - 3 air juggle training drills
 - Air Juggle, Air Chase, Air Grab
