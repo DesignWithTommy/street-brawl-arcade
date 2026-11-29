@@ -1,5 +1,9 @@
 # Changelog
 
+## v110
+- 3 air juggle training drills
+- Air Juggle, Air Chase, Air Grab
+
 ## v109
 - Brutus: wrestler moveset
 - Pit Driver command grab (special)
