@@ -1,5 +1,15 @@
 # Changelog
 
+## v114
+- Broken or interrupted throws now reset combo and juggle scaling
+- Bomb, shock and echo pops can no longer hit downed, grabbed or invincible foes
+- Clearing Arcade unlocks only the Kingpin; finishing Story unlocks everyone
+- Chairman no longer fights the Kingpin twice in Arcade
+- Fighters can no longer be pushed through the stage walls
+- CPU decides once per knockdown whether to tech (was near-perfect)
+- THE AUDIT is a proper Kingpin boss fight
+- Arcade clears now announce newly unlocked fighters
+
 ## v113
 - 14 new fighters, including Ciclón (Dominican Republic) and Morna (Cape Verde)
 - 7 unlock by clearing Arcade (1 to 7 clears), 7 by reaching Story chapters

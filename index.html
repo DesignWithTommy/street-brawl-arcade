@@ -1072,7 +1072,7 @@ function hasMotion(f,seq,win=18){
 let S='menu',prevS='menu',pauseFrom='fight';
 let menuIdx=0,pauseIdx=0,setTab=0,setIdx=0,howtoTab=0,loseIdx=0,overIdx=0;
 let T=0,fr=0,hs=0,shk=0,camK=0,camZ=1,mode=1,cur=0,pick=[0,0],who=0,wins=[0,0],rd=1,LV=0,opp=[],stagePick=0,curStage=0;
-let P1,P2,PJ=[],SP=[],EX=[],SL=[],DUST=[],PT=[],ST=[],rt=0,msg='',winQuote='',justUnlocked=false;
+let P1,P2,PJ=[],SP=[],EX=[],SL=[],DUST=[],PT=[],ST=[],rt=0,msg='',winQuote='',justUnlocked=false,arcNu=[];
 let HB={L:0,H:0,S:0,G:0,jump:0,blk:0,air:0},DN=[],slo=0,kof=0,pracLastDmg=0,pracIdleT=0,inputLock=0;
 
 const MENU_ITEMS=[
@@ -1084,7 +1084,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16 mammoth17 anvil18 oda19 chairman20 ciclon21 morna22 dambe23 enforcer24 kalari25 lucha26 hana27 tide28 nadia29 bao30 kofi31 ines32 ginga33 kendo34
 const STORY=[
@@ -1127,7 +1127,7 @@ const STORY=[
  {t:'THE MOUNTAIN',p:9,o:19,lv:4,pre:['The Board’s arena has one guard at the ring: Kenji Oda.','A retired sumo champion who lost his title in a rigged bout.','Tommy has to push a mountain out of the ring.'],post:['Kenji steps out of the ring and bows.','"The same men rigged my bout," he says. "I see that now."']},
  {t:'SALT AND SAND',p:19,o:4,lv:2,pre:['Kenji asks Sensei for a lesson. Sensei asks for one back.','Two old masters. One small ring.'],post:['Neither will admit who won.','They drink tea until sunrise.']},
  {t:'HEAVY HITTERS',p:17,o:18,lv:3,pre:['Mammoth and Greta argue over who leads the assault on the Board tower.','Only one way to settle it on the Circuit.'],post:['Greta wins by an inch. Mammoth swears it was a foot.','The heavies march on the tower together.']},
- {t:'THE AUDIT',p:3,o:8,lv:3,pre:['The Kingpin is the only one who has seen the chairman’s face.','Kira finds him hiding in a parking garage, crown in his lap.'],post:['"Augustus Crane," the Kingpin spits. "He bought me. He’ll buy you."','Kira takes the crown. "He can try."']},
+ {t:'THE AUDIT',p:3,o:8,lv:4,pre:['The Kingpin is the only one who has seen the chairman’s face.','Kira finds him hiding in a parking garage, crown in his lap.'],post:['"Augustus Crane," the Kingpin spits. "He bought me. He’ll buy you."','Kira takes the crown. "He can try."']},
  {t:'WEIGHT CLASS',p:19,o:7,lv:3,pre:['The tower lift only takes so much weight.','Titan and Kenji agree: whoever wins rides up first.'],post:['Kenji wins. Titan takes the stairs, all ninety floors.','At the top, a door with a silver crown on it.']},
  {t:'THE CHAIRMAN',p:0,o:20,lv:4,pre:['Augustus Crane waits behind a desk the size of a car.','"Everyone has a price, champ. Name yours."','Rex takes off his jacket.'],post:['The chairman’s armor cracks down the middle.','The Circuit’s fighters own the Board now. Rex hands the gavel to the kids from Tommy’s gym.']}
 ];
@@ -1138,7 +1138,7 @@ const STARTERS=[0,3,11,15,9,16];
 // new 14: unlocked by arcade clears ('a',n) or by reaching story chapter n ('s',n)
 const ULK={21:['a',1],22:['s',3],23:['a',2],24:['s',8],25:['a',3],26:['s',14],27:['a',4],28:['s',20],29:['a',5],30:['s',26],31:['a',6],32:['s',32],33:['a',7],34:['s',38]};let arcClears=0;try{arcClears=+localStorage.getItem('sba_aclr')||0}catch(_){}
 function ulkTxt(i){const u=ULK[i];return u[0]==='a'?'CLEAR ARCADE '+u[1]+'x ('+Math.min(arcClears,u[1])+'/'+u[1]+')':'REACH STORY CH. '+u[1]}
-function isLocked(i){if(ULK[i])return ULK[i][0]==='a'?arcClears<ULK[i][1]:storyBest<ULK[i][1]-1;if(i===8)return !kingpinUnlocked;if(kingpinUnlocked||STARTERS.includes(i))return false;
+function isLocked(i){if(ULK[i])return storyBest<STORY.length&&(ULK[i][0]==='a'?arcClears<ULK[i][1]:storyBest<ULK[i][1]-1);if(i===8)return !kingpinUnlocked&&storyBest<STORY.length;if(STARTERS.includes(i)||storyBest>=STORY.length)return false;
  for(let k=0;k<STORY.length;k++){const c=STORY[k];if((c.o===i&&k<storyBest)||(c.p===i&&k<=storyBest))return false}return true}
 function unlockCh(i){for(let k=0;k<STORY.length;k++){const c=STORY[k];if(c.o===i||c.p===i)return k+1}return 0}
 function storyStart(){
@@ -1220,7 +1220,7 @@ function buildArcadeLadder(p1Idx){
  const others=pool.filter(i=>i!==rival&&!HVY.includes(i));
  // deterministic-feeling shuffle so each run is fresh
  for(let i=others.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[others[i],others[j]]=[others[j],others[i]]}
- const rOpp=rival===p1Idx?others.pop():rival;
+ const rOpp=rival===p1Idx||rival===8||HVY.includes(rival)?others.pop():rival;
  // 17 bouts: rival 4th, the Board's heavies at 8 / 11 / 14 / 17, then the Kingpin (8) last
  let q=0;const nx=()=>others[q++%others.length],hv=HVY.map(h=>h===p1Idx?nx():h);
  return [nx(),nx(),nx(),rOpp,nx(),nx(),nx(),hv[0],nx(),nx(),hv[1],nx(),nx(),hv[2],nx(),nx(),hv[3],p1Idx===8?nx():8];
@@ -1987,9 +1987,9 @@ function mxTick(f,o,i){
  if(s.regen>0&&s.regen%30===0&&f.hp>0&&f.hp<f.maxHp)f.hp++;
  if(s.float>0&&f.vy>0)f.vy*=.85;
  if(s.splat>0){f.vx=0;if(f.vy<0)f.vy=0}
- if(s.shock===1&&f.st!=='ko'&&f.st!=='down'&&f.shkBy){addFx(f.x,f.y-60,'#00e5ff',50,'ring');aud.sfx('elec');take(f.shkBy,f,4,12,2,0,f.shkBy.face)}
- if(s.bomb===1&&f.st!=='ko'&&f.bmBy){addFx(f.x,f.y-50,'#ff6a00',90,'fire');aud.sfx('boom');if(cfg.shake)shk=Math.max(shk,9);take(f.bmBy,f,12,20,5,-7,f.bmBy.x<f.x?1:-1)}
- if(s.echo===1&&f.st!=='ko'&&f.ecBy){spark(f,'#c9f',2);take(f.ecBy,f,f.ecD||3,10,1,0,f.ecBy.face)}
+ if(s.shock===1&&f.st!=='ko'&&f.st!=='down'&&f.st!=='grabbed'&&!(f.invT>0)&&f.shkBy){addFx(f.x,f.y-60,'#00e5ff',50,'ring');aud.sfx('elec');take(f.shkBy,f,4,12,2,0,f.shkBy.face)}
+ if(s.bomb===1&&f.st!=='ko'&&f.st!=='down'&&f.st!=='grabbed'&&!(f.invT>0)&&f.bmBy){addFx(f.x,f.y-50,'#ff6a00',90,'fire');aud.sfx('boom');if(cfg.shake)shk=Math.max(shk,9);take(f.bmBy,f,12,20,5,-7,f.bmBy.x<f.x?1:-1)}
+ if(s.echo===1&&f.st!=='ko'&&f.st!=='down'&&f.st!=='grabbed'&&!(f.invT>0)&&f.ecBy){spark(f,'#c9f',2);take(f.ecBy,f,f.ecD||3,10,1,0,f.ecBy.face)}
  if(s.mlock>0&&f.mt>(f.mlv??f.mt))f.mt=f.mlv;else f.mlv=f.mt;
  if(s.focus>0&&f.mt>(f.pmt??f.mt))f.mt=Math.min(100,f.mt+(f.mt-f.pmt));f.pmt=f.mt;
  if(s.shield>0&&!(f.shd>0))s.shield=0;
@@ -2135,9 +2135,9 @@ function upd(f,o,i){
 
  if(f.st==='grabbed'){
   const g=f.grabbedBy;
-  if(!g||g.st==='hit'||g.st==='ko'||g.st==='down'){f.st='idle';f.grabbedBy=null}
+  if(!g||g.st==='hit'||g.st==='ko'||g.st==='down'){f.st='idle';f.grabbedBy=null;f.cmb=0;f.jg=0;f.jgp=0;f.lz=0;}
   else if(f.grabM&&!f.grabM.slam&&(f.gT??-99)>=(f.grabStart||0)-4){
-   f.st='idle';f.grabbedBy=null;f.grabM=null;g.st='idle';g.mv=null;
+   f.st='idle';f.grabbedBy=null;f.grabM=null;g.st='idle';g.mv=null;f.cmb=0;f.jg=0;f.jgp=0;f.lz=0;
    g.vx=-g.face*6;f.vx=g.face*6;f.fx=['THROW BREAK!',45];hs=6;aud.sfx('blk');
    addFx((f.x+g.x)/2,f.y-60,'#fff',60,'ring');mstC(f,'tbreak');ev('tb',{f});
   }
@@ -2285,7 +2285,7 @@ function ai(f,o){
  const react=df===0?.4:df===1?.75:1.1,atkH=HB.L+HB.H+HB.S,air=f.y<floorOf(f)-3;
  const rf=df===0?12:df===1?8:5; // human-like reaction delay (frames)
  if(f.st==='grabbed'){if(Math.random()<(.06+HB.G*.04)*react)i.pG=1;return i}
- if(f.st==='hit'&&f.lz&&f.vy>0&&Math.random()<.2*react){i.pL=1;return i}
+ if(f.st==='hit'&&f.lz){if(a.tk!==f.lz){a.tk=f.lz;a.tech=Math.random()<(df===0?.15:df===1?.35:.6)}if(a.tech&&f.vy>0&&floorOf(f)-f.y<40){i.pL=1;return i}}else a.tk=0;
  if(f.st==='atk'&&f.hit&&o.st==='hit'&&!o.bst&&Math.random()<(SY.combo?.5:.22)*react){i[Math.random()<.5?'pH':'pS']=1;return i}
  if(o.st==='atk'&&o.mv&&o.t>o.mv.s+o.mv.a+rf&&o.t<o.mv.s+o.mv.a+o.mv.r-3&&ad<f.ch.L.w+30&&Math.random()<.5*react*(SY.pun||1)){i.pL=1;return i}
  if(SY.rnd&&Math.random()<.03){i[Math.random()<.5?fw:bk]=1;if(Math.random()<.5)i.u=1;return i}
@@ -2655,7 +2655,7 @@ function fightU(){
  upd(P2,P1,b);
  for(const f of [P1,P2]){if(!isFinite(f.x))f.x=f===P1?260:700;if(!isFinite(f.y))f.y=G;if(!isFinite(f.vx))f.vx=0;if(!isFinite(f.vy))f.vy=0}
  const d=P2.x-P1.x;
- if(Math.abs(d)<46&&Math.abs(P1.y-P2.y)<70){const p=(46-Math.abs(d))/2*(d<0?-1:1);P1.x-=p;P2.x+=p}
+ if(Math.abs(d)<46&&Math.abs(P1.y-P2.y)<70){const p=(46-Math.abs(d))/2*(d<0?-1:1);P1.x-=p;P2.x+=p;for(const[a,b]of[[P1,P2],[P2,P1]]){const c=Math.max(30,Math.min(W-30,a.x));b.x+=c-a.x;a.x=c}}
  for(const p of PJ){
   const v=p.o===P1?P2:P1;
   if(p.m.ret&&p.l===42){p.vx=-p.vx;p.back=1}
@@ -2717,8 +2717,8 @@ function after(){
   else if(wins[0]>=cfg.rounds){
    LV++;
    if(LV>=opp.length){
-    if(!SURV.on){arcClears++;try{localStorage.setItem('sba_aclr',arcClears)}catch(_){}}
-    justUnlocked=!kingpinUnlocked;
+    const wasL=ROSTER.filter(isLocked);if(!SURV.on){arcClears++;try{localStorage.setItem('sba_aclr',arcClears)}catch(_){}}
+    justUnlocked=!kingpinUnlocked;arcNu=wasL.filter(i=>!isLocked(i)&&i!==8).map(i=>CH[i].n);
     unlockKingpin();
     aud.sfx('clear');
     S='clear';
@@ -3999,6 +3999,7 @@ function endOverlayD(){
    X.fillStyle='#f5c542';X.font='16px Impact,sans-serif';
    X.fillText('★ SECRET FIGHTER UNLOCKED: THE KINGPIN (Available in Character Select!) ★',480,362);
   }
+  if(arcNu.length){X.fillStyle='#5eead4';X.font='16px Impact,sans-serif';X.fillText('NEW FIGHTER UNLOCKED: '+arcNu.join(', '),480,390)}
   btn(330,420,300,44,'CONTINUE (ENTER)',true,'#f5c542',()=>{S='sel';who=0});
  }
 }
