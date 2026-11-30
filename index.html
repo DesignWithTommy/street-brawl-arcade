@@ -730,6 +730,7 @@ const CH=[
  )
 ];
 
+// slot 35 is the custom fighter, rebuilt from the save by buildCustom()
 // --- Aerial Specials (Special pressed while airborne) ---
 const AS={
  ciclon:{n:'SPLITTER',t:'proj',s:7,a:2,r:14,d:10,w:44,h:18,vx:9,vy:4.5,g:0,k:'b'},
@@ -769,7 +770,7 @@ const AS={
  kingpin:{n:'GOLDEN JUDGMENT',t:'boss',s:6,a:16,r:16,d:7,w:78,h:18,dx:8,vy:6,kx:6,ky:-6,k:'b'}
 };
 
-const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34];   // selectable (Kingpin = 8, unlockable)
+const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35];   // selectable (Kingpin = 8, unlockable)
 // Ultimates: G+S with a FULL special meter. Super-freeze, startup invulnerable, high min damage scaling.
 const ULT={
  ciclon:{n:'WALK-OFF HOMER',t:'dash',s:10,a:12,r:28,d:34,w:84,h:46,dx:9,kx:18,ky:-9,k:'b'},
@@ -1076,15 +1077,16 @@ let P1,P2,PJ=[],SP=[],EX=[],SL=[],DUST=[],PT=[],ST=[],rt=0,msg='',winQuote='',ju
 let HB={L:0,H:0,S:0,G:0,jump:0,blk:0,air:0,low:0},DN=[],slo=0,kof=0,pracLastDmg=0,pracIdleT=0,inputLock=0;
 
 const MENU_ITEMS=[
- {id:'story',label:'STORY',sub:'32 chapters. Unlock the roster, take down the Kingpin.'},
+ {id:'story',label:'STORY',sub:'56 chapters on a map. Earn stars and loot, unlock the roster.'},
  {id:'arcade',label:'ARCADE',sub:'Pick a fighter, beat 8 opponents'},
  {id:'online',label:'ONLINE',sub:'Play a friend with a room code'},
  {id:'practice',label:'TRAINING',sub:'Training, combo trials, survival'},
  {id:'settings',label:'SETTINGS',sub:'Gameplay, audio, controls'},
+ {id:'forge',label:'CREATE FIGHTER',sub:'Build your own fighter, level it up, equip loot.'},
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v116", "The newcomers update", "14 newcomers get their own moves, poses and auras", "Story Book 2: NEW BLOOD (14 chapters)", "Beat newcomers in Arcade to unlock them", "Paged select screen, Survival perks, tips"], ["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v117", "Loot and Create Fighter", "Story is now a level map with stars", "Create Fighter: levels 1-50, equip gear", "Loot chest slot machine after every win", "Story foes spawn with random gear"], ["v116", "The newcomers update", "14 newcomers get their own moves, poses and auras", "Story Book 2: NEW BLOOD (14 chapters)", "Beat newcomers in Arcade to unlock them", "Paged select screen, Survival perks, tips"], ["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16 mammoth17 anvil18 oda19 chairman20 ciclon21 morna22 dambe23 enforcer24 kalari25 lucha26 hana27 tide28 nadia29 bao30 kofi31 ines32 ginga33 kendo34
 const STORY=[
@@ -1146,6 +1148,7 @@ const STORY=[
  {t:'NEW BLOOD',p:22,o:34,lv:4,pre:['The first open Circuit final.','Djoni from Praia against Yuki Mori from Kyoto, a kendoka who never misses.','The whole city came to watch.'],post:['Yuki lowers her shinai and bows.','Djoni plays funaná on the arena speakers. Everyone dances. The Circuit belongs to everyone now.']}
 ];
 const TIPS=['Chain L L H on hit for a combo. The last hit gets a name.','Hold BACK to block. Hold DOWN+BACK to block lows.','Tap FORWARD just as a hit lands to PARRY it.','At 50 meter press L+SPECIAL for your SUPER.','At 100 meter press GRAB+SPECIAL for your ULTIMATE.','Press L just before you land to TECH a knockdown.','Grab beats a blocking foe. Tap GRAB to break throws.','Full rage bar? Press H+SPECIAL for RAGE MODE.','Jump-ins get anti-aired. Mix in throws and lows.','Combo hits scale down: big moves first, then juggles.','Training has drills and combo trials for every fighter.','Beat a locked newcomer in Arcade to unlock them.'];let tipN=0,tipT=0;try{tipN=+localStorage.getItem('sba_tips')||0}catch(_){}
+CH[35]=CH[35]||{...CH[0]};
 let SM={i:0,ph:'pre',lost:0,on:0},storyBest=0,HBX=false,TFZ=false,TSV=null,TKM=null;
 try{storyBest=+localStorage.getItem('sba_story2')||0}catch(_){}
 // Roster locks: start with the first five story heroes; beat a fighter in story (or reach their chapter) to unlock them
@@ -1154,13 +1157,14 @@ const STARTERS=[0,3,11,15,9,16];
 const ULK={};for(let i=21;i<=34;i++)ULK[i]=1;let arcClears=0,arcBeat={};try{arcClears=+localStorage.getItem('sba_aclr')||0;arcBeat=JSON.parse(localStorage.getItem('sba_abeat')||'{}')||{}}catch(_){}
 function ulkTxt(i){return 'BEAT IN ARCADE OR STORY CH. '+unlockCh(i)}
 function arcBeatAdd(i){if(ULK[i]&&!arcBeat[i]){arcBeat[i]=1;try{localStorage.setItem('sba_abeat',JSON.stringify(arcBeat))}catch(_){}return 1}return 0}
-function isLocked(i){if(ULK[i]){if(arcBeat[i]||storyBest>=STORY.length)return false;for(let k=0;k<STORY.length;k++)if(STORY[k].o===i&&k<storyBest)return false;return true}if(i===8)return !kingpinUnlocked&&storyBest<STORY.length;if(STARTERS.includes(i)||storyBest>=STORY.length)return false;
+function isLocked(i){if(i===35)return false;if(ULK[i]){if(arcBeat[i]||storyBest>=STORY.length)return false;for(let k=0;k<STORY.length;k++)if(STORY[k].o===i&&k<storyBest)return false;return true}if(i===8)return !kingpinUnlocked&&storyBest<STORY.length;if(STARTERS.includes(i)||storyBest>=STORY.length)return false;
  for(let k=0;k<STORY.length;k++){const c=STORY[k];if((c.o===i&&k<storyBest)||(c.p===i&&k<=storyBest))return false}return true}
-function unlockCh(i){for(let k=0;k<STORY.length;k++){const c=STORY[k];if(c.o===i||c.p===i)return k+1}return 0}
+function unlockCh(i){if(i===35)return 0;for(let k=0;k<STORY.length;k++){const c=STORY[k];if(c.o===i||c.p===i)return k+1}return 0}
 function storyStart(){
- const c=STORY[SM.i];SM.on=1;mode=1;LV=c.lv;pick=[c.p,c.o];opp=[c.o];continues=0;startMatch();
+ const c=STORY[SM.i];SM.on=1;mode=1;LV=c.lv;pick=[c.p,c.o];opp=[c.o];continues=0;SM.gear=SM.pg&&SM.pg.i===SM.i?SM.pg.g:storyGear(SM.i);SM.pg=null;startMatch();
 }
 function storyU(){
+ if(SM.ph==='map')return mapU();
  const lt=pr.ArrowLeft||pr.KeyA||padP('pl'),rt=pr.ArrowRight||pr.KeyD||padP('pr');
  if(SM.ph==='pre'){
   if(lt&&SM.i>0){SM.i--;SM.lost=0;aud.sfx('move')}
@@ -1168,12 +1172,13 @@ function storyU(){
  }
  if(pr.Enter||pr.Space||padP('pok')){aud.sfx('ok');
   if(SM.ph==='pre')storyStart();
-  else if(SM.ph==='post'){SM.nu=null;if(SM.i<STORY.length-1){SM.i++;SM.ph='pre'}else{SM.ph='end'}}
+  else if(SM.ph==='post'){SM.nu=null;if(SM.i<STORY.length-1){SM.i++;SM.ph='map'}else{SM.ph='end'}}
   else if(SM.ph==='end'){SM.on=0;S='menu'}
  }
- if(pr.Escape||padP('pbk')){SM.on=0;S='menu';aud.sfx('back')}
+ if(pr.Escape||padP('pbk')){if(SM.ph==='pre'){SM.ph='map';aud.sfx('back')}else{SM.on=0;S='menu';aud.sfx('back')}}
 }
 function storyD(){
+ if(SM.ph==='map')return mapD();
  const c=STORY[SM.i],P=CH[c.p],O=CH[c.o];
  const g=X.createLinearGradient(0,0,W,H);g.addColorStop(0,P.c+'55');g.addColorStop(.5,'#07080f');g.addColorStop(1,O.c+'55');X.fillStyle=g;X.fillRect(0,0,W,H);
  X.save();X.globalAlpha=.06;X.fillStyle='#fff';for(let i=-4;i<14;i++){const xx=((i*110+fr*.6)%1300)-200;X.beginPath();X.moveTo(xx,0);X.lineTo(xx+30,0);X.lineTo(xx-170,H);X.lineTo(xx-200,H);X.fill()}X.restore();
@@ -1187,7 +1192,8 @@ function storyD(){
  X.font='15px system-ui,sans-serif';X.fillStyle='#e5e7eb';lines.forEach((l,j)=>X.fillText(l,480,200+j*28,400));
  X.font='bold 13px system-ui,sans-serif';
  if(SM.lost&&SM.ph==='pre'){X.fillStyle='#ff4d6d';X.fillText('You lost. Get up and try again.',480,370)}
- X.fillStyle='#f5c542';X.fillText(SM.ph==='pre'?'ENTER: FIGHT   ·   ←/→: Chapter   ·   ESC: Menu':'ENTER: Continue',480,400);
+ X.fillStyle='#f5c542';X.fillText(SM.ph==='pre'?'ENTER: FIGHT   ·   ←/→: Chapter   ·   ESC: Map':'ENTER: Continue',480,400);
+ if(SM.ph==='pre'){const gp=SM.pg&&SM.pg.i===SM.i?SM.pg.g:(SM.pg={i:SM.i,g:storyGear(SM.i)}).g;X.font='bold 12px system-ui,sans-serif';X.fillStyle='#9fb3d9';X.fillText(O.n+' SPAWNS WITH:',480,430);gp.forEach((it,j)=>{X.fillStyle=GRAR[it.r].c;X.fillText(it.n+' ('+itemTxt(it)+')',480,448+j*16)})}
 }
 
 const STAGE_TITLES=['STAGE 1: OPENING BOUT','STAGE 2: STREET CONTENDER','STAGE 3: BACK-ALLEY BRAWL','STAGE 4: RIVAL BATTLE','STAGE 5: INTO THE PIT','STAGE 6: CIRCUIT ELITE','STAGE 7: THE RIGHT HAND','STAGE 8: HEAVY DIVISION','STAGE 9: NEON GAUNTLET','STAGE 10: DOCKSIDE DUEL','STAGE 11: THE ANVIL','STAGE 12: ROOFTOP RUMBLE','STAGE 13: UNDERGROUND KINGS','STAGE 14: THE MOUNTAIN','STAGE 15: LAST STAND','STAGE 16: TITLE ELIMINATOR','STAGE 17: THE CHAIRMAN','FINAL BOSS: THE KINGPIN'];
@@ -1231,7 +1237,7 @@ function drawStains(){X.save();for(const t of ST){if(t.l===undefined)t.l=420;t.l
 function drawPT(){for(const q of PT){X.fillStyle=q.c;X.beginPath();X.arc(q.x,q.y,q.r,0,7);X.fill()}}
 const HVY=[17,18,19,20]; // the Board's heavyweights
 function buildArcadeLadder(p1Idx){
- const pool=ROSTER.filter(i=>i!==p1Idx);
+ const pool=ROSTER.filter(i=>i!==p1Idx&&i!==35);
  const rival=CH[p1Idx].rival;
  const others=pool.filter(i=>i!==rival&&!HVY.includes(i));
  // deterministic-feeling shuffle so each run is fresh
@@ -1279,7 +1285,7 @@ const RULES=[
  {n:'GLASS CANNON',d:'Double damage, no chip, faster rounds.'}
 ];
 const RULE=()=>mode===2?(cfg.rule||0):0;
-function newRound(){newRound0();if(SURV.on)for(const k of SURV.pk)SPERK[k].f(P1);
+function newRound(){newRound0();gRound();if(SURV.on)for(const k of SURV.pk)SPERK[k].f(P1);
  if(rd===1&&mode!==3&&!NET.on&&tipN<TIPS.length){tipN++;tipT=300;try{localStorage.setItem('sba_tips',tipN)}catch(_){}}}
 function newRound0(){
  const bossMode=isBossLV()&&pick[1]===8;
@@ -1773,11 +1779,11 @@ function go(f,k,c,i){
 function koSet(v,fc){if(mode===3){v.hp=1;return 0}v.st='ko';v.mv=null;v.lz=1;v.vy=-12;v.vx=fc*18;v.koFly=1;camZ=1.05;slo=54;kof=6;aud.sfx('ko');return 1}
 function take(a,v,dm,st,kx,ky,fc){
  if(S==='end'){TKM=null;return} // result is decided: nothing lands on the K.O. screen
- kx=+kx||0;ky=+ky||0;fc=fc||1;dm=+dm||0;st=+st||12;
+ kx=+kx||0;ky=+ky||0;fc=fc||1;dm=+dm||0;st=+st||12;dm*=((a&&a.gDmg)||1)/(v.gDef||1);
  if(!v.cmb){v.sdef=0;v.jgp=0}
  const mm=TKM&&TKM.a===a?TKM.m:a.mv,isSup=!!(mm&&(mm.sup||mm.ult)),mid=mm&&(mm.n||'SUPER');TKM=null;
  const scaled=Math.max(1,R(dm*cfg.dmgScale*(a.rage?1.3:1)*(v.sdef&&v.sdef!==mid?.7:1)));if(isSup&&!v.sdef)v.sdef=mid;
- if(!(a.ng>0))a.mt=Math.min(100,(a.mt||0)+scaled*(a.sg>0?.4:1.4));v.mt=Math.min(100,(v.mt||0)+scaled*.9);
+ if(!(a.ng>0))a.mt=Math.min(100,(a.mt||0)+scaled*(a.sg>0?.4:1.4)*(a.gMtr||1));v.mt=Math.min(100,(v.mt||0)+scaled*.9*(v.gMtr||1));
  if(!a.rage)a.rg=Math.min(100,a.rg+scaled*.45);if(!v.rage)v.rg=Math.min(100,v.rg+scaled*.65);
  const adjStun=v.cmb>=7?Math.max(8,st-(v.cmb-6)*2):st;
  v.hp=Math.max(0,v.hp-scaled);v.red=v.hp>0?Math.min(v.maxHp-v.hp,(v.red||0)+scaled*.4):0;v.lhT=fr;
@@ -2130,7 +2136,7 @@ function upd(f,o,i){
  if(f.confT>0&&i)i={...i,l:i.r,r:i.l};i=mxTick(f,o,i);f.li=i;
  pDrop(f,i);const G=floorOf(f);
  if(RULE()===4&&f.st!=='ko')f.mt=Math.min(100,(f.mt||0)+.28);
- const ch=f.ch,air=f.y<G;
+ const ch=f.gSpd>1.001?{...f.ch,sp:f.ch.sp*f.gSpd}:f.ch,air=f.y<G;
  if(f.scd>0)f.scd--;if(f.ng>0)f.ng--;if(f.sg>0)f.sg--;
  if(mode===3)f.mt=100;else if(f.mt<100)f.mt=Math.min(100,f.mt+.025);
  if(f.dscd>0)f.dscd--;
@@ -2399,7 +2405,8 @@ function menuU(){
  if(dn){menuIdx=(menuIdx+1)%MENU_ITEMS.length;aud.sfx('move')}
  if(pr.Enter||pr.Space||padP('pok')){
   const it=MENU_ITEMS[menuIdx].id;
-  if(it==='story'){SM={i:Math.min(storyBest,STORY.length-1),ph:'pre',lost:0,on:0};S='story';aud.sfx('ok')}
+  if(it==='forge'){buildCustom();FG.row=0;S='forge';aud.sfx('ok')}
+  if(it==='story'){SM={i:Math.min(storyBest,STORY.length-1),ph:'map',lost:0,on:0};S='story';aud.sfx('ok')}
   else if(it==='arcade'){SM.on=0;mode=1;who=0;S='sel';aud.sfx('ok')}
   else if(it==='versus'){SM.on=0;mode=2;who=0;S='sel';aud.sfx('ok')}
   else if(it==='practice'){SM.on=0;S='tmenu';aud.sfx('ok')}
@@ -2536,7 +2543,7 @@ function ctTick(){
  const d=(CT.h0-P2.hp)/P2.maxHp;
  if(CT.i<TRIALS.length&&TRIALS[CT.i][1](c,CT.a,d)){
   CT.i++;CT.ok=110;CT.w=1;CT.bc=CT.ba=0;aud.sfx('clear');
-  if(CT.i>CT.done){CT.done=CT.i;try{localStorage.setItem('sba_trials',CT.done)}catch(_){}}
+  if(CT.i>CT.done){CT.done=CT.i;try{localStorage.setItem('sba_trials',CT.done)}catch(_){}const it=mkItem(rollRar(CT.i/12));giveItem(it);NET.toast=['TRIAL REWARD: '+GRAR[it.r].n+' '+it.n,220]}
  }
 }
 function ctHud(){X.save();X.textAlign='center';
@@ -2546,7 +2553,7 @@ function ctHud(){X.save();X.textAlign='center';
  if(CT.ok>0){X.globalAlpha=Math.min(1,CT.ok/30);big('TRIAL CLEAR!',200,56,'#f5c542')}
  X.restore()}
 function survNext(){
- const pool=(kingpinUnlocked?[...ROSTER,8]:ROSTER).filter(i=>i!==pick[0]);
+ const pool=(kingpinUnlocked?[...ROSTER,8]:ROSTER).filter(i=>i!==pick[0]&&i!==35);
  pick[1]=pool[(Math.random()*pool.length)|0];
  wins=[0,0];rd=1;LV=SURV.n%4;stageRoll=(Math.random()*(STAGES.length-1))|0;newRound();
  if(SURV.hp){P1.hp=P1.hpT=SURV.hp}
@@ -2728,7 +2735,150 @@ function fightU(){
  }
 }
 
-function after(){
+// --- Gear, loot chests, custom fighter (v117) ---
+const GSLOT=['HEAD','BODY','HANDS','FEET','CHARM'];
+const GRAR=[{n:'COMMON',c:'#a1a1aa',w:56},{n:'RARE',c:'#38bdf8',w:28},{n:'EPIC',c:'#c084fc',w:12},{n:'GOLD',c:'#f5c542',w:4}];
+const GSTAT={hp:{n:'MAX HP',v:[4,8,14,24],u:''},dmg:{n:'DAMAGE',v:[3,6,10,18],u:'%'},def:{n:'DEFENSE',v:[3,6,10,16],u:'%'},spd:{n:'SPEED',v:[2,4,7,12],u:'%'},mtr:{n:'METER GAIN',v:[5,10,18,30],u:'%'}};
+const GSLOTST={HEAD:['def','hp'],BODY:['hp','def'],HANDS:['dmg','mtr'],FEET:['spd','def'],CHARM:['mtr','dmg','hp']};
+const GNOUN={HEAD:['Headband','Cap','Mask','Bandana','Crown'],BODY:['Vest','Hoodie','Gi','Jacket','Tank Top'],HANDS:['Wraps','Gloves','Knuckles','Gauntlets','Tape'],FEET:['Sneakers','Boots','Kicks','Sandals','Cleats'],CHARM:['Chain','Medal','Bead','Coin','Pendant']};
+const GADJ=[['Worn','Old','Plain','Cheap'],['Sharp','Fresh','Tough','Slick'],['Neon','Blazing','Storm','Shadow'],['Golden','Royal','Legend','Champion']];
+let INV=[],CUST={base:0,name:'ROOKIE',c:0,c2:3,lv:1,xp:0,eq:{}},gSeq=1;
+try{const g=JSON.parse(localStorage.getItem('sba_gear')||'null');if(g){INV=g.inv||[];CUST={...CUST,...(g.cust||{})};gSeq=g.seq||INV.length+1}}catch(_){}
+function gSave(){try{localStorage.setItem('sba_gear',JSON.stringify({inv:INV,cust:CUST,seq:gSeq}))}catch(_){}}
+const pickR=a=>a[(Math.random()*a.length)|0];
+function rollRar(luck=0){let t=GRAR.reduce((s,r,i)=>s+r.w*(i?1+luck:1),0),q=Math.random()*t;for(let i=0;i<GRAR.length;i++){q-=GRAR[i].w*(i?1+luck:1);if(q<=0)return i}return 0}
+function mkItem(r,slot){slot=slot||pickR(GSLOT);const st=pickR(GSLOTST[slot]);return{id:gSeq++,s:slot,r,st,v:GSTAT[st].v[r],n:pickR(GADJ[r])+' '+pickR(GNOUN[slot])}}
+function itemTxt(it){const g=GSTAT[it.st];return '+'+it.v+g.u+' '+g.n}
+function giveItem(it){INV.push(it);while(INV.length>60){const eq=Object.values(CUST.eq);let k=-1;INV.forEach((x,j)=>{if(!eq.includes(x.id)&&(k<0||x.r*100+x.v<INV[k].r*100+INV[k].v))k=j});if(k<0)break;INV.splice(k,1)}gSave()}
+// apply a list of items to a live fighter
+function gApply(f,items){if(!f)return;let hp=0,dm=0,df=0,sp=0,mt=0;for(const it of items){if(!it)continue;if(it.st==='hp')hp+=it.v;else if(it.st==='dmg')dm+=it.v;else if(it.st==='def')df+=it.v;else if(it.st==='spd')sp+=it.v;else mt+=it.v}
+ if(hp){f.maxHp+=hp;f.hp+=hp;f.hpT=f.hp}f.gDmg=(f.gDmg||1)*(1+dm/100);f.gDef=(f.gDef||1)*(1+df/100);f.gSpd=(f.gSpd||1)*(1+sp/100);f.gMtr=(f.gMtr||1)*(1+mt/100);f.gear=(f.gear||[]).concat(items.filter(Boolean))}
+// custom fighter: starts weak, grows to overpowered by level 50
+const CIDX=35,CLVMAX=50,CPAL=['#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#a855f7','#ec4899','#f8fafc','#1f2937'];
+const cMul=lv=>({hp:.6+lv*.022,dm:.6+lv*.02});
+const cNeed=lv=>60+lv*25;
+function custEq(){return GSLOT.map(s=>INV.find(x=>x.id===CUST.eq[s])).filter(Boolean)}
+function buildCustom(){const b=CH[CUST.base]||CH[0],m=cMul(CUST.lv);
+ CH[CIDX]={...b,n:CUST.name,full:CUST.name+' (LV '+CUST.lv+')',nick:'CUSTOM',st:'Custom · '+b.st,c:CPAL[CUST.c],c2:CPAL[CUST.c2],hp:Math.round(b.hp*m.hp),custom:1,
+  bio:'Your own fighter, built from '+b.n+'’s moves. Starts weak, levels up every win, and wears the gear you find.',diff:'Custom',rival:CUST.base===0?3:0}}
+function custXp(n){if(CUST.lv>=CLVMAX)return 0;CUST.xp+=n;let up=0;while(CUST.lv<CLVMAX&&CUST.xp>=cNeed(CUST.lv)){CUST.xp-=cNeed(CUST.lv);CUST.lv++;up=1}gSave();buildCustom();return up}
+// story: every opponent spawns with random gear, more and better deeper in the story
+function storyGear(k){const n=1+Math.min(4,(k/12)|0),out=[];for(let q=0;q<n;q++)out.push(mkItem(rollRar(k/40)));return out}
+// per-round hook: custom level scaling + equipped gear, story enemy gear
+function gRound(){for(const f of[P1,P2])if(f){f.gDmg=f.gDmg||1;f.gear=[]}
+ for(const f of[P1,P2])if(f&&f.ch.custom){f.gDmg*=cMul(CUST.lv).dm;gApply(f,custEq())}
+ if(SM.on&&SM.gear&&P2)gApply(P2,SM.gear)}
+// --- Slot-machine chest after a won fight ---
+const CHS={on:0,t:0,res:0,item:null,miss:null,reel:[0,0,0],stop:[0,0,0],fn:null,xp:0,lvup:0};
+function chestOpen(fn,luck){const r=rollRar(luck||0);CHS.on=1;CHS.t=0;CHS.res=r;CHS.item=mkItem(r);CHS.fn=fn;
+ // near miss: two gold symbols on the line, the third stops one notch short
+ CHS.near=r<3&&Math.random()<.55;CHS.miss=CHS.near?mkItem(3):null;
+ CHS.stop=CHS.near?[3,3,r]:[r,r,r];CHS.reel=[Math.random()*40,Math.random()*40,Math.random()*40];CHS.got=0;
+ let xp=0;if(P1&&P1.ch.custom){xp=40+LV*6+(SM.on?20:0);CHS.lvup=custXp(xp)}else CHS.lvup=0;CHS.xp=xp;S='chest';aud.sfx('ok')}
+const RSYM=[0,1,0,2,0,1,3,0,1,2];   // reel strip: rarity per symbol
+const RSTOP=[50,85,135];
+function reelSnap(k){let j=Math.round(CHS.reel[k]);while(RSYM[((j%10)+10)%10]!==CHS.stop[k])j++;CHS.reel[k]=j}
+function chestU(){CHS.t++;
+ if(CHS.t>20&&CHS.t<RSTOP[2]&&(pr.Enter||pr.Space)){for(let k=0;k<3;k++)if(CHS.t<RSTOP[k])reelSnap(k);CHS.t=RSTOP[2]+1;for(const k in pr)delete pr[k]}
+ for(let k=0;k<3;k++){if(CHS.t<RSTOP[k])CHS.reel[k]+=Math.max(.25,.9-(k===2&&CHS.near?Math.max(0,CHS.t-95)*.016:0));
+  else if(CHS.t===RSTOP[k]){reelSnap(k);aud.sfx(k===2&&CHS.res===3?'clear':'move')}}
+ if(CHS.t>=RSTOP[2]+1&&!CHS.got){CHS.got=1;giveItem(CHS.item);aud.sfx(CHS.res>=2?'clear':'ok')}
+ if(CHS.t>RSTOP[2]+12&&(pr.Enter||pr.Space||pr.KeyJ||padP('pok'))){CHS.on=0;aud.sfx('ok');const fn=CHS.fn;CHS.fn=null;fn&&fn()}
+}
+function gem(x,y,r,s){const c=GRAR[r].c;X.save();X.translate(x,y);X.fillStyle=c;X.strokeStyle='#0008';X.lineWidth=2;X.beginPath();
+ if(r===3){for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?s*.45:s;X.lineTo(Math.cos(a)*q,Math.sin(a)*q)}}else if(r===2){X.moveTo(0,-s);X.lineTo(s*.8,0);X.lineTo(0,s);X.lineTo(-s*.8,0)}else if(r===1){X.arc(0,0,s*.8,0,7)}else{X.rect(-s*.7,-s*.7,s*1.4,s*1.4)}
+ X.closePath();X.fill();X.stroke();X.fillStyle='#fff6';X.beginPath();X.arc(-s*.25,-s*.3,s*.22,0,7);X.fill();X.restore()}
+function itemCard(it,x,y,w,dim){X.save();if(dim)X.globalAlpha=.55;const c=GRAR[it.r].c;X.fillStyle='#0e1020';X.fillRect(x,y,w,58);X.strokeStyle=c;X.lineWidth=2;X.strokeRect(x,y,w,58);gem(x+28,y+29,it.r,14);
+ X.textAlign='left';X.fillStyle=c;X.font='bold 11px system-ui,sans-serif';X.fillText(GRAR[it.r].n+' · '+it.s,x+52,y+18);X.fillStyle='#fff';X.font='16px Impact,sans-serif';X.fillText(it.n,x+52,y+36,w-60);X.fillStyle='#cbd5e1';X.font='12px system-ui,sans-serif';X.fillText(itemTxt(it),x+52,y+52);X.restore()}
+function chestD(){X.fillStyle='#07080f';X.fillRect(0,0,W,H);
+ const g=X.createRadialGradient(480,230,20,480,230,420);g.addColorStop(0,'#3b1d5c');g.addColorStop(1,'#07080f');X.fillStyle=g;X.fillRect(0,0,W,H);
+ big('LOOT CHEST',36,40,'#f5c542');
+ // cabinet
+ X.fillStyle='#1b1030';X.fillRect(250,90,460,190);X.strokeStyle='#f5c542';X.lineWidth=4;X.strokeRect(250,90,460,190);
+ for(let k=0;k<3;k++){const rx=280+k*140,ry=110;X.fillStyle='#f8fafc';X.fillRect(rx,ry,120,150);X.save();X.beginPath();X.rect(rx,ry,120,150);X.clip();
+  const p=CHS.reel[k],base=Math.floor(p),off=p-base;for(let q=-2;q<=2;q++){const sym=RSYM[(((base+q)%10)+10)%10],yy=ry+75+(q-off)*55;gem(rx+60,yy,sym,20)}
+  X.restore();X.strokeStyle='#0004';X.lineWidth=1;X.strokeRect(rx,ry,120,150)}
+ X.strokeStyle='#ff2e88';X.lineWidth=3;X.beginPath();X.moveTo(262,185);X.lineTo(698,185);X.stroke();
+ for(let i=0;i<14;i++){X.fillStyle=(fr+i*3)%28<14?'#f5c542':'#ff2e88';X.beginPath();X.arc(262+i*33.5,98,4,0,7);X.fill();X.beginPath();X.arc(262+i*33.5,272,4,0,7);X.fill()}
+ X.textAlign='center';
+ if(CHS.got){const it=CHS.item;X.fillStyle=GRAR[it.r].c;X.font='28px Impact,sans-serif';X.fillText(it.r===3?'JACKPOT!':it.r===2?'EPIC DROP!':'YOU GOT',480,316);itemCard(it,330,326,300);
+  if(CHS.near){X.fillStyle='#f5c542';X.font='bold 14px system-ui,sans-serif';X.fillText('SO CLOSE! You almost won:',480,408);itemCard(CHS.miss,330,414,300,1)}
+  X.fillStyle='#cbd5e1';X.font='bold 12px system-ui,sans-serif';
+  if(CHS.xp)X.fillText('+'+CHS.xp+' XP for '+CUST.name+(CHS.lvup?'   ·   LEVEL UP! LV '+CUST.lv:''),480,CHS.near?488:410);
+  X.fillStyle='#f5c542';X.fillText('ENTER: Continue   ·   Equip gear in CREATE FIGHTER',480,CHS.near?508:430)}
+ else{X.fillStyle='#fff';X.font='bold 14px system-ui,sans-serif';X.fillText('Rolling...  (ENTER to skip)',480,320)}}
+// --- Build-your-own fighter screen ---
+let FG={row:0};
+const FROWS=['STYLE','NAME','COLOR 1','COLOR 2',...GSLOT,'DONE'];
+const FNAMES=['ROOKIE','NOVA','BLAZE','RIOT','ECHO','VIPER','TITANESS','HAVOC','JET','ONYX','RUMBLE','SAINT','KAIJU','PHANTOM','STORM'];
+function custBases(){return ROSTER.filter(i=>i!==CIDX&&!isLocked(i))}
+function forgeU(){const up=pr.ArrowUp||pr.KeyW||padP('pu'),dn=pr.ArrowDown||pr.KeyS||padP('pd'),lt=pr.ArrowLeft||pr.KeyA||padP('pl'),rt=pr.ArrowRight||pr.KeyD||padP('pr'),d=lt?-1:rt?1:0;
+ if(up){FG.row=(FG.row+FROWS.length-1)%FROWS.length;aud.sfx('move')}if(dn){FG.row=(FG.row+1)%FROWS.length;aud.sfx('move')}
+ const rw=FROWS[FG.row];
+ if(d){aud.sfx('move');
+  if(rw==='STYLE'){const b=custBases(),j=Math.max(0,b.indexOf(CUST.base));CUST.base=b[(j+d+b.length)%b.length]}
+  else if(rw==='NAME'){const j=Math.max(0,FNAMES.indexOf(CUST.name));CUST.name=FNAMES[(j+d+FNAMES.length)%FNAMES.length]}
+  else if(rw==='COLOR 1')CUST.c=(CUST.c+d+CPAL.length)%CPAL.length;
+  else if(rw==='COLOR 2')CUST.c2=(CUST.c2+d+CPAL.length)%CPAL.length;
+  else if(GSLOT.includes(rw)){const own=[null,...INV.filter(x=>x.s===rw).sort((a,b)=>b.r-a.r||b.v-a.v)],j=Math.max(0,own.findIndex(x=>(x?x.id:undefined)===CUST.eq[rw]));const n=own[(j+d+own.length)%own.length];if(n)CUST.eq[rw]=n.id;else delete CUST.eq[rw]}
+  gSave();buildCustom()}
+ if((pr.Enter||pr.Space||padP('pok'))&&rw==='DONE'||pr.Escape||padP('pbk')){gSave();buildCustom();S='menu';aud.sfx('back')}}
+function forgeD(){X.fillStyle='#0a0b14';X.fillRect(0,0,W,H);big('CREATE FIGHTER',36,40,'#fff');
+ const c=CH[CIDX],b=CH[CUST.base],m=cMul(CUST.lv),eq=custEq();
+ X.save();X.translate(170,360);X.scale(1.4,1.4);X.translate(0,-G);fig({ch:c,x:0,y:G,face:1,st:'idle',vx:0,mv:null,t:0,cr:0,blk:0,hp:50,maxHp:100},true,true);X.restore();
+ X.textAlign='center';X.fillStyle=c.c2;X.font='24px Impact,sans-serif';X.fillText(CUST.name,170,400);
+ X.fillStyle='#f5c542';X.font='bold 13px system-ui,sans-serif';X.fillText('LEVEL '+CUST.lv+(CUST.lv>=CLVMAX?' (MAX)':''),170,422);
+ X.fillStyle='#222640';X.fillRect(70,430,200,8);X.fillStyle='#f5c542';X.fillRect(70,430,CUST.lv>=CLVMAX?200:200*CUST.xp/cNeed(CUST.lv),8);
+ X.fillStyle='#8892b0';X.font='11px system-ui,sans-serif';X.fillText('Win fights for XP. Level 50 is overpowered.',170,456);
+ FROWS.forEach((rw,j)=>{const y=96+j*31,on=j===FG.row;X.fillStyle=on?'#ff2e8833':'#ffffff08';X.fillRect(340,y-20,560,27);if(on){X.strokeStyle='#ff2e88';X.lineWidth=2;X.strokeRect(340,y-20,560,27)}
+  X.textAlign='left';X.fillStyle='#9fb3d9';X.font='bold 12px system-ui,sans-serif';X.fillText(rw,352,y-2);
+  let v='';if(rw==='STYLE')v=b.n+'  ('+b.st+')';else if(rw==='NAME')v=CUST.name;else if(rw==='COLOR 1'||rw==='COLOR 2'){const ci=rw==='COLOR 1'?CUST.c:CUST.c2;X.fillStyle=CPAL[ci];X.fillRect(470,y-15,60,16);v=''}
+  else if(GSLOT.includes(rw)){const it=INV.find(x=>x.id===CUST.eq[rw]);if(it){X.fillStyle=GRAR[it.r].c;X.fillText(it.n+'   '+itemTxt(it),470,y-2)}else{X.fillStyle='#555b7a';X.fillText('empty  ('+INV.filter(x=>x.s===rw).length+' owned)',470,y-2)}v=''}
+  else if(rw==='DONE')v='SAVE & BACK';
+  if(v){X.fillStyle='#fff';X.fillText(v,470,y-2)}
+  if(on&&rw!=='DONE'){X.fillStyle='#ff2e88';X.textAlign='right';X.fillText('◀ ▶',890,y-2)}});
+ const tot={hp:0,dmg:0,def:0,spd:0,mtr:0};for(const it of eq)tot[it.st]+=it.v;
+ X.textAlign='left';X.fillStyle='#cbd5e1';X.font='bold 12px system-ui,sans-serif';
+ X.fillText('HP '+(c.hp+tot.hp)+'   DAMAGE '+Math.round(m.dm*(100+tot.dmg))+'%   DEFENSE +'+tot.def+'%   SPEED +'+tot.spd+'%   METER +'+tot.mtr+'%',340,440);
+ X.fillStyle='#8892b0';X.font='11px system-ui,sans-serif';X.fillText('Pick '+CUST.name+' at the end of page 2 in Character Select. Gear drops from chests after Story, Arcade and Survival wins and from Combo Trials.',340,462,560);
+ X.fillText('↑↓ choose   ·   ←→ change   ·   ESC save and back   ·   '+INV.length+' items in your bag',340,482)}
+// --- Story as a level map ---
+let SMAP={cam:0},STARS={};try{STARS=JSON.parse(localStorage.getItem('sba_stars')||'{}')||{}}catch(_){}
+const mapPos=k=>({x:480+Math.sin(k*.85)*300,y:-k*78});
+function mapU(){const up=pr.ArrowUp||pr.KeyW||pr.ArrowRight||pr.KeyD||padP('pu')||padP('pr'),dn=pr.ArrowDown||pr.KeyS||pr.ArrowLeft||pr.KeyA||padP('pd')||padP('pl');
+ const top=Math.min(storyBest,STORY.length-1);
+ if(up&&SM.i<top){SM.i++;aud.sfx('move')}if(dn&&SM.i>0){SM.i--;aud.sfx('move')}
+ if(pr.Enter||pr.Space||padP('pok')){SM.ph='pre';SM.lost=0;aud.sfx('ok')}
+ if(pr.Escape||padP('pbk')){SM.on=0;S='menu';aud.sfx('back')}}
+function mapD(){const tgt=-mapPos(SM.i).y-300;SMAP.cam+=(tgt-SMAP.cam)*.15;const cy=SMAP.cam;
+ const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1e1b4b');g.addColorStop(1,'#0f172a');X.fillStyle=g;X.fillRect(0,0,W,H);
+ X.save();X.translate(0,H-80+cy);
+ // book backdrop bands
+ for(let k=0;k<STORY.length;k+=6){const p=mapPos(k);X.fillStyle=k>=42?'#14532d22':'#7c2d1222';X.fillRect(0,p.y-470,W,470)}
+ // path
+ X.strokeStyle='#f5c54255';X.lineWidth=18;X.lineCap='round';X.beginPath();for(let k=0;k<STORY.length;k++){const p=mapPos(k);k?X.lineTo(p.x,p.y):X.moveTo(p.x,p.y)}X.stroke();
+ X.strokeStyle='#fff3';X.lineWidth=3;X.setLineDash([8,10]);X.stroke();X.setLineDash([]);
+ for(let k=0;k<STORY.length;k++){const p=mapPos(k),scr=p.y+H-80+cy;if(scr<-60||scr>H+60)continue;const c=STORY[k],O=CH[c.o],open=k<=storyBest,on=k===SM.i,done=k<storyBest;
+  if(k===42){X.fillStyle='#86efac';X.font='22px Impact,sans-serif';X.textAlign='center';X.fillText('— BOOK 2: NEW BLOOD —',480,p.y+46)}
+  const r=on?30:24;X.fillStyle=open?O.c:'#334155';X.beginPath();X.arc(p.x,p.y,r,0,7);X.fill();X.lineWidth=on?5:3;X.strokeStyle=on?'#fff':done?'#f5c542':'#0008';X.stroke();
+  X.fillStyle=open?'#fff':'#94a3b8';X.font='bold '+(on?18:15)+'px system-ui,sans-serif';X.textAlign='center';X.fillText(open?String(k+1):'🔒',p.x,p.y+6);
+  const st=STARS[k]||0;for(let q=0;q<3;q++){X.fillStyle=q<st?'#f5c542':'#0006';const sx=p.x-22+q*22,sy=p.y-r-10;X.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?3.5:8;X.lineTo(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}X.fill()}
+  if(c.lv===4&&open){X.fillStyle='#ff4d6d';X.font='bold 10px system-ui,sans-serif';X.fillText('BOSS',p.x,p.y+r+14)}}
+ // you-are-here: the hero on the current node
+ {const p=mapPos(SM.i),c=STORY[SM.i];X.save();X.translate(p.x+(p.x>480?-70:70),p.y+30);X.scale(.55,.55);X.translate(0,-G);fig({ch:CH[c.p],x:0,y:G,face:p.x>480?1:-1,st:'idle',vx:0,mv:null,t:0,cr:0,blk:0,hp:50,maxHp:100},true,true);X.restore()}
+ X.restore();
+ const c=STORY[SM.i];X.fillStyle='#000c';X.fillRect(0,0,W,64);big('STORY MAP',26,30,'#fff');X.textAlign='right';X.fillStyle='#f5c542';X.font='bold 13px system-ui,sans-serif';
+ const tot=Object.values(STARS).reduce((a,b)=>a+b,0);X.fillText('★ '+tot+' / '+STORY.length*3,936,26);X.fillStyle='#fff';X.font='16px Impact,sans-serif';X.fillText('CH. '+(SM.i+1)+': '+c.t+'   ·   '+CH[c.p].n+' vs '+CH[c.o].n,936,50);
+ X.fillStyle='#000c';X.fillRect(0,H-30,W,30);X.textAlign='center';X.fillStyle='#cbd5e1';X.font='bold 12px system-ui,sans-serif';X.fillText('↑↓ move along the path   ·   ENTER: open chapter   ·   ESC: menu   ·   3 stars = win with most of your HP',480,H-11)}
+buildCustom();
+
+function after(){after0();
+ const over=wins[0]>=cfg.rounds||wins[1]>=cfg.rounds,won=wins[0]>=cfg.rounds&&!NET.on&&mode===1;
+ if(SM.on&&won){const sf=P1.hp/P1.maxHp,st=sf>.66?3:sf>.33?2:1;if((STARS[SM.i]||0)<st){STARS[SM.i]=st;try{localStorage.setItem('sba_stars',JSON.stringify(STARS))}catch(_){}}}
+ const sv=SURV.on&&S!=='lose'&&mode===1;
+ if((over&&won)||sv){const ns=S;chestOpen(()=>{S=ns},SM.on?SM.i/56:LV/30)}
+}
+function after0(){
  if(SM.on&&(wins[0]>=cfg.rounds||wins[1]>=cfg.rounds)){
   if(wins[0]>=cfg.rounds){SM.ph='post';SM.lost=0;if(SM.i+1>storyBest){const was=ROSTER.filter(isLocked);storyBest=SM.i+1;try{localStorage.setItem('sba_story2',storyBest)}catch(_){}const nu=was.filter(i=>!isLocked(i));if(nu.length)SM.nu=nu.map(i=>CH[i].n)}if(SM.i===STORY.length-1){unlockKingpin();aud.sfx('clear')}}
   else{SM.ph='pre';SM.lost=1}
@@ -2765,6 +2915,8 @@ function step(){
  if(S==='menu')menuU();
  else if(S==='sel')selU();
  else if(S==='story')storyU();
+ else if(S==='chest')chestU();
+ else if(S==='forge')forgeU();
  else if(S==='settings')settingsU();
  else if(S==='howto')howtoU();
  else if(S==='clog')clogU();
@@ -4161,6 +4313,8 @@ function draw0(){
  if(S==='ladder'){ladderD();return}
  if(S==='settings'){settingsD();return}
  if(S==='howto'){howtoD();return}
+ if(S==='chest'){chestD();return}
+ if(S==='forge'){forgeD();return}
  if(S==='clog'){clogD();return}
  if(S==='tmenu'){tmenuD();return}
  if(S==='ccsel'){ccSelD();return}

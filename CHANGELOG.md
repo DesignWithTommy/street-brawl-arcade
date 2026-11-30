@@ -1,5 +1,13 @@
 # Changelog
 
+## v117
+- Story is a level map: 56 chapter nodes on a winding path, up to 3 stars per chapter
+- Create Fighter: choose a moveset, name and colours; starts weak and levels to 50 (about 1.7x HP and 1.6x damage at max); appears on page 2 of Character Select
+- Gear: 5 slots, 4 rarities (common, rare, epic, gold), stat bonuses to HP, damage, defense, speed and meter gain
+- Loot chest slot machine after every Story, Arcade and Survival win, with near misses that show the gold item you almost won
+- Combo Trials give a gear reward
+- Story opponents spawn with random gear, more and better later in the story
+
 ## v116
 - The 14 newcomers get their own aerial specials, supers, ultimates, air moves, combos, idle poses, auras and move mechanics
 - Story Book 2, NEW BLOOD: 14 new chapters, one per newcomer (56 total)
