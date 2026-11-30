@@ -1,5 +1,12 @@
 # Changelog
 
+## v118
+- Six gear tiers: Base (white), Green, Blue, Rare (orange), Epic (pink), Legendary (gold). Old saves are converted.
+- Every equipped item is drawn on the fighter in its tier colour: helmets, chest pieces, gloves, boots, charms.
+- Create Fighter has equipment slots around the fighter and a bag grid for each slot.
+- Skill trees for the custom fighter: Power, Guard and Tech, 1 point per level, with capstones at 10 points.
+- The slot machine jackpot is Legendary now.
+
 ## v117
 - Story is a level map: 56 chapter nodes on a winding path, up to 3 stars per chapter
 - Create Fighter: choose a moveset, name and colours; starts weak and levels to 50 (about 1.7x HP and 1.6x damage at max); appears on page 2 of Character Select
