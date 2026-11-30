@@ -1,5 +1,9 @@
 # Changelog
 
+## v140
+- Online: falls back to the older webkit-prefixed WebRTC name if the browser only has that one
+- iPhone/iPad: when WebRTC is missing, the message says why (Lockdown Mode or an old iOS). Every iOS browser, Chrome included, runs on Safari's engine.
+
 ## v139
 - Phones: Create Fighter works by touch. Tap a row and use its ◀ ▶ buttons, or tap a bag item to wear it.
 - Inventory has on-screen buttons: equip / take off, scrap, upgrade, scrap all base, sort, next page
