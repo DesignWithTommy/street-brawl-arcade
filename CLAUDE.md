@@ -26,9 +26,9 @@ Single-file HTML5 canvas fighter. All code is in `index.html` (about 700 KB). Li
 
 ## Releasing (every change)
 1. Add an entry at the front of the `CLOG` array in `index.html`, then update `CHANGELOG.md` and the version in `README.md`.
-2. `cp street-brawl-arcade-v112.html street-brawl-arcade-v<N-1>.html` (v112 is the redirect stub).
-3. `cp index.html street-brawl-arcade-v<N>.html`.
-4. Stage those files by name, commit and push to main. No branches.
+2. No versioned copies: `404.html` redirects old `street-brawl-arcade-vNN.html` links to the game.
+3. Stage those files by name, commit and push to main. No branches.
+4. When editing a file in Python, read it before opening it for write (`open(p,'w').write(open(p).read()...)` truncates first and wipes the file).
 
 ## Assets
 - `glp3assets/sprites/` is the gitignored dump of GPL3 game assets (about 66k files). Search it for sounds or for reference.

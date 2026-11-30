@@ -1,5 +1,11 @@
 # Changelog
 
+## v131
+- Online rooms: 8-letter codes from a secure random source. The public relay topic is a hash of the code, and the offer/answer is encrypted (AES-GCM) with a key derived from the code, so nobody watching the relay can read or fake it.
+- Online: the opponent can only pick fighters from the select screen.
+- Removed unused code and the 97 versioned copies of the game; a 404 page redirects old versioned links to the game.
+- README restored (v127 to v130 had wiped it).
+
 ## v130
 - Fullscreen button: webkit fallback; on iPhone (no fullscreen API) it shows how to Add to Home Screen.
 - Story map: drag with finger or mouse to look at upcoming chapters; tap still selects.
