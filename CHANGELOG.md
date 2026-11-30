@@ -1,5 +1,11 @@
 # Changelog
 
+## v138
+- Phones: a touch version of Settings. Each setting is a big card with ◀ ▶ buttons in a two-column layout, and changes save automatically.
+- Phones: the CONTROLS tab (keyboard remapping) is replaced by a TOUCH tab with the menu overlay and vibration settings
+- Phones: the menu overlay (BACK, MENU, arrow pad, OK) is off by default on every menu, because screens are tapped directly. It still shows in CREATE FIGHTER, which needs its action keys, and you can turn it on everywhere in Settings > TOUCH.
+- Phones: the changelog, daily rewards and combo trial screens get their own BACK button
+
 ## v137
 - Phones: the BACK, MENU and fullscreen buttons sit in the black side bars on wide screens, so they no longer cover titles, tabs or stats
 - Phones: the menu D-pad and OK button are hidden by default (every screen can be tapped directly). Tap PAD (bottom left) to show them, and the choice is remembered.
