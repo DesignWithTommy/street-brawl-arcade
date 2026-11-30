@@ -1,5 +1,8 @@
 # Changelog
 
+## v128
+- Mobile nav buttons (OK, BACK, MENU, D-pad) restyled as neon glow buttons to match the game.
+
 ## v127
 - Pixel-art images removed. Acid, water and lava, graveyard trees, lightning, the K.O. burst and skill tree icons are now drawn as glowing neon vector art to match the rest of the game.
 - The asset sounds stay.
