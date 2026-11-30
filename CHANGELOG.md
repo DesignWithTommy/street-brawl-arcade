@@ -1,5 +1,11 @@
 # Changelog
 
+## v124
+- Create Fighter: the title no longer overlaps the tabs, the equipment slots sit beside the fighter instead of over it, and the set bonus line no longer covers the bag.
+- Skill trees: capstone text fits its box.
+- Story map: act banners draw behind the nodes, and the hero stands clear of the side paths.
+- The daily reward toast is shorter so it does not carry into fights.
+
 ## v123
 - Side bosses each have their own gimmick: Armor Up, Static Field, Regrow, Grave Drain, Oni Fury, Riptide, Meter Theft or Obsidian Wall. Every gimmick is telegraphed with a warning ring 1 second before it fires.
 - Below half HP a boss enters Phase 2: it speeds up and uses its gimmick more often.
