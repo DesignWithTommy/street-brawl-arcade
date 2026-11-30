@@ -1,5 +1,12 @@
 # Changelog
 
+## v139
+- Phones: Create Fighter works by touch. Tap a row and use its ◀ ▶ buttons, or tap a bag item to wear it.
+- Inventory has on-screen buttons: equip / take off, scrap, upgrade, scrap all base, sort, next page
+- Skill trees: tap a skill to select it, then tap it again to spend a point. Reset asks for a second tap.
+- Create Fighter no longer shows the overlay buttons, and has its own BACK button
+- Clearer message when the browser cannot play online (in-app browsers without WebRTC)
+
 ## v138
 - Phones: a touch version of Settings. Each setting is a big card with ◀ ▶ buttons in a two-column layout, and changes save automatically.
 - Phones: the CONTROLS tab (keyboard remapping) is replaced by a TOUCH tab with the menu overlay and vibration settings
