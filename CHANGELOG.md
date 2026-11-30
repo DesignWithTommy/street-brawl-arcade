@@ -1,5 +1,14 @@
 # Changelog
 
+## v134
+- New PROGRESS item on the home screen (the achievement bar), reachable by touch, keys and gamepad
+- Stats tab: fights, wins, win rate, perfects, best streak and combo, story, survival, rivals, time played
+- Titles tab: see every title and its buff, and equip one
+- Free season pass: 30 tiers, XP from every offline fight, scrap and chest keys, a Season Star title at tier 30. A new season starts every 4 weeks.
+- Weekly event: the arcade ladder with a rotating rule twist (moon gravity, glass cannon, rage, meter rush, sudden death) and rewards at 3, 6 and 10 wins
+- Shadow Rival: fight a copy of your own built fighter. It gets tougher every time you win.
+- 2 new achievements and titles (Mirror Breaker, Season Star)
+
 ## v133
 - 17 achievements (wins, fights, perfects, streaks, combos, story, survival), each paying scrap
 - The home screen always shows the nearest unfinished achievement with a progress bar (goal-gradient)

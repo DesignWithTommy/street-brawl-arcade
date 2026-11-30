@@ -1014,7 +1014,6 @@ C.addEventListener('mousedown',e=>{
  mx=(e.clientX-r.left)*((W+2*OX)/r.width)-OX;
  my=(e.clientY-r.top)*(H/r.height);
  if(S==='story'&&SM.ph==='map'){SMAP.dy=e.clientY;SMAP.dm=0;SMAP.dg=1;return} // map: tap on release, drag to scroll
- if(S==='menu'&&ftTap(mx,my))return;
  mClick=1;
 });
 addEventListener('mousemove',e=>{if(!SMAP.dg)return;const r=C.getBoundingClientRect(),d=(e.clientY-SMAP.dy)*(H/r.height);SMAP.dy=e.clientY;SMAP.dm+=Math.abs(d);SMAP.off=(SMAP.off||0)+d});
@@ -1100,9 +1099,10 @@ const MENU_ITEMS=[
  {id:'daily',label:'DAILY REWARDS',sub:'Login calendar, daily quests and chest keys.'},
  {id:'forge',label:'CREATE FIGHTER',sub:'Build your own fighter, level it up, equip loot.'},
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
- {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
+ {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'},
+ {id:'prog',label:'PROGRESS',sub:'Stats, titles, season pass, weekly event, rival'}
 ];
-const CLOG=[["v133", "Achievements and titles", "17 achievements with scrap rewards", "Home screen shows your nearest unfinished goal", "Unlocked titles give small buffs offline: damage, defence or scrap", "Tap the title box to change title"],["v132", "New player help", "First fight coach shows the controls", "START HERE pointer and next-goal line on the menu", "First-time tips for the map, loot, forge and daily gift", "CPU eases off after losses in a row", "Welcome-back gift after 3 days away"],["v131", "Safer online rooms", "8-letter room codes", "Room handshake is encrypted with the code", "Opponent picks are checked", "Old version files removed: old links redirect"],["v130", "Mobile fixes", "Fullscreen works on more phones; iPhone gets a Home Screen tip", "Drag the story map to look ahead"],["v129", "New home screen", "Big STORY play button", "Tap-sized mode cards", "Daily gift in the corner with a ! when ready", "Arrows move around the screen"],["v128", "Mobile buttons", "Touch nav buttons restyled in neon to match the game"],["v127", "Neon pass", "Stage liquids, trees, lightning and K.O. burst redrawn as glowing vector art", "Skill tree glyphs in neon", "Everything matches the game's neon vector look"],["v126", "Art pass", "Gear shows real material colours: rarity is the border", "Textured acid, water and lava stages", "Graveyard trees, lightning, K.O. explosion", "New sounds for thunder, splash, equip, chests", "Skill tree icons"],["v125", "Biomes", "Each act has its own map backdrop", "Act fights use that act's stage", "3 new stages: Sewers, Graveyard, Pier", "Side boss lore on the map"],["v124", "Screen polish", "Create Fighter title no longer covers the tabs", "Equipment slots no longer cover your fighter", "Set bonus and capstone text fit their space", "Story map: act banners sit behind the nodes"],["v123", "Bosses and skill trees reworked", "Side bosses: telegraphed gimmicks and Phase 2", "Skill trees: 6 nodes each, only one capstone", "Crit, Execute, Thorns, Second Wind, Scavenger, Lucky", "Pricier upgrades; hold D-pad to repeat on mobile"],["v122", "Daily rewards and fair loot", "7-day login calendar, 1 missed day forgiven", "3 daily quests, chest keys", "Pity: Legendary at 30, Epic+ every 10 chests", "Win-streak luck and a featured slot each week"],["v121", "Deeper gear and side content", "Inventory tab: compare, equip, scrap, upgrade", "Set bonuses for 5 matching-tier items", "Scrap from chests, missions and bosses", "Side boss rematches scale up; missions rotate"],["v120", "Mobile controls", "Back and Menu buttons on every screen", "D-pad and OK button for menus", "Fullscreen toggle and screen-specific keys", "Light vibration on taps"],["v119", "Side missions and side bosses", "Story map split into 8 acts", "A side mission in every act", "8 side bosses that only drop gear", "Fight side paths as the hero or your custom fighter"],["v118", "Gear tiers and skill trees", "6 gear tiers: Base, Green, Blue, Rare, Epic, Legendary", "Equipped gear is drawn on your fighter", "Equipment slots and bag in Create Fighter", "Skill trees: Power, Guard, Tech"],["v117", "Loot and Create Fighter", "Story is now a level map with stars", "Create Fighter: levels 1-50, equip gear", "Loot chest slot machine after every win", "Story foes spawn with random gear"], ["v116", "The newcomers update", "14 newcomers get their own moves, poses and auras", "Story Book 2: NEW BLOOD (14 chapters)", "Beat newcomers in Arcade to unlock them", "Paged select screen, Survival perks, tips"], ["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v134", "Progress screen", "New PROGRESS item on the home screen: stats, titles, season pass, weekly event, rival", "Equip titles with keys, gamepad or touch", "Free 30-tier season pass every 4 weeks", "Weekly event: arcade ladder with a rule twist and 3 rewards", "Shadow Rival: fight your own built fighter, tougher each win"],["v133", "Achievements and titles", "17 achievements with scrap rewards", "Home screen shows your nearest unfinished goal", "Unlocked titles give small buffs offline: damage, defence or scrap", "Tap the title box to change title"],["v132", "New player help", "First fight coach shows the controls", "START HERE pointer and next-goal line on the menu", "First-time tips for the map, loot, forge and daily gift", "CPU eases off after losses in a row", "Welcome-back gift after 3 days away"],["v131", "Safer online rooms", "8-letter room codes", "Room handshake is encrypted with the code", "Opponent picks are checked", "Old version files removed: old links redirect"],["v130", "Mobile fixes", "Fullscreen works on more phones; iPhone gets a Home Screen tip", "Drag the story map to look ahead"],["v129", "New home screen", "Big STORY play button", "Tap-sized mode cards", "Daily gift in the corner with a ! when ready", "Arrows move around the screen"],["v128", "Mobile buttons", "Touch nav buttons restyled in neon to match the game"],["v127", "Neon pass", "Stage liquids, trees, lightning and K.O. burst redrawn as glowing vector art", "Skill tree glyphs in neon", "Everything matches the game's neon vector look"],["v126", "Art pass", "Gear shows real material colours: rarity is the border", "Textured acid, water and lava stages", "Graveyard trees, lightning, K.O. explosion", "New sounds for thunder, splash, equip, chests", "Skill tree icons"],["v125", "Biomes", "Each act has its own map backdrop", "Act fights use that act's stage", "3 new stages: Sewers, Graveyard, Pier", "Side boss lore on the map"],["v124", "Screen polish", "Create Fighter title no longer covers the tabs", "Equipment slots no longer cover your fighter", "Set bonus and capstone text fit their space", "Story map: act banners sit behind the nodes"],["v123", "Bosses and skill trees reworked", "Side bosses: telegraphed gimmicks and Phase 2", "Skill trees: 6 nodes each, only one capstone", "Crit, Execute, Thorns, Second Wind, Scavenger, Lucky", "Pricier upgrades; hold D-pad to repeat on mobile"],["v122", "Daily rewards and fair loot", "7-day login calendar, 1 missed day forgiven", "3 daily quests, chest keys", "Pity: Legendary at 30, Epic+ every 10 chests", "Win-streak luck and a featured slot each week"],["v121", "Deeper gear and side content", "Inventory tab: compare, equip, scrap, upgrade", "Set bonuses for 5 matching-tier items", "Scrap from chests, missions and bosses", "Side boss rematches scale up; missions rotate"],["v120", "Mobile controls", "Back and Menu buttons on every screen", "D-pad and OK button for menus", "Fullscreen toggle and screen-specific keys", "Light vibration on taps"],["v119", "Side missions and side bosses", "Story map split into 8 acts", "A side mission in every act", "8 side bosses that only drop gear", "Fight side paths as the hero or your custom fighter"],["v118", "Gear tiers and skill trees", "6 gear tiers: Base, Green, Blue, Rare, Epic, Legendary", "Equipped gear is drawn on your fighter", "Equipment slots and bag in Create Fighter", "Skill trees: Power, Guard, Tech"],["v117", "Loot and Create Fighter", "Story is now a level map with stars", "Create Fighter: levels 1-50, equip gear", "Loot chest slot machine after every win", "Story foes spawn with random gear"], ["v116", "The newcomers update", "14 newcomers get their own moves, poses and auras", "Story Book 2: NEW BLOOD (14 chapters)", "Beat newcomers in Arcade to unlock them", "Paged select screen, Survival perks, tips"], ["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16 mammoth17 anvil18 oda19 chairman20 ciclon21 morna22 dambe23 enforcer24 kalari25 lucha26 hana27 tide28 nadia29 bao30 kofi31 ines32 ginga33 kendo34
 const STORY=[
@@ -1312,7 +1312,7 @@ const RULES=[
  {n:'METER RUSH',d:'Special meter fills on its own. Ultimates everywhere.'},
  {n:'GLASS CANNON',d:'Double damage, no chip, faster rounds.'}
 ];
-const RULE=()=>mode===2?(cfg.rule||0):0;
+const RULE=()=>mode===2?(cfg.rule||0):mode===1&&EV.on&&!NET.on?evCur()[0]:0;
 function newRound(){newRound0();gRound();if(SURV.on)for(const k of SURV.pk)SPERK[k].f(P1);
  if(rd===1&&mode!==3&&!NET.on&&tipN<TIPS.length){tipN++;tipT=300;try{localStorage.setItem('sba_tips',tipN)}catch(_){}}}
 function newRound0(){
@@ -2437,7 +2437,7 @@ function handleClicks(){
 // --- Screen Updaters ---
 // Home screen layout: big STORY play button, 2x2 mode cards, corner icons (daily gift, news, help, settings)
 const MPOS={story:[600,388,320,92,'play'],arcade:[40,168,190,100,'card'],online:[244,168,190,100,'card'],practice:[40,282,190,100,'card'],forge:[244,282,190,100,'card'],
- daily:[640,22,62,62,'icon'],clog:[714,22,62,62,'icon'],howto:[788,22,62,62,'icon'],settings:[862,22,62,62,'icon']};
+ daily:[640,22,62,62,'icon'],clog:[714,22,62,62,'icon'],howto:[788,22,62,62,'icon'],settings:[862,22,62,62,'icon'],prog:[40,396,394,58,'bar']};
 function menuNav(dx,dy){const a=MPOS[MENU_ITEMS[menuIdx].id];if(!a)return;const ax=a[0]+a[2]/2,ay=a[1]+a[3]/2;let best=-1,bd=1e9;
  MENU_ITEMS.forEach((it,i)=>{const b=MPOS[it.id];if(!b||i===menuIdx)return;const vx=b[0]+b[2]/2-ax,vy=b[1]+b[3]/2-ay,f=vx*dx+vy*dy;if(f<=8)return;const d=f+Math.abs(vx*dy-vy*dx)*2.2;if(d<bd){bd=d;best=i}});
  if(best>=0){menuIdx=best;aud.sfx('move')}}
@@ -2456,6 +2456,7 @@ function menuU(){
   else if(it==='settings')openSettings('menu');
   else if(it==='howto')openHowTo('menu');
   else if(it==='clog'){clogY=0;S='clog';aud.sfx('ok')}
+  else if(it==='prog'){PG.t=0;PG.i=0;S='prog';aud.sfx('ok')}
  }
 }
 
@@ -3116,7 +3117,7 @@ try{if(dReady())NET.toast=['DAILY REWARD READY! Open DAILY REWARDS in the menu.'
 function after(){after0();
  const over=wins[0]>=cfg.rounds||wins[1]>=cfg.rounds,won=wins[0]>=cfg.rounds&&!NET.on&&mode===1;
  const sw=SM.sxw;SM.sxw=null;
- if(over&&mode===1&&!NET.on){if(won){CUST.ws=(CUST.ws||0)+1;qAdd('win',1);if(P1.ch.custom)qAdd('cwin',1);if(P1.hp/P1.maxHp>.66)qAdd('perfect',1);if(sw)qAdd('side',1);else if(SM.on)qAdd('story',1)}else CUST.ws=0;FT.l=won?0:Math.min(3,(FT.l||0)+1);const fs=FT.s;fs.f=(fs.f||0)+1;if(won){fs.w=(fs.w||0)+1;if(P1.hp>=P1.maxHp)fs.p=(fs.p||0)+1}fs.k=Math.max(fs.k||0,CUST.ws||0);ftSave();gSave();achCheck()}
+ if(over&&mode===1&&!NET.on){if(won){CUST.ws=(CUST.ws||0)+1;qAdd('win',1);if(P1.ch.custom)qAdd('cwin',1);if(P1.hp/P1.maxHp>.66)qAdd('perfect',1);if(sw)qAdd('side',1);else if(SM.on)qAdd('story',1)}else CUST.ws=0;FT.l=won?0:Math.min(3,(FT.l||0)+1);const fs=FT.s;fs.f=(fs.f||0)+1;if(won){fs.w=(fs.w||0)+1;if(P1.hp>=P1.maxHp)fs.p=(fs.p||0)+1}fs.k=Math.max(fs.k||0,CUST.ws||0);bpAdd(won?50:20);if(EV.on&&won)evWin();ftSave();gSave();achCheck()}
  if(SURV.on&&S!=='lose'&&mode===1)qAdd('surv',1);
  if(SM.on&&won&&!sw){const sf=P1.hp/P1.maxHp,st=sf>.66?3:sf>.33?2:1;if((STARS[SM.i]||0)<st){STARS[SM.i]=st;try{localStorage.setItem('sba_stars',JSON.stringify(STARS))}catch(_){}}}
  const sv=SURV.on&&S!=='lose'&&mode===1;
@@ -3124,6 +3125,9 @@ function after(){after0();
  else if((over&&won)||sv){const ns=S;chestOpen(()=>{S=ns},SM.on?SM.i/56:LV/30)}
 }
 function after0(){
+ if(RIV.on&&(wins[0]>=cfg.rounds||wins[1]>=cfg.rounds)){const w=wins[0]>=cfg.rounds,lv=Math.min(7,1+(FT.s.rv||0));RIV.on=0;
+  if(w){FT.s.rv=(FT.s.rv||0)+1;CUST.scrap=scrapOf()+20+lv*5;gSave();NET.toast=['SHADOW RIVAL BEATEN! +'+(20+lv*5)+' SCRAP. It will be tougher next time.',260]}else NET.toast=['The shadow wins this time. Upgrade and try again.',220];
+  ftSave();goMenu();PG.t=4;S='prog';return}
  if(SM.on&&SM.sx&&(wins[0]>=cfg.rounds||wins[1]>=cfg.rounds)){const sx=SM.sx,w=wins[0]>=cfg.rounds;SM.sx=null;SM.sxw=w?sx:null;SM.ph='map';SM.sd=1;S='story';
   if(w){SDONE[sx.k]=(SDONE[sx.k]||0)+1;CUST.scrap=(CUST.scrap||0)+(sx.boss?25:8);gSave();try{localStorage.setItem('sba_side',JSON.stringify(SDONE))}catch(_){}}else NET.toast=[(sx.boss?CH[sx.o].n+' wins. Gear up and come back.':'Mission failed. Try again.'),200];return}
  if(SM.on&&(wins[0]>=cfg.rounds||wins[1]>=cfg.rounds)){
@@ -3168,6 +3172,7 @@ function step(){
  else if(S==='settings')settingsU();
  else if(S==='howto')howtoU();
  else if(S==='clog')clogU();
+ else if(S==='prog')progU();
  else if(S==='tmenu')tmenuU();
  else if(S==='ccsel')ccSelU();
  else if(S==='pause')pauseU();
@@ -4232,7 +4237,8 @@ function menuD(){
  const dOn=typeof dReady==='function'&&dReady();
  MENU_ITEMS.forEach((it,i)=>{const P=MPOS[it.id];if(!P)return;const[x,y,w,h,k]=P,sel=i===menuIdx,c=DCOL[it.id]||'#ff2e88',pul=.5+.5*Math.sin(fr*.12);
   X.save();
-  if(k==='icon'){X.beginPath();X.arc(x+w/2,y+h/2,w/2-2,0,7);X.fillStyle=sel?c+'33':'#0d0f1acc';X.fill();X.lineWidth=sel?3:2;X.strokeStyle=sel?'#fff':c+'99';X.shadowColor=c;X.shadowBlur=sel?16:6;X.stroke();X.restore();
+  if(k==='bar'){X.restore();achD(sel)}
+  else if(k==='icon'){X.beginPath();X.arc(x+w/2,y+h/2,w/2-2,0,7);X.fillStyle=sel?c+'33':'#0d0f1acc';X.fill();X.lineWidth=sel?3:2;X.strokeStyle=sel?'#fff':c+'99';X.shadowColor=c;X.shadowBlur=sel?16:6;X.stroke();X.restore();
    glyph(it.id,x+w/2,y+h/2,1,sel?'#fff':c);
    if(it.id==='daily'&&dOn){X.save();X.fillStyle='#ff2e88';X.shadowColor='#ff2e88';X.shadowBlur=10+8*pul;X.beginPath();X.arc(x+w-8,y+8,9+pul*2,0,7);X.fill();X.fillStyle='#fff';X.font='bold 13px system-ui,sans-serif';X.textAlign='center';X.fillText('!',x+w-8,y+13);X.restore()}
    if(sel){X.save();X.font='bold 11px system-ui,sans-serif';X.fillStyle='#fff';X.textAlign='center';X.fillText(it.label,x+w/2,y+h+14);X.restore()}
@@ -4628,6 +4634,7 @@ function draw0(){
  if(S==='forge'){forgeD();return}
  if(S==='daily'){dailyD();return}
  if(S==='clog'){clogD();return}
+ if(S==='prog'){progD();return}
  if(S==='tmenu'){tmenuD();return}
  if(S==='ccsel'){ccSelD();return}
 
@@ -5193,11 +5200,13 @@ const ACH=[
  ['s20','Chapter Twenty',()=>storyBest,20,80,'Boss Hunter','a',.05],
  ['sAll','City Cleared',()=>storyBest,STORY.length,200,'Champion','a',.08],
  ['v5','Survivor',()=>SURV.best,5,40,'Tough Nut','d',.05],
- ['v15','Iron Will',()=>SURV.best,15,100,'Unbreakable','d',.08]];
+ ['v15','Iron Will',()=>SURV.best,15,100,'Unbreakable','d',.08],
+ ['rv3','Shadow Boxer',()=>FT.s.rv,3,60,'Mirror Breaker','a',.05],
+ ['ps1','Season Complete',()=>FT.s.ps,1,100,'Season Star','$',.25]];
 const achV=A=>Math.min(A[3],+A[2]()||0);
 function achNext(){let b=null,bf=-1;for(const A of ACH){if(FT.a[A[0]])continue;const f=achV(A)/A[3];if(f>bf){bf=f;b=A}}return b}
 function achCheck(){let got=0;for(const A of ACH)if(!FT.a[A[0]]&&achV(A)>=A[3]){FT.a[A[0]]=1;got=1;try{CUST.scrap=scrapOf()+A[4];gSave()}catch(_){}
-  NET.toast=['ACHIEVEMENT: '+A[1]+'! +'+A[4]+' SCRAP · title "'+A[5]+'" unlocked (tap it on the home screen)',320]}
+  NET.toast=['ACHIEVEMENT: '+A[1]+'! +'+A[4]+' SCRAP · title "'+A[5]+'" unlocked (equip it in PROGRESS)',320]}
  if(got)ftSave()}
 // equipped title buff, offline only so online stays fair
 function ttl(k){if(NET.on||!FT.t||!FT.a[FT.t])return 0;const A=ACH.find(x=>x[0]===FT.t);return A&&A[6]===k?A[7]:0}
@@ -5205,18 +5214,89 @@ const ttlTxt=A=>A[6]==='$'?'+'+Math.round(A[7]*100)+'% scrap':(A[6]==='a'?'+':'-
 function ttlCycle(){const u=ACH.filter(A=>FT.a[A[0]]).map(A=>A[0]);if(!u.length){NET.toast=['Win fights to unlock titles with buffs!',200];return}
  const i=u.indexOf(FT.t);FT.t=i+1<u.length?u[i+1]:'';ftSave();aud.sfx('move')}
 const ABAR=[40,396,394,58];
-function ftTap(x,y){const b=ABAR;if(x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]){ttlCycle();return 1}return 0}
-function achD(){const b=ABAR,A=achNext(),T=FT.t&&FT.a[FT.t]?ACH.find(x=>x[0]===FT.t):null;X.save();
- X.fillStyle='#05060acc';X.strokeStyle='#f5c542';X.lineWidth=2;X.shadowColor='#f5c542';X.shadowBlur=8;X.fillRect(...b);X.strokeRect(...b);X.shadowBlur=0;X.textAlign='left';
+function achD(sel){const b=ABAR,A=achNext(),T=FT.t&&FT.a[FT.t]?ACH.find(x=>x[0]===FT.t):null;X.save();
+ X.fillStyle='#05060acc';X.strokeStyle=sel?'#fff':'#f5c542';X.lineWidth=sel?3:2;X.shadowColor='#f5c542';X.shadowBlur=sel?18:8;X.fillRect(...b);X.strokeRect(...b);X.shadowBlur=0;X.textAlign='left';
  X.font='bold 11px system-ui,sans-serif';X.fillStyle='#9aa3c7';X.fillText(A?'NEXT ACHIEVEMENT':'ALL ACHIEVEMENTS DONE!',b[0]+10,b[1]+15);
  if(A){X.font='italic bold 15px Impact,sans-serif';X.fillStyle='#fff';X.fillText(A[1],b[0]+10,b[1]+33,180);
   const v=achV(A),w=170;X.fillStyle='#ffffff22';X.fillRect(b[0]+10,b[1]+40,w,8);X.fillStyle='#f5c542';X.fillRect(b[0]+10,b[1]+40,w*v/A[3],8);
   X.font='bold 10px system-ui,sans-serif';X.fillStyle='#f5c542';X.fillText(v+' / '+A[3],b[0]+186,b[1]+48)}
- X.textAlign='right';X.font='bold 11px system-ui,sans-serif';X.fillStyle='#9aa3c7';X.fillText('TITLE (tap to change)',b[0]+b[2]-10,b[1]+15);
+ X.textAlign='right';X.font='bold 11px system-ui,sans-serif';X.fillStyle='#9aa3c7';X.fillText('TITLE · open PROGRESS',b[0]+b[2]-10,b[1]+15);
  X.font='italic bold 15px Impact,sans-serif';X.fillStyle=T?'#4ade80':'#666';X.fillText(T?T[5]:'none',b[0]+b[2]-10,b[1]+33);
  X.font='bold 10px system-ui,sans-serif';X.fillStyle='#4ade80aa';X.fillText(T?ttlTxt(T):Object.keys(FT.a).length+' / '+ACH.length+' unlocked',b[0]+b[2]-10,b[1]+48);X.restore()}
+// ---- PROGRESS screen: stats, titles, season pass, weekly event, shadow rival ----
+const WEEK=()=>Math.floor((Date.now()/864e5+3)/7);
+// weekly event: a rule twist on the arcade ladder, changes every week
+const EVS=[[3,'MOON WEEK'],[5,'GLASS CANNON WEEK'],[1,'RAGE WEEK'],[4,'METER RUSH WEEK'],[2,'SUDDEN DEATH WEEK']];
+const EV={on:0};const evCur=()=>EVS[WEEK()%EVS.length];
+const EVRW=[[3,'30 scrap',()=>{CUST.scrap=scrapOf()+30}],[6,'1 chest key',()=>{CUST.keys=(CUST.keys||0)+1}],[10,'80 scrap + 1 key',()=>{CUST.scrap=scrapOf()+80;CUST.keys=(CUST.keys||0)+1}]];
+function evWin(){const w=WEEK();if(!FT.ev||FT.ev.w!==w)FT.ev={w,n:0};FT.ev.n++;for(const R of EVRW)if(FT.ev.n===R[0]){R[2]();gSave();NET.toast=['EVENT REWARD: '+R[1]+'!',260]}}
+const evN=()=>FT.ev&&FT.ev.w===WEEK()?FT.ev.n:0;
+// season pass: free, 30 tiers, a new season every 4 weeks
+const BPT=30,BPX=100;
+function bpCur(){const se=Math.floor(WEEK()/4);if(!FT.bp||FT.bp.se!==se)FT.bp={se,xp:0};return FT.bp}
+const bpRw=t=>t===BPT?'title "Season Star"':t%5===0?'1 chest key':(10+t*2)+' scrap';
+function bpAdd(x){const b=bpCur(),t0=Math.min(BPT,(b.xp/BPX)|0);b.xp+=x;const t1=Math.min(BPT,(b.xp/BPX)|0);
+ for(let t=t0+1;t<=t1;t++){if(t===BPT)FT.s.ps=(FT.s.ps||0)+1;else if(t%5===0)CUST.keys=(CUST.keys||0)+1;else CUST.scrap=scrapOf()+10+t*2;NET.toast=['SEASON PASS TIER '+t+'! '+bpRw(t),240]}
+ if(t1>t0)gSave()}
+// shadow rival: your own built fighter, one step tougher each time you beat it
+const RIV={on:0};
+function rivGo(){buildCustom();SM.on=0;SURV.on=0;EV.on=0;mode=1;who=0;RIV.on=1;LV=Math.min(7,1+(FT.s.rv||0));opp=[CIDX];pick=[CIDX,CIDX];continues=0;startMatch()}
+const PG={t:0,i:0},PGT=['STATS','TITLES','SEASON PASS','EVENT','RIVAL'];
+function progU(){const u=()=>pr.ArrowUp||pr.KeyW||padP('pu'),d=()=>pr.ArrowDown||pr.KeyS||padP('pd');
+ if(pr.Escape||pr.Backspace||padP('pbk')){S='menu';aud.sfx('back');return}
+ if(pr.ArrowLeft||pr.KeyA||padP('pl')){PG.t=(PG.t+4)%5;PG.i=0;aud.sfx('move')}
+ if(pr.ArrowRight||pr.KeyD||padP('pr')){PG.t=(PG.t+1)%5;PG.i=0;aud.sfx('move')}
+ const ok=pr.Enter||pr.Space||padP('pok');
+ if(PG.t===1){if(u())PG.i=(PG.i+ACH.length-1)%ACH.length;if(d())PG.i=(PG.i+1)%ACH.length;
+  if(ok){const A=ACH[PG.i];if(FT.a[A[0]]){FT.t=FT.t===A[0]?'':A[0];ftSave();aud.sfx('ok')}else aud.sfx('back')}}
+ else if(PG.t===3&&ok){aud.sfx('ok');EV.on=1;SM.on=0;SURV.on=0;mode=1;who=0;S='sel'}
+ else if(PG.t===4&&ok){aud.sfx('ok');rivGo()}}
+function progD(){UI_HITS=[];X.fillStyle='#07080f';X.fillRect(-OX,0,W+2*OX,H);X.save();
+ X.textAlign='left';X.font='italic 34px Impact,sans-serif';X.fillStyle='#f5c542';X.shadowColor='#f5c542';X.shadowBlur=12;X.fillText('PROGRESS',120,48);X.shadowBlur=0;
+ X.strokeStyle='#00e5ff';X.lineWidth=2;X.strokeRect(20,16,84,44);X.font='bold 14px system-ui,sans-serif';X.fillStyle='#00e5ff';X.textAlign='center';X.fillText('◀ BACK',62,43);
+ UI_HITS.push({x:20,y:16,w:84,h:44,fn:()=>{pr.Escape=1}});
+ PGT.forEach((n,i)=>{const x=40+i*178,y=72,w=170,h=44,on=i===PG.t;X.fillStyle=on?'#f5c54233':'#0d0f1acc';X.fillRect(x,y,w,h);X.strokeStyle=on?'#fff':'#f5c54266';X.lineWidth=on?3:1.5;X.strokeRect(x,y,w,h);
+  X.font='italic 18px Impact,sans-serif';X.fillStyle=on?'#fff':'#c7cbe0';X.fillText(n,x+w/2,y+29);UI_HITS.push({x,y,w,h,fn:()=>{PG.t=i;PG.i=0;aud.sfx('move')}})});
+ X.textAlign='left';const L=(t,x,y,c,f)=>{X.font=f||'bold 15px system-ui,sans-serif';X.fillStyle=c||'#fff';X.fillText(t,x,y)};
+ const bar=(x,y,w,f,c)=>{X.fillStyle='#ffffff22';X.fillRect(x,y,w,10);X.fillStyle=c||'#f5c542';X.fillRect(x,y,w*Math.max(0,Math.min(1,f)),10)};
+ const big=(t,sub,col)=>{const x=330,y=430,w=300,h=64;X.fillStyle=col;X.shadowColor=col;X.shadowBlur=18;X.fillRect(x,y,w,h);X.shadowBlur=0;X.strokeStyle='#fff';X.lineWidth=2;X.strokeRect(x,y,w,h);
+  X.textAlign='center';X.font='italic 28px Impact,sans-serif';X.fillStyle='#fff';X.fillText(t,x+w/2,y+36);X.font='bold 11px system-ui,sans-serif';X.fillText(sub,x+w/2,y+54);X.textAlign='left';
+  UI_HITS.push({x,y,w,h,fn:()=>{pr.Enter=1}})};
+ const st=FT.s;
+ if(PG.t===0){const rows=[['Fights',st.f||0],['Wins',st.w||0],['Win rate',st.f?Math.round(100*(st.w||0)/st.f)+'%':'-'],['Perfect wins',st.p||0],['Best win streak',st.k||0],['Best combo',(st.c||0)+' hits'],
+   ['Story chapters',storyBest+' / '+STORY.length],['Best survival',SURV.best+' wins'],['Rivals beaten',st.rv||0],['Time in fights',Math.floor((st.tm||0)/216000)+'h '+Math.floor((st.tm||0)/3600)%60+'m'],
+   ['Fighter level',CUST.lv],['Achievements',Object.keys(FT.a).length+' / '+ACH.length]];
+  rows.forEach(([a,b],i)=>{const x=i<6?80:520,y=160+(i%6)*52;L(a.toUpperCase(),x,y,'#9aa3c7','bold 12px system-ui,sans-serif');L(String(b),x,y+26,'#fff','italic 26px Impact,sans-serif')})}
+ if(PG.t===1){L('Every achievement unlocks a title. Equip one for a small buff (offline only).',60,140,'#9aa3c7','12px system-ui,sans-serif');
+  ACH.forEach((A,i)=>{const col=i<10?0:1,x=40+col*450,y=152+(i%10)*28,w=430,h=25,got=FT.a[A[0]],eq=FT.t===A[0],sel=i===PG.i;
+   X.fillStyle=eq?'#4ade8033':sel?'#ffffff18':'#0d0f1a';X.fillRect(x,y,w,h);if(sel){X.strokeStyle='#fff';X.lineWidth=2;X.strokeRect(x,y,w,h)}
+   L((eq?'★ ':got?'✔ ':'🔒 ')+A[5],x+8,y+17,got?eq?'#4ade80':'#fff':'#666','bold 13px system-ui,sans-serif');
+   L(got?ttlTxt(A):A[1]+' '+achV(A)+'/'+A[3],x+190,y+17,got?'#4ade80aa':'#777','11px system-ui,sans-serif');
+   UI_HITS.push({x,y,w,h,fn:()=>{PG.i=i;pr.Enter=1}})});
+  L('Tap or press Enter to equip. Tap again to remove.',60,450,'#9aa3c7','12px system-ui,sans-serif')}
+ if(PG.t===2){const b=bpCur(),t=Math.min(BPT,(b.xp/BPX)|0),left=4*7-((WEEK()%4)*7+((Date.now()/864e5+3)%7|0));
+  L('FREE SEASON PASS · SEASON '+(b.se-(FT.s.s0??=b.se)+1),60,150,'#f5c542','italic 22px Impact,sans-serif');L('Ends in '+left+' days. XP from every offline fight: 20, or 50 for a win.',60,172,'#9aa3c7','12px system-ui,sans-serif');
+  L('TIER '+t+' / '+BPT,60,210,'#fff','italic 26px Impact,sans-serif');bar(60,222,840,t>=BPT?1:(b.xp%BPX)/BPX);
+  for(let k=0;k<10;k++){const n=Math.min(BPT,Math.max(1,t-2)+k);if(n>BPT)break;const x=60+k*86,y=260,got=n<=t;X.fillStyle=got?'#f5c54244':'#0d0f1a';X.fillRect(x,y,80,110);X.strokeStyle=n===t+1?'#fff':got?'#f5c542':'#333';X.lineWidth=2;X.strokeRect(x,y,80,110);
+   X.textAlign='center';L(String(n),x+40,y+30,got?'#f5c542':'#9aa3c7','italic 24px Impact,sans-serif');X.textAlign='center';
+   const rw=bpRw(n).split(' ');L(rw[0],x+40,y+66,'#fff','bold 13px system-ui,sans-serif');L(rw.slice(1).join(' '),x+40,y+84,'#9aa3c7','10px system-ui,sans-serif');L(got?'✔':'',x+40,y+102,'#4ade80');X.textAlign='left'}
+  L('Every 5th tier gives a chest key. Tier 30 unlocks the Season Star title.',60,400,'#9aa3c7','12px system-ui,sans-serif')}
+ if(PG.t===3){const e=evCur(),R=RULES[e[0]],n=evN(),left=7-((Date.now()/864e5+3)%7|0);
+  L(e[1],60,160,'#ff2e88','italic 34px Impact,sans-serif');L(R.d+' Arcade ladder with this twist. Ends in '+left+' day'+(left>1?'s':'')+'.',60,186,'#c7cbe0','13px system-ui,sans-serif');
+  L('WINS THIS WEEK: '+n,60,230,'#fff','italic 22px Impact,sans-serif');bar(60,244,840,n/10,'#ff2e88');
+  EVRW.forEach((R,i)=>{const x=60+i*290,y=280,got=n>=R[0];X.fillStyle=got?'#ff2e8833':'#0d0f1a';X.fillRect(x,y,270,90);X.strokeStyle=got?'#ff2e88':'#333';X.lineWidth=2;X.strokeRect(x,y,270,90);
+   L(R[0]+' WINS',x+16,y+34,got?'#ff2e88':'#9aa3c7','italic 22px Impact,sans-serif');L((got?'✔ ':'')+R[1],x+16,y+64,'#fff','bold 14px system-ui,sans-serif')});
+  big('PLAY EVENT','Enter / tap','#ff2e88')}
+ if(PG.t===4){const lv=Math.min(7,1+(st.rv||0));
+  L('SHADOW RIVAL',60,160,'#a855f7','italic 34px Impact,sans-serif');
+  L('Fight a copy of your own built fighter ('+CUST.name+', level '+CUST.lv+'). Each win makes the shadow smarter.',60,188,'#c7cbe0','13px system-ui,sans-serif');
+  L('RIVAL RANK '+lv+' / 7',60,240,'#fff','italic 26px Impact,sans-serif');bar(60,254,840,lv/7,'#a855f7');
+  L('Beaten '+(st.rv||0)+' times. Each win pays '+(20+lv*5)+' scrap.',60,300,'#9aa3c7','13px system-ui,sans-serif');
+  big('FIGHT RIVAL','Enter / tap','#a855f7')}
+ X.textAlign='center';L('◀ ▶ switch tabs   ·   Esc back',480,528,'#666','11px system-ui,sans-serif');X.restore()}
 function ftD(){try{
- if(S==='menu')achD();
+ if(S==='menu'){EV.on=0;RIV.on=0}
+ if(S==='fight'&&!NET.on)FT.s.tm=(FT.s.tm||0)+1;
  if(S==='fight'&&!NET.on&&mode===1&&P2&&(P2.cmb||0)>(FT.s.c||0)){FT.s.c=P2.cmb;achCheck()}
  if(FT.back&&S==='menu'){FT.back=0;NET.toast=['WELCOME BACK! +50 SCRAP waiting in CREATE FIGHTER',320]}
  if(S==='menu'&&storyBest===0){const P=MPOS.story,pul=Math.sin(fr*.15);X.save();X.textAlign='center';X.font='italic bold 20px Impact,sans-serif';
