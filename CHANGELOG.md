@@ -1,5 +1,11 @@
 # Changelog
 
+## v135
+- Fix: title buffs applied in local 2-player versus. They now only apply against the CPU.
+- Fix: a damaged progress save could break the home screen
+- Fix: the Season Star achievement waited for the next fight to unlock
+- The weekly event and rival flags now reset when you start Arcade
+
 ## v134
 - New PROGRESS item on the home screen (the achievement bar), reachable by touch, keys and gamepad
 - Stats tab: fights, wins, win rate, perfects, best streak and combo, story, survival, rivals, time played
