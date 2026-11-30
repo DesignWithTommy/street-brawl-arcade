@@ -1,5 +1,10 @@
 # Changelog
 
+## v129
+- Mobile-style home screen: big STORY play button, 2x2 mode cards (Arcade, Online, Training, Create Fighter), and corner icons for Daily Rewards, Changelog, How to Play and Settings.
+- The daily gift icon pulses with a ! when a reward is ready.
+- Scrap, keys and level shown on the home screen; arrow keys move between items by position.
+
 ## v128
 - Mobile nav buttons (OK, BACK, MENU, D-pad) restyled as neon glow buttons to match the game.
 
