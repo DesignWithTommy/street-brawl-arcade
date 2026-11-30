@@ -1,5 +1,12 @@
 # Changelog
 
+## v132
+- First fight coach shows the controls and ticks off each move
+- START HERE pointer and a next-goal line on the menu
+- First-time tips for the story map, loot, forge and daily gift
+- Adaptive difficulty: the CPU eases off after losses in a row
+- Welcome-back gift of 50 scrap after 3+ days away
+
 ## v131
 - Online rooms: 8-letter codes from a secure random source. The public relay topic is a hash of the code, and the offer/answer is encrypted (AES-GCM) with a key derived from the code, so nobody watching the relay can read or fake it.
 - Online: the opponent can only pick fighters from the select screen.

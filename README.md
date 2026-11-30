@@ -1,6 +1,6 @@
 # Street Brawl Arcade
 
-**Version: v131**
+**Version: v132**
 
 **Play in your browser:** https://designwithtommy.github.io/street-brawl-arcade/
 
