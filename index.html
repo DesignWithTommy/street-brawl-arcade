@@ -246,7 +246,7 @@ const mk=(id,n,full,nick,st,c,c2,a,diff,hp,sp,jp,z,f,q,S,sn,sd,scdMax,rival,quot
 
 const CH=[
  mk('rex','REX','REX "REDLINE" VEGA','REDLINE','Brawler','#e74c3c','#ff4422','#7b241c','Beginner',
-  96,3.6,-15,1,1,1,
+  86,3.6,-15,1,1,1,
   M(6,2,20,0,30,0,0,0,{t:'buff',buff:210,k:'b'}),
   'Redline','Cranks his pacemaker into the red: +30% damage for a few seconds.',55,7,
   "I'm not done... not yet.",
@@ -262,7 +262,7 @@ const CH=[
   ['With The Kingpin defeated, Rex exposes the rigged Underground Circuit to the city press.','His boxing license is restored—and every fighter in the Circuit knows nobody owns Redline Vega.']
  ),
  mk('volt','DANNY','DANNY "STATIC" KANE','STATIC','Ranged','#0088ff','#00f0ff','#0e3660','Intermediate',
-  96,3.4,-15,1,1.05,.95,
+  107,3.4,-15,1,1.05,.95,
   M(13,2,26,9,50,20,7,-5,{t:'proj',vx:7.4,k:'b'}),
   'Energy Orb','Launches a high-voltage electric orb across the arena.',50,6,
   'Power never lies.',
@@ -295,7 +295,7 @@ const CH=[
   ['The Kingpin confesses to buying off Brutus’s former manager years ago.','Having settled his debt in full, Brutus walks away from the pit—his honor untarnished.']
  ),
  mk('kira','KIRA','KIRA "FLASH" MORI','FLASH','Rushdown','#e91e8c','#ff44cc','#7d1050','Intermediate',
-  103,4.5,-16,.93,.72,.85,
+  121,4.5,-16,.93,.72,.85,
   M(9,2,22,9,50,22,5,-6,{t:'proj',vx:10,ret:1,k:'p'}),
   'Express Delivery','Hurls a parcel that boomerangs back. Hits going out and coming home.',50,6,
   'Too slow.',
@@ -311,7 +311,7 @@ const CH=[
   ['Kira outpaces even The Kingpin’s elite bodyguards on her way to the title.','Crowned the fastest fighter alive, she turns the Circuit’s arena rooftops into her personal playground.']
  ),
  mk('sensei','SENSEI','SENSEI "IRON PALM" TAKEDA','IRON PALM','Counter','#27ae60','#22ff66','#145a32','Advanced',
-  102,3.5,-15,1,1,1,
+  97,3.5,-15,1,1,1,
   M(2,24,22,0,38,0,0,0,{t:'ctr',k:'b'}),
   'Perfect Reversal','Enters a defensive stance that reverses incoming strikes.',65,3,
   'Discipline creates strength.',
@@ -326,7 +326,7 @@ const CH=[
   ['Confronting The Kingpin reveals the truth behind his ruined dojo.','With the Circuit shattered, Takeda rebuilds his school—welcoming new fighters seeking honor over greed.']
  ),
  mk('ember','EMBER','EMBER "WILDFIRE" CROSS','WILDFIRE','Zoner','#ffaa00','#ffdd33','#7d4500','Intermediate',
-  100,3.4,-15,.97,1.1,.9,
+  93,3.4,-15,.97,1.1,.9,
   M(13,2,28,8,50,20,5,-6,{t:'proj',vx:9,vy:-5.2,g:.28,k:'b',burst:1,bd:11}),
   'Fire Lob / Flame Burst','Arcs a fireball that detonates into an AoE Flame Burst.',72,1,
   'Burn it all.',
@@ -341,7 +341,7 @@ const CH=[
   ['Ember blasts open The Kingpin’s ledger vault and torches every blackmail file inside.','Free from her past, Wildfire becomes an untouchable legend of the city’s neon nights.']
  ),
  mk('shade','SHADE','SHADE "NIGHTSHADE" SABLE','NIGHTSHADE','Ninja','#8e44ad','#b967ff','#2a143d','Advanced',
-  69,4.4,-17,.95,.8,.9,
+  72,4.4,-17,.95,.8,.9,
   M(13,4,14,13,62,22,5,-9,{t:'tele',lau:1,k:'k'}),
   'Shadow Step','Vanishes into smoke and ambushes from behind.',65,1,
   "You can't see me.",
@@ -357,7 +357,7 @@ const CH=[
   ['The Kingpin turns out to be the syndicate client who ordered Shade’s final contract.','With the bounty erased in blood and smoke, Ghost vanishes into the city once more.']
  ),
  mk('titan','TITAN','TITAN "THE WALL" MORROW','THE WALL','Heavy','#dce8f5','#3aa8ff','#2b425c','Beginner',
-  131,2.4,-12,1.25,1.7,1.45,
+  136,2.4,-12,1.25,1.7,1.45,
   M(16,6,30,18,82,32,10,-11,{t:'dash',dx:6.2,lau:1,k:'b',arm:1}),
   'Wrecking Charge','Slow armored shoulder rush with crushing knockback.',75,2,
   'I never quit.',
@@ -373,7 +373,7 @@ const CH=[
   ['Titan crushes The Kingpin’s empire and walks away with the tournament purse.','His family’s future secured, The Wall retires from the Underground Circuit as its most respected champion.']
  ),
  mk('kingpin','THE KINGPIN','THE KINGPIN','MASTERMIND','Boss','#1c1c26','#f5c542','#7d5a00','Boss',
-  118,3.3,-14.5,1.1,1,1.25,
+  108,3.4,-14.5,1.1,1.1,1.02,
   M(10,2,24,12,50,30,6,-5,{t:'proj',vx:8,k:'b'}),
   'Hush Money','Flicks a stack of gold coins at the foe. Everyone has a price.',70,0,
   'Fight. Survive. Become legend.',
@@ -389,7 +389,7 @@ const CH=[
   {arm:0}
  ),
  mk('tommy','TOMMY','TOMMY "TOMCAT" REYES','TOMCAT','Striker','#14b8a6','#5eead4','#0f4c47','Intermediate',
-  110,3.9,-15,1,.95,1.02,
+  111,3.9,-15,1,.95,1.02,
   M(6,3,26,13,70,34,10,-6,{t:'grab',k:'p'}),
   'Thai Clinch','Grabs the neck and drives knees in, then shoves the foe away.',60,10,
   'Eight limbs. Zero mercy.',
@@ -402,7 +402,7 @@ const CH=[
   ['Tommy wins the Circuit purse and buys back the family gym.','Kids from all over the city now train under the Tomcat, for free.']
  ),
  mk('danny','SKIES','SKIES "AIRBORNE" PARK','AIRBORNE','Aerial','#38bdf8','#e0f2fe','#0c4a6e','Advanced',
-  105,4.5,-17,.92,.85,.9,
+  119,4.5,-17,.92,.85,.9,
   M(7,14,22,12,66,24,5,-11,{t:'dash',dx:5,vy:-13,k:'k',lau:1}),
   'Sky Splitter','Rocketing flip kick straight into the sky. Launches on hit.',55,9,
   'Feel the rhythm.',
@@ -415,7 +415,7 @@ const CH=[
   ['Skies wins back his crew\'s spot and turns the Kingpin\'s penthouse into a block party.','Skies\'s battles become the most watched streams in the city.']
  ),
  mk('will','WILL','WILL "IRONCLAD" HART','IRONCLAD','Guardian','#3b6ea5','#93c5fd','#1e3a5f','Beginner',
-  93,3.0,-13,1.12,1.15,1.12,
+  86,3.0,-13,1.12,1.15,1.12,
   M(12,2,26,6,50,46,2,-3,{t:'proj',vx:5,vy:-5,g:.45,k:'p',burst:1,flash:1,bd:7,br:95}),
   'Flashbang','Tosses a flashbang. Anyone caught in the blast is stunned for ages.',70,12,
   'Nobody gets through.',
@@ -428,7 +428,7 @@ const CH=[
   ['Will hands the Kingpin\'s ledgers to an honest prosecutor.','The Circuit is shut down for good, and Ironclad finally takes off the shield.']
  ),
  mk('donna','DONNA','DONNA "VENOM" VALE','VENOM','Whip Zoner','#c026d3','#f0abfc','#581c87','Intermediate',
-  87,3.5,-15,.98,1.05,.95,
+  89,3.5,-15,.98,1.05,.95,
   M(11,4,24,11,150,30,5,-4,{k:'b',whip:1}),
   'Venom Lash','Long whip crack that reaches across half the stage. Long stun.',70,11,
   'One bite is all it takes.',
@@ -442,7 +442,7 @@ const CH=[
   {w:96}
  ),
  mk('ghost','GHOST','GHOST','PHANTOM','Phantom','#cbd5e1','#f8fafc','#334155','Advanced',
-  75,4.3,-16,.94,.85,.92,
+  77,4.3,-16,.94,.85,.92,
   M(12,2,22,10,50,24,4,-6,{t:'proj',vx:4.2,home:1,k:'p'}),
   'Wisp','Releases a slow spirit that drifts after the opponent.',75,6,
   'You never saw me.',
@@ -455,7 +455,7 @@ const CH=[
   ['Ghost takes the Circuit trophy and vanishes. Nobody is sure they were ever there.','Every arena in the city now keeps one seat empty, just in case.']
  ),
  mk('fortyoz','40OZ','EARL "40OZ" BANKS','40OZ','Bottle Brawler','#d97706','#fcd34d','#78350f','Intermediate',
-  93,3.0,-14,1.08,1.1,1.08,
+  98,3.0,-14,1.08,1.1,1.08,
   M(14,2,24,10,50,22,6,-7,{t:'proj',vx:7,vy:-6,g:.34,k:'b',bnc:1}),
   'Bottle Toss','Skips his bottle off the floor like a stone. Hard to read.',75,15,
   'Last call, buddy.',
@@ -468,7 +468,7 @@ const CH=[
   ['Earl wins the Circuit and buys the whole block a round.','40oz opens a bar with the prize money and names it after his bottle.']
  ),
  mk('charcoal','CHARCOAL','CHARCOAL "YARDIE" CAMPBELL','YARDIE','Rude Boy','#15803d','#fbbf24','#052e16','Intermediate',
-  92,3.6,-15,1.06,1.15,1.05,
+  93,3.6,-15,1.06,1.15,1.05,
   M(12,2,24,9,50,34,3,-3,{t:'proj',vx:4.6,k:'p',smk:1}),
   'Smoke Signal','Blows a slow, thick smoke cloud. Victims choke and stay stunned longer.',68,10,
   'Wah gwaan? Yuh ready fi dis?',
@@ -481,7 +481,7 @@ const CH=[
   ['Charcoal wins and throws the biggest dancehall party the city has ever seen.','The Yardie sound system plays every corner of the city, and Kingston is proud.']
  ),
  mk('tony','TONY','TONY "MONARCH" SANTOS','MONARCH','Rushdown Boxer','#f08a24','#ffd166','#5a2a0a','Beginner',
-  92,3.8,-15,1,1.02,1,
+  88,3.8,-15,1,1.02,1,
   M(11,6,24,12,72,24,8,-7,{t:'dash',dx:7,k:'p'}),
   'Monarch Rush','Darts in with a flurry and a hook. Fast and hard to react to.',60,0,
   'Took me years to become me. You get three rounds.',
@@ -495,7 +495,7 @@ const CH=[
 
  ),
  mk('mammoth','MAMMOTH','MARCUS "MAMMOTH" REYES','MAMMOTH','Heavy Brawler','#a8a29e','#facc15','#3f3f46','Advanced',
-  121,2.3,-12,1.26,1.5,1.34,
+  124,2.3,-12,1.26,1.5,1.34,
   M(14,6,28,14,84,30,10,-7,{t:'dash',dx:8.5,arm:1,k:'p'}),
   'Demolition Charge','Armored shoulder charge that plows straight through jabs.',72,7,
   'Everything comes down eventually.',
@@ -508,7 +508,7 @@ const CH=[
   ['Mammoth buys his old crew out from under the Board and rebuilds the gyms he was paid to tear down.','Every new ring in the city has his initials stamped in the steel.']
  ),
  mk('anvil','ANVIL','GRETA "THE ANVIL" VOLKOVA','THE ANVIL','Heavy Grappler','#dc2626','#f97316','#450a0a','Advanced',
-  124,2.5,-12.5,1.22,1.42,1.32,
+  118,2.5,-12.5,1.22,1.42,1.32,
   M(10,3,26,16,76,30,5,-12,{t:'grab',k:'b',slam:1}),
   'Deadlift Slam','Command grab: picks the foe up off the floor and drops them like a barbell.',70,2,
   'Lift with your legs. Hit with everything.',
@@ -521,7 +521,7 @@ const CH=[
   ['Greta quits the Board and opens a free strongman hall under the Iron Pit.','Brutus spots her on every lift. Neither will admit who is stronger.']
  ),
  mk('oda','ODA','KENJI "MOUNTAIN" ODA','MOUNTAIN','Heavy Sumo','#1d4ed8','#e0e7ff','#1e1b4b','Intermediate',
-  128,2.2,-11.5,1.28,1.45,1.3,
+  145,2.2,-11.5,1.28,1.45,1.3,
   M(9,8,22,12,74,26,12,-3,{t:'dash',dx:11,arm:1,k:'p'}),
   'Oshidashi Charge','Armored push-out charge that shoves the foe toward the wall.',64,4,
   'The ring is small. You are leaving it.',
@@ -534,7 +534,7 @@ const CH=[
   ['Kenji opens an honest stable for street kids and teaches them to bow before every fight.','The Board’s arena becomes a public dohyo. Entry is free.']
  ),
  mk('chairman','CHAIRMAN','AUGUSTUS CRANE, THE CHAIRMAN','THE CHAIRMAN','Heavy Boss','#e5e7eb','#94a3b8','#1f2937','Expert',
-  124,2.4,-12,1.22,1.38,1.3,
+  125,2.4,-12,1.22,1.38,1.3,
   M(13,2,26,10,50,24,7,-6,{t:'proj',vx:7,k:'b'}),
   'Hostile Bid','Flicks a heavy silver coin that cracks across the stage.',60,8,
   'Everyone has a price. Yours was low.',
@@ -547,7 +547,7 @@ const CH=[
   ['Augustus takes the Circuit public and owns every share. For one night.','By morning the fighters have bought him out with his own ledgers.']
  ),
  mk('ciclon','CICLÓN','MARISOL "LA CICLÓN" PEÑA','LA CICLÓN','Fastball Striker','#1d4ed8','#ef4444','#0b1f4d','Beginner',
-  111,3.7,-15,1,1.02,1,
+  110,3.7,-15,1,1.02,1,
   M(12,2,22,10,50,18,6,-4,{t:'proj',vx:11,k:'b'}),
   'Fastball','Fires a 100-mph heater straight across the stage.',58,22,
   'Strike three. You are out.',
@@ -560,7 +560,7 @@ const CH=[
   ['Marisol builds a ball field in Santo Domingo with her prize money.','Every kid who plays there gets a free glove.']
  ),
  mk('morna','MORNA','DJONI "MORNA" SEMEDO','MORNA','Rhythm Kicker','#facc15','#2563eb','#1e3a8a','Intermediate',
-  112,3.6,-15,1,1.05,1.02,
+  109,3.6,-15,1,1.05,1.02,
   M(10,7,22,11,70,22,7,-6,{t:'dash',dx:7.5,k:'k'}),
   'Funaná Rush','Sweeps in on a fast funaná step and snaps a kick.',60,21,
   'Keep the rhythm. Lose the fight.',
@@ -573,7 +573,7 @@ const CH=[
   ['Djoni buys a new fishing boat for his whole village and names it after his mother.','He plays funaná on the deck every night it sails.']
  ),
  mk('dambe','DAMBE','ZARA "STRONG HAND" OKAFOR','STRONG HAND','Dambe Boxer','#16a34a','#f5f5f4','#052e16','Intermediate',
-  110,3.4,-14,1.05,1.12,1.06,
+  102,3.4,-14,1.05,1.12,1.06,
   M(13,5,24,13,74,26,9,-7,{t:'dash',dx:7,k:'p',arm:1}),
   'Spear Hand','Armored lunge with her wrapped strong hand.',62,24,
   'One hand. That is all I need.',
@@ -586,7 +586,7 @@ const CH=[
   ['Zara opens a Dambe hall where anyone can learn.','The champion belt hangs from a single nail.']
  ),
  mk('enforcer','ENFORCER','MIKA "THE ENFORCER" LAINE','ENFORCER','Ice Brawler','#38bdf8','#e0f2fe','#0c4a6e','Beginner',
-  120,3.1,-13.5,1.12,1.18,1.12,
+  128,3.1,-13.5,1.12,1.18,1.12,
   M(12,6,26,12,80,26,10,-6,{t:'dash',dx:8,k:'p'}),
   'Body Check','Skates in shoulder-first like a hockey check.',62,23,
   'Penalty? Worth it.',
@@ -599,7 +599,7 @@ const CH=[
   ['Mika starts a street hockey league with fights only on weekends.','Everyone gets a penalty box seat.']
  ),
  mk('kalari','KALARI','PRIYA "TIGERSTAFF" NAIR','TIGERSTAFF','Staff Fighter','#ea580c','#fde047','#431407','Advanced',
-  113,3.8,-15.5,0.98,1.04,1,
+  102,3.8,-15.5,0.98,1.04,1,
   M(11,8,22,11,86,20,7,-6,{t:'dash',dx:6,k:'k'}),
   'Tiger Sweep','Long staff sweep with huge reach.',58,26,
   'You are inside my reach. Bad idea.',
@@ -612,7 +612,7 @@ const CH=[
   ['Priya finds her teacher training kids under a bridge and joins him.','The school grows to three hundred students.']
  ),
  mk('lucha','LUCHA','"EL RELÁMPAGO" ORTEGA','RELÁMPAGO','Luchador','#a855f7','#fbbf24','#3b0764','Intermediate',
-  110,3.6,-16,1.03,1.08,1.05,
+  112,3.6,-16,1.03,1.08,1.05,
   M(10,3,24,14,70,30,6,-12,{t:'grab',k:'b',slam:1}),
   'Hurricanrana','Flipping command grab that spikes the foe.',64,25,
   'The mask stays on.',
@@ -625,7 +625,7 @@ const CH=[
   ['El Relámpago headlines a sold-out arena show.','His mask goes in the hall of fame. He keeps a spare.']
  ),
  mk('hana','HANA','KIM HA-NA','THUNDERFOOT','Taekwondo','#f43f5e','#f8fafc','#4c0519','Beginner',
-  99,3.9,-15.5,0.98,1,0.98,
+  113,3.9,-15.5,0.98,1,0.98,
   M(9,6,20,10,70,22,7,-8,{t:'dash',dx:7,k:'k',lau:1}),
   'Tornado Kick','Spinning kick that lifts the foe off their feet.',56,28,
   'Feet faster than your eyes.',
@@ -638,7 +638,7 @@ const CH=[
   ['Hana wins the Circuit and finally gets her Olympic spot.','She brings home gold.']
  ),
  mk('tide','TIDE','SIONE "THE TIDE" MOANA','THE TIDE','Rugby Bruiser','#0ea5e9','#f8fafc','#082f49','Intermediate',
-  124,3.2,-13.5,1.12,1.2,1.14,
+  121,3.2,-13.5,1.12,1.2,1.14,
   M(12,6,26,12,82,28,11,-7,{t:'dash',dx:8.5,k:'p',arm:1}),
   'Big Hit','Armored rugby tackle that drives through jabs.',64,23,
   'You cannot stop the tide.',
@@ -651,7 +651,7 @@ const CH=[
   ['Sione flies his whole family to the city for the title fight.','His grandmother leads the haka.']
  ),
  mk('nadia','NADIA','NADIA "RUNNER" HADDAD','RUNNER','Parkour Rushdown','#14b8a6','#f97316','#042f2e','Advanced',
-  106,4.2,-16.5,0.95,0.98,0.96,
+  123,4.2,-16.5,0.95,0.98,0.96,
   M(8,6,18,9,64,22,6,-6,{t:'dash',dx:9.5,k:'k'}),
   'Wall Run','Blitzes in from range with a flying knee.',52,30,
   'Catch me first.',
@@ -664,7 +664,7 @@ const CH=[
   ['Nadia starts a rooftop courier crew with honest pay.','They deliver the Circuit belts to every winner.']
  ),
  mk('bao','BAO','TRẦN BẢO','SCISSORS','Vovinam','#dc2626','#fde047','#450a0a','Advanced',
-  98,3.8,-15.5,1,1.04,1,
+  105,3.8,-15.5,1,1.04,1,
   M(10,4,24,13,68,26,6,-12,{t:'grab',k:'b'}),
   'Flying Scissors','Leaps on and scissors the foe to the floor.',62,29,
   'Steel heart, soft hands.',
@@ -677,7 +677,7 @@ const CH=[
   ['Bao’s noodle stall becomes the most famous in the city.','Fighters train in the back.']
  ),
  mk('kofi','KOFI','KOFI "TALKING DRUM" MENSAH','TALKING DRUM','Drum Zoner','#f59e0b','#22c55e','#451a03','Intermediate',
-  106,3.4,-15,1,1.04,1,
+  104,3.4,-15,1,1.04,1,
   M(13,2,22,11,50,40,8,-5,{t:'proj',vx:7,k:'b'}),
   'Drum Wave','Beats a shockwave out of his talking drum.',60,32,
   'Listen. The drum is talking about you.',
@@ -690,7 +690,7 @@ const CH=[
   ['Kofi records an album live in the arena.','It goes platinum in Accra.']
  ),
  mk('ines','INÊS','INÊS "LA ESGRIMA" DUARTE','THE POINT','Fencer','#e5e7eb','#16a34a','#1f2937','Advanced',
-  109,3.9,-15,0.97,1,0.98,
+  104,3.9,-15,0.97,1,0.98,
   M(9,4,18,10,96,14,6,-3,{t:'dash',dx:9,k:'p'}),
   'Flèche','Lightning lunge with the longest reach on the Circuit.',54,31,
   'En garde.',
@@ -703,7 +703,7 @@ const CH=[
   ['Inês opens a fencing club in a dockside warehouse.','Her students win every junior title.']
  ),
  mk('ginga','GINGA','THIAGO "GINGA" SOUZA','GINGA','Capoeira','#22c55e','#facc15','#14532d','Intermediate',
-  105,3.7,-15.5,1,1.04,1,
+  109,3.7,-15.5,1,1.04,1,
   M(11,8,22,11,76,22,7,-7,{t:'dash',dx:7,k:'k',lau:1}),
   'Meia Lua','Cartwheel into a spinning crescent kick.',58,34,
   'Never stop moving.',
@@ -716,7 +716,7 @@ const CH=[
   ['Thiago brings the roda to the Circuit final.','The whole arena claps the rhythm.']
  ),
  mk('kendo','KENDO','YUKI "SHINAI" MORI','SHINAI','Kendoka','#4338ca','#e2e8f0','#1e1b4b','Expert',
-  109,3.6,-15,1,1.06,1.02,
+  103,3.6,-15,1,1.06,1.02,
   M(10,5,20,12,90,18,8,-5,{t:'dash',dx:8,k:'p'}),
   'Men Strike','Explosive forward strike to the head.',58,33,
   'One cut. Clean.',
@@ -732,20 +732,20 @@ const CH=[
 
 // --- Aerial Specials (Special pressed while airborne) ---
 const AS={
- ciclon:{n:'SPLITTER',t:'proj',s:10,a:2,r:22,d:8,w:50,h:22,vx:5.5,vy:3.5,g:.25,k:'b',burst:1},
- morna:{n:'BATUKU DROP',t:'dash',s:4,a:14,r:12,d:10,w:66,h:20,dx:9,vy:6,kx:5,ky:-8,k:'k',lau:1,ya:20,yb:40},
- dambe:{n:'HAMMER HAND',t:'dash',s:6,a:12,r:14,d:12,w:64,h:22,dx:6,vy:8,kx:6,ky:-9,k:'p',ya:10,yb:30},
- enforcer:{n:'SLAPSHOT DROP',t:'dash',s:8,a:16,r:24,d:15,w:76,h:30,dx:11,vy:-1,kx:11,ky:-6,k:'b',arm:1,ya:0,yb:0},
- kalari:{n:'TIGER POUNCE',t:'dash',s:5,a:12,r:18,d:11,w:62,h:24,dx:5,vy:-9,kx:3,ky:-12,k:'k',lau:1,ya:-10,yb:-50},
- lucha:{n:'TOPE SUICIDA',t:'dash',s:8,a:16,r:22,d:16,w:70,h:30,dx:4,vy:13,kx:7,ky:-7,k:'b',ya:20,yb:40},
- hana:{n:'AXE KICK',t:'dash',s:4,a:14,r:12,d:10,w:66,h:20,dx:9,vy:6,kx:5,ky:-8,k:'k',lau:1,ya:20,yb:40},
- tide:{n:'LINEOUT LIFT',t:'dash',s:8,a:16,r:24,d:15,w:76,h:30,dx:11,vy:-1,kx:11,ky:-6,k:'b',arm:1,ya:0,yb:0},
- nadia:{n:'ROOF DROP',t:'proj',s:7,a:2,r:12,d:8,w:50,h:18,vx:10,vy:3,g:0,k:'b'},
- bao:{n:'SCISSOR DIVE',t:'dash',s:4,a:12,r:16,d:11,w:58,h:22,dx:6,vy:-8,kx:3,ky:-11,k:'k',lau:1,ya:-20,yb:-30},
- kofi:{n:'DRUM FALL',t:'dash',s:5,a:12,r:18,d:11,w:62,h:24,dx:5,vy:-9,kx:3,ky:-12,k:'k',lau:1,ya:-10,yb:-50},
- ines:{n:'PLUNGE',t:'proj',s:7,a:2,r:12,d:8,w:50,h:18,vx:10,vy:3,g:0,k:'b'},
- ginga:{n:'QUEIXADA',t:'dash',s:5,a:16,r:14,d:9,w:70,h:20,dx:8,vy:2,kx:5,ky:-7,k:'k',ya:0,yb:0},
- kendo:{n:'TSUKI DROP',t:'dash',s:5,a:12,r:18,d:11,w:62,h:24,dx:5,vy:-9,kx:3,ky:-12,k:'k',lau:1,ya:-10,yb:-50},
+ ciclon:{n:'SPLITTER',t:'proj',s:7,a:2,r:14,d:10,w:44,h:18,vx:9,vy:4.5,g:0,k:'b'},
+ morna:{n:'BATUKU DROP',t:'dash',s:5,a:14,r:14,d:11,w:66,h:22,dx:3,vy:12,kx:5,ky:-8,k:'k',ya:20,yb:40},
+ dambe:{n:'HAMMER HAND',t:'dash',s:8,a:14,r:20,d:15,w:62,h:26,dx:2,vy:14,kx:7,ky:-7,k:'p',arm:1,ya:20,yb:40},
+ enforcer:{n:'SLAPSHOT',t:'proj',s:8,a:2,r:16,d:10,w:40,h:14,vx:13,vy:2.5,g:0,k:'b'},
+ kalari:{n:'TIGER POUNCE',t:'dash',s:5,a:14,r:14,d:11,w:84,h:20,dx:9,vy:6,kx:6,ky:-8,k:'k',ya:10,yb:30},
+ lucha:{n:'TOPE SUICIDA',t:'dash',s:7,a:16,r:20,d:14,w:72,h:30,dx:12,vy:2,kx:9,ky:-7,k:'b',ya:0,yb:10},
+ hana:{n:'AXE KICK',t:'dash',s:5,a:12,r:14,d:12,w:60,h:24,dx:2,vy:14,kx:4,ky:-6,k:'k',ya:20,yb:40},
+ tide:{n:'TRY DIVE',t:'dash',s:8,a:16,r:24,d:14,w:80,h:30,dx:10,vy:8,kx:10,ky:-6,k:'b',arm:1,ya:10,yb:30},
+ nadia:{n:'ROOF DROP',t:'dash',s:4,a:12,r:12,d:10,w:60,h:22,dx:10,vy:10,kx:5,ky:-8,k:'k',ya:20,yb:40},
+ bao:{n:'SCISSOR DIVE',t:'dash',s:6,a:14,r:18,d:12,w:70,h:24,dx:7,vy:9,kx:5,ky:-9,k:'k',lau:1,ya:20,yb:40},
+ kofi:{n:'DRUM FALL',t:'proj',s:9,a:2,r:18,d:9,w:50,h:30,vx:4.5,vy:5,g:.1,k:'b',burst:1,bd:10,br:70},
+ ines:{n:'PLUNGE',t:'dash',s:4,a:10,r:14,d:11,w:96,h:14,dx:9,vy:7,kx:5,ky:-6,k:'p',ya:10,yb:30},
+ ginga:{n:'QUEIXADA',t:'dash',s:5,a:14,r:16,d:11,w:78,h:24,dx:6,vy:5,kx:6,ky:-9,k:'k',lau:1,ya:0,yb:20},
+ kendo:{n:'TSUKI DROP',t:'dash',s:5,a:12,r:16,d:12,w:92,h:16,dx:6,vy:11,kx:6,ky:-7,k:'p',ya:20,yb:40},
  rex:{n:'METEOR HOOK',t:'dash',s:6,a:12,r:14,d:12,w:64,h:22,dx:6,vy:8,kx:6,ky:-9,k:'p',ya:10,yb:30},
  volt:{n:'STORM ORB',t:'proj',s:8,a:2,r:14,d:9,w:50,h:20,vx:6.5,vy:4.2,g:0,k:'b'},
  brutus:{n:'FLYING ELBOW DROP',t:'dash',s:8,a:16,r:22,d:16,w:70,h:30,dx:4,vy:13,kx:7,ky:-7,k:'b',ya:20,yb:40},
@@ -772,20 +772,20 @@ const AS={
 const ROSTER=[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34];   // selectable (Kingpin = 8, unlockable)
 // Ultimates: G+S with a FULL special meter. Super-freeze, startup invulnerable, high min damage scaling.
 const ULT={
- ciclon:{n:'WORLD SERIES',t:'proj',s:12,a:2,r:30,d:10,w:50,h:30,vx:.01,at:'o',pl:26,k:'b',burst:1,bd:30,br:80,pil:1},
- morna:{n:'SODADE',grapple:1,s:8,a:14,r:22,d:30,w:70,h:30,kx:6,ky:-14,lau:1,k:'k'},
- dambe:{n:'KANO KNOCKOUT',t:'proj',s:8,a:2,r:26,d:10,w:50,h:30,vx:.01,pl:4,k:'b',burst:1,elec:1,bd:30,br:140,kx:6,ky:-14},
- enforcer:{n:'HAT TRICK',t:'proj',s:20,a:4,r:30,d:10,w:50,h:40,vx:.01,at:'s',pl:1,hop:-9,k:'b',burst:1,bd:32,br:185,quake:1,arm:1},
- kalari:{n:'MARMA STRIKE',t:'buff',slowFoe:300,s:8,a:2,r:20,d:0,w:30,h:0,k:'b'},
- lucha:{n:'MÁSCARA SAGRADA',t:'grab',slam:1,reps:3,s:8,a:5,r:30,d:22,w:92,h:34,kx:6,ky:-14,k:'b',quake:1},
- hana:{n:'THUNDERFOOT',grapple:1,s:8,a:14,r:22,d:30,w:70,h:30,kx:6,ky:-14,lau:1,k:'k'},
- tide:{n:'THE HAKA',t:'proj',s:20,a:4,r:30,d:10,w:50,h:40,vx:.01,at:'s',pl:1,hop:-9,k:'b',burst:1,bd:32,br:185,quake:1,arm:1},
- nadia:{n:'LAST DELIVERY',t:'dash',s:6,a:10,r:22,d:30,w:70,h:30,dx:14,kx:8,ky:-8,k:'k',steal:.8},
- bao:{n:'STEEL HEART',t:'boss',s:5,a:30,r:22,d:5,hits:8,hi2:4,w:72,h:16,dx:5,k:'p'},
- kofi:{n:'ASHANTI THUNDER',t:'buff',slowFoe:300,s:8,a:2,r:20,d:0,w:30,h:0,k:'b'},
- ines:{n:'FINAL TOUCHÉ',t:'dash',s:6,a:10,r:22,d:30,w:70,h:30,dx:14,kx:8,ky:-8,k:'k',steal:.8},
+ ciclon:{n:'WALK-OFF HOMER',t:'dash',s:10,a:12,r:28,d:34,w:84,h:46,dx:9,kx:18,ky:-9,k:'b'},
+ morna:{n:'SODADE',t:'boss',s:5,a:28,r:22,d:6,hits:7,hi2:4,w:76,h:18,dx:6,k:'k'},
+ dambe:{n:'KANO KNOCKOUT',t:'dash',s:8,a:12,r:28,d:38,w:80,h:40,dx:12,kx:16,ky:-7,k:'p',arm:1},
+ enforcer:{n:'HAT TRICK',t:'proj',march:3,s:14,a:20,r:24,d:10,w:44,h:24,vx:.01,pl:1,k:'b',burst:1,bd:12,br:80,pil:1},
+ kalari:{n:'MARMA STRIKE',t:'boss',s:5,a:30,r:22,d:5,hits:9,hi2:5,w:90,h:16,dx:5,k:'p'},
+ lucha:{n:'MÁSCARA SAGRADA',t:'grab',slam:1,reps:2,back:1,s:8,a:5,r:30,d:22,w:90,h:34,kx:-6,ky:-14,k:'b',quake:1},
+ hana:{n:'THUNDERFOOT',t:'boss',s:5,a:30,r:22,d:5,hits:10,hi2:4,w:76,h:18,dx:6,k:'k'},
+ tide:{n:'THE HAKA',t:'buff',armT:300,heal:20,markFoe:240,s:12,a:2,r:22,d:0,w:30,h:0,k:'b',quake:1},
+ nadia:{n:'LAST DELIVERY',t:'dash',s:5,a:10,r:22,d:30,w:72,h:30,dx:16,kx:8,ky:-8,k:'k',steal:.5},
+ bao:{n:'STEEL HEART',t:'grab',slam:1,reps:2,s:8,a:5,r:28,d:24,w:88,h:34,kx:6,ky:-13,k:'b'},
+ kofi:{n:'ASHANTI THUNDER',t:'proj',s:12,a:2,r:30,d:10,w:50,h:30,vx:.01,at:'o',pl:26,k:'b',burst:1,bd:30,br:120,pil:1,quake:1},
+ ines:{n:'FINAL TOUCHÉ',t:'boss',s:4,a:26,r:22,d:6,hits:7,hi2:4,w:104,h:14,dx:7,k:'p'},
  ginga:{n:'RODA DE FOGO',t:'buff',vortex:4,s:6,a:60,r:20,d:0,w:30,h:0,k:'k'},
- kendo:{n:'IPPON',t:'buff',slowFoe:300,s:8,a:2,r:20,d:0,w:30,h:0,k:'b'},
+ kendo:{n:'IPPON',t:'dash',s:12,a:8,r:30,d:42,w:110,h:20,dx:16,kx:14,ky:-6,k:'p'},
  rex:{n:'FLATLINE',t:'proj',s:8,a:2,r:26,d:10,w:50,h:30,vx:.01,pl:4,k:'b',burst:1,elec:1,bd:30,br:140,kx:6,ky:-14},
  volt:{n:'BLACKOUT',t:'buff',drainAll:1,s:10,a:2,r:24,d:0,w:30,h:0,k:'b',elec:1},
  brutus:{n:'TRIPLE POWERBOMB',t:'grab',slam:1,reps:3,s:8,a:5,r:30,d:22,w:92,h:34,kx:6,ky:-14,k:'b',quake:1},
@@ -812,18 +812,18 @@ const ULT={
 const AIR={
  ciclon:{L:{n:'BUNT',s:-1,w:4},H:{n:'SLIDE KICK',k:'k',q:1.1,kx:6,ky:-4,w:14},D:{n:'DIVING CATCH',t:'dash',dx:5,vy:12,q:1.1,ky:-6,ya:20,yb:40}},
  morna:{L:{n:'ISLAND TAP',k:'k',s:-2,w:8},H:{n:'SEA BREEZE',k:'k',q:1.05,kx:5,ky:-6,lau:1},D:{n:'TIDE DROP',t:'dash',dx:6,vy:11,k:'k',ky:-5,ya:30,yb:40}},
- dambe:{L:{n:'WRAP JAB',s:-1,w:4},H:{n:'SPEAR DROP',s:1,q:1.2,ky:-2,kx:7,ya:-30,yb:20},D:{n:'STRONG FALL',t:'dash',dx:1,vy:10,q:1.1,ky:-6,kx:3,ya:20,yb:40}},
- enforcer:{L:{n:'STICK TAP',s:0,w:-2,q:1.15},H:{n:'CROSS CHECK',s:2,q:1.3,ky:8,kx:3,ya:-30,yb:30},D:{n:'ICE DROP',t:'dash',dx:1,vy:16,q:1.35,w:24,arm:1,ky:-8,ya:30,yb:46}},
- kalari:{L:{n:'STAFF TAP',s:-1,w:6},H:{n:'PEACOCK KICK',s:1,q:1.15,kx:8,ky:-2,h:30},D:{n:'COBRA FALL',t:'dash',dx:0,vy:15,q:1.2,w:26,ky:-8,ya:30,yb:44}},
- lucha:{L:{n:'FLYING CHOP',s:0,w:-4,q:1.15},H:{n:'DROPKICK',s:3,q:1.35,ky:6,kx:2,ya:-40,yb:30},D:{n:'MOONSAULT',t:'dash',dx:2,vy:14,q:1.3,w:20,ky:-7,ya:20,yb:40}},
- hana:{L:{n:'AIR SNAP',k:'k',s:-2,w:8},H:{n:'SKY KICK',k:'k',q:1.05,kx:5,ky:-6,lau:1},D:{n:'HEEL DROP',t:'dash',dx:6,vy:11,k:'k',ky:-5,ya:30,yb:40}},
- tide:{L:{n:'HAND OFF',s:0,w:-2,q:1.15},H:{n:'SHOULDER',s:2,q:1.3,ky:8,kx:3,ya:-30,yb:30},D:{n:'TRY DIVE',t:'dash',dx:1,vy:16,q:1.35,w:24,arm:1,ky:-8,ya:30,yb:46}},
- nadia:{L:{n:'AIR TAP',s:-2,w:10},H:{n:'SWING KICK',q:1.1,ky:-8,kx:3,lau:1,w:12},D:{n:'PRECISION DROP',t:'dash',dx:8,vy:10,q:1.05,ky:-5,ya:20,yb:40}},
- bao:{L:{n:'QUICK CHOP',k:'k',s:-1,w:10,kx:6},H:{n:'FLYING KNEE',s:1,q:1.15,kx:7,ky:-3,w:12},D:{n:'HEAVEN DROP',t:'dash',dx:5,vy:11,q:1.15,ky:-7,ya:10,yb:30}},
- kofi:{L:{n:'STICK TAP',s:-1,w:6},H:{n:'DRUM SWING',s:1,q:1.15,kx:8,ky:-2,h:30},D:{n:'BASS DROP',t:'dash',dx:0,vy:15,q:1.2,w:26,ky:-8,ya:30,yb:44}},
- ines:{L:{n:'POINT',s:-2,w:10},H:{n:'PARRY KICK',q:1.1,ky:-8,kx:3,lau:1,w:12},D:{n:'FALLING THRUST',t:'dash',dx:8,vy:10,q:1.05,ky:-5,ya:20,yb:40}},
- ginga:{L:{n:'AIR TAP',k:'k',s:-2,w:8},H:{n:'MARTELO',k:'k',q:1.1,kx:5,ky:-5,w:16},D:{n:'BANANEIRA DROP',t:'dash',dx:3,vy:15,k:'k',q:1,ky:-9,lau:1,ya:30,yb:46}},
- kendo:{L:{n:'KIAI',s:-1,w:6},H:{n:'DO CUT',s:1,q:1.15,kx:8,ky:-2,h:30},D:{n:'MEN DROP',t:'dash',dx:0,vy:15,q:1.2,w:26,ky:-8,ya:30,yb:44}},
+ dambe:{L:{n:'WRAP JAB',s:0,w:2,q:1.1},H:{n:'SPEAR FIST',s:2,q:1.3,kx:9,ky:-2},D:{n:'STRONG FALL',t:'dash',dx:1,vy:14,q:1.25,ky:-7,arm:1,ya:30,yb:46}},
+ enforcer:{L:{n:'STICK TAP',s:0,w:2,q:1.1},H:{n:'CROSS CHECK',s:2,q:1.3,kx:10,ky:-3,w:10},D:{n:'ICE DROP',t:'dash',dx:2,vy:15,q:1.3,ky:-8,ya:30,yb:46}},
+ kalari:{L:{n:'STAFF TAP',s:-1,w:14},H:{n:'PEACOCK KICK',k:'k',q:1.1,kx:7,ky:-4,w:20},D:{n:'COBRA FALL',t:'dash',dx:3,vy:13,q:1.15,w:30,ky:-7,ya:20,yb:40}},
+ lucha:{L:{n:'FLYING CHOP',s:-1,w:4},H:{n:'DROPKICK',k:'k',q:1.2,kx:10,ky:-4,w:10},D:{n:'MOONSAULT',t:'dash',dx:1,vy:14,q:1.3,w:26,ky:-8,ya:30,yb:46}},
+ hana:{L:{n:'AIR SNAP',k:'k',s:-2,w:8},H:{n:'SKY KICK',k:'k',q:1.1,kx:6,ky:-8,lau:1},D:{n:'HEEL DROP',t:'dash',dx:2,vy:14,k:'k',q:1.15,ky:-6,ya:30,yb:46}},
+ tide:{L:{n:'HAND OFF',s:0,w:0,q:1.1},H:{n:'SHOULDER',s:2,q:1.3,kx:11,ky:-3},D:{n:'TRY DIVE',t:'dash',dx:4,vy:14,q:1.3,arm:1,ky:-7,ya:30,yb:46}},
+ nadia:{L:{n:'AIR TAP',k:'k',s:-2,w:6},H:{n:'SWING KICK',k:'k',q:1.05,kx:7,ky:-5,w:12},D:{n:'PRECISION DROP',t:'dash',dx:7,vy:12,k:'k',ky:-6,ya:20,yb:40}},
+ bao:{L:{n:'QUICK CHOP',s:-2,w:4},H:{n:'FLYING KNEE',k:'k',q:1.15,kx:5,ky:-9,lau:1},D:{n:'HEAVEN DROP',t:'dash',dx:2,vy:13,q:1.2,ky:-7,ya:20,yb:40}},
+ kofi:{L:{n:'STICK TAP',s:-1,w:6},H:{n:'DRUM SWING',q:1.15,kx:8,ky:-3,w:12},D:{n:'BASS DROP',t:'dash',dx:0,vy:15,q:1.25,w:30,ky:-8,ya:30,yb:46}},
+ ines:{L:{n:'POINT',s:-2,w:20},H:{n:'PARRY KICK',k:'k',q:1.05,kx:6,ky:-4,w:10},D:{n:'FALLING THRUST',t:'dash',dx:5,vy:13,q:1.1,w:30,ky:-6,ya:20,yb:40}},
+ ginga:{L:{n:'AIR TAP',k:'k',s:-1,w:8},H:{n:'MARTELO',k:'k',q:1.15,kx:8,ky:-4,w:12},D:{n:'BANANEIRA DROP',t:'dash',dx:3,vy:12,k:'k',q:1.1,ky:-8,lau:1,ya:20,yb:40}},
+ kendo:{L:{n:'KIAI',s:-1,w:18},H:{n:'DO CUT',q:1.15,kx:8,ky:-4,w:24},D:{n:'MEN DROP',t:'dash',dx:2,vy:14,q:1.2,w:30,ky:-7,ya:20,yb:40}},
  rex:{L:{n:'AIR JAB',s:-1,w:4},H:{n:'OVERHAND',s:1,q:1.2,ky:-2,kx:7,ya:-30,yb:20},D:{n:'HAMMER FIST',t:'dash',dx:1,vy:10,q:1.1,ky:-6,kx:3,ya:20,yb:40}},
  volt:{L:{n:'SPARK TAP',s:-1,k:'p',w:10},H:{n:'ARC KICK',k:'k',q:1.05,kx:6,ky:-3,ya:0,yb:10},D:{n:'GROUND WIRE',t:'dash',dx:4,vy:12,k:'k',q:1,ky:-4,ya:30,yb:40}},
  brutus:{L:{n:'BRAWL SWAT',s:0,w:-4,q:1.15},H:{n:'DOUBLE AXE',s:3,q:1.35,ky:6,kx:2,ya:-40,yb:30},D:{n:'CANNONBALL',t:'dash',dx:2,vy:14,q:1.3,w:20,ky:-7,ya:20,yb:40}},
@@ -848,20 +848,20 @@ const AIR={
 };
 // Super: LIGHT + SPECIAL with half meter (50)
 const SUP={
- ciclon:{n:'CURVEBALL',t:'proj',s:8,a:2,r:20,d:6,w:40,h:20,vx:.01,low:1,pl:70,k:'b',burst:1,bd:22,br:120,kx:8,ky:-10},
- morna:{n:'COLADEIRA SPIN',t:'dash',s:5,a:6,r:20,d:16,w:70,h:20,dx:13,kx:3,ky:-12,k:'k',lo:1,lau:1},
- dambe:{n:'IRON WRAP',t:'buff',heal:34,s:10,a:2,r:18,d:0,w:30,h:0,k:'b'},
- enforcer:{n:'GLOVES OFF',t:'proj',s:10,a:2,r:24,d:18,w:50,h:30,vx:7,vy:-9,g:.32,k:'b',burst:1,smk:1,quake:1,bd:18,br:100},
- kalari:{n:'ELEPHANT STANCE',t:'proj',s:8,a:2,r:22,d:16,w:60,h:60,vx:5,pl:70,k:'p',kx:9,ky:-4},
- lucha:{n:'PLANCHA',t:'grab',slam:1,back:1,s:6,a:4,r:24,d:30,w:84,h:30,kx:-5,ky:-12,k:'b'},
- hana:{n:'FLYING SIDE KICK',t:'dash',s:5,a:6,r:20,d:16,w:70,h:20,dx:13,kx:3,ky:-12,k:'k',lo:1,lau:1},
- tide:{n:'SCRUM DOWN',t:'proj',s:10,a:2,r:24,d:18,w:50,h:30,vx:7,vy:-9,g:.32,k:'b',burst:1,smk:1,quake:1,bd:18,br:100},
- nadia:{n:'KONG VAULT',t:'proj',s:6,a:2,r:18,d:16,w:50,h:26,vx:15,k:'b'},
- bao:{n:'RICE PADDY SWEEP',t:'buff',armT:240,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
- kofi:{n:'POLYRHYTHM',t:'proj',s:8,a:2,r:22,d:16,w:60,h:60,vx:5,pl:70,k:'p',kx:9,ky:-4},
- ines:{n:'RIPOSTE',t:'proj',s:6,a:2,r:18,d:16,w:50,h:26,vx:15,k:'b'},
- ginga:{n:'ARMADA',t:'dash',s:5,a:8,r:22,d:18,w:80,h:20,dx:6,kx:6,ky:-8,k:'k',lo:1},
- kendo:{n:'KOTE',t:'proj',s:8,a:2,r:22,d:16,w:60,h:60,vx:5,pl:70,k:'p',kx:9,ky:-4},
+ ciclon:{n:'CURVEBALL',t:'proj',s:8,a:2,r:18,d:16,w:46,h:22,vx:9,vy:-5,g:.28,k:'b',kx:6,ky:-9},
+ morna:{n:'COLADEIRA SPIN',t:'dash',s:5,a:10,r:20,d:17,w:80,h:20,dx:10,kx:5,ky:-11,k:'k',lo:1,lau:1},
+ dambe:{n:'IRON WRAP',t:'buff',armT:260,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
+ enforcer:{n:'GLOVES OFF',t:'boss',s:6,a:24,r:22,d:5,hits:6,hi2:4,w:70,h:16,dx:4,k:'p'},
+ kalari:{n:'ELEPHANT STANCE',t:'buff',armT:200,s:8,a:2,r:18,d:0,w:30,h:0,k:'b'},
+ lucha:{n:'PLANCHA',t:'grab',slam:1,s:6,a:4,r:24,d:28,w:84,h:34,kx:7,ky:-13,k:'b'},
+ hana:{n:'FLYING SIDE KICK',t:'dash',s:6,a:10,r:18,d:18,w:72,h:22,dx:13,kx:12,ky:-5,k:'k'},
+ tide:{n:'SCRUM DOWN',t:'dash',s:8,a:14,r:22,d:18,w:84,h:30,dx:10,kx:15,ky:-5,k:'b',arm:1},
+ nadia:{n:'KONG VAULT',t:'dash',s:4,a:10,r:16,d:15,w:70,h:24,dx:15,kx:4,ky:-12,k:'k',lau:1},
+ bao:{n:'RICE PADDY SWEEP',t:'dash',s:5,a:8,r:20,d:16,w:82,h:20,dx:8,kx:5,ky:-9,k:'k',lo:1},
+ kofi:{n:'POLYRHYTHM',t:'proj',s:8,a:2,r:18,d:14,w:46,h:20,vx:.01,low:1,pl:240,k:'b',kx:3,ky:-9},
+ ines:{n:'RIPOSTE',t:'dash',s:3,a:8,r:18,d:18,w:110,h:14,dx:16,kx:8,ky:-4,k:'p'},
+ ginga:{n:'ARMADA',t:'dash',s:5,a:12,r:20,d:17,w:84,h:24,dx:6,kx:7,ky:-12,k:'k',lau:1},
+ kendo:{n:'KOTE',t:'dash',s:3,a:6,r:20,d:17,w:104,h:16,dx:14,kx:7,ky:-5,k:'p'},
  rex:{n:'SECOND WIND',t:'buff',heal:34,s:10,a:2,r:18,d:0,w:30,h:0,k:'b'},
  volt:{n:'SURGE TRAP',t:'proj',s:8,a:2,r:18,d:16,w:40,h:20,vx:.01,low:1,pl:300,k:'b',elec:1,kx:3,ky:-9},
  brutus:{n:'GERMAN SUPLEX',t:'grab',slam:1,back:1,s:6,a:4,r:24,d:30,w:84,h:30,kx:-5,ky:-12,k:'b'},
@@ -894,20 +894,20 @@ function goSup(f){
 // Combo strings: chain these buttons on HIT (2 = hold down). Last hit becomes a named finisher.
 const CB=(a,n,e)=>({seq:a.split(' '),n,e});
 const COMBOS={
- ciclon:[CB('L L H','SPARK CHAIN','stun'),CB('L H S','FLASHPOINT','wall'),CB('L2 L2 H2','SCORCHED EARTH','knock'),CB('H6 H L S','BACKDRAFT','launch'),CB('L L L H6 H S','DETONATOR','launch')],
- morna:[CB('L L L H','FLASH FLURRY','launch'),CB('L H S','SKYLINE','wall'),CB('L2 L L6 H','ROOFTOP RUN','knock'),CB('H L H L','AFTERIMAGE','stun'),CB('L L L6 L H S','TEN MINUTE RUSH','launch')],
- dambe:[CB('L L H','ONE-TWO HOOK','knock'),CB('L L6 H H','SOUTHPAW SWITCH','stun'),CB('L2 L2 H6','BODY BREAKER','stun'),CB('L H L H H6','REDLINE RUSH','launch'),CB('L L L H6 H H2','TITLE DEFENSE','wall')],
- enforcer:[CB('H H S','GOAL LINE','wall'),CB('L H6 H','BLITZ','knock'),CB('L2 H2 S','SACK','launch'),CB('L L H6','STIFF ARM','stun'),CB('H6 H6 H H S','FOURTH AND ONE','wall')],
- kalari:[CB('L L H','IRON PALM','wall'),CB('L2 H2 H','ROOTED TREE','knock'),CB('H L L','CRANE STEP','stun'),CB('L H6 H H2','DRAGON RISE','launch'),CB('L L H L H6 H','SEVEN YEARS','wall')],
- lucha:[CB('H H H','PIT FURY','knock'),CB('L L H6','DIRTY BOXING','stun'),CB('L H H6 H','BONE CRUSHER','wall'),CB('L2 H2 H S','BEAST MODE','launch'),CB('H6 H H H S','CHAIN BREAKER','wall')],
- hana:[CB('L L L H','FLASH FLURRY','launch'),CB('L H S','SKYLINE','wall'),CB('L2 L L6 H','ROOFTOP RUN','knock'),CB('H L H L','AFTERIMAGE','stun'),CB('L L L6 L H S','TEN MINUTE RUSH','launch')],
- tide:[CB('H H S','GOAL LINE','wall'),CB('L H6 H','BLITZ','knock'),CB('L2 H2 S','SACK','launch'),CB('L L H6','STIFF ARM','stun'),CB('H6 H6 H H S','FOURTH AND ONE','wall')],
- nadia:[CB('L L L L','THOUSAND CUTS','stun'),CB('L H S','GHOST STEP','launch'),CB('L2 H H','NIGHTFALL','knock'),CB('H L H','SILENT BLADE','wall'),CB('L L6 L L6 H S','DEATH BY PAPERCUTS','wall')],
- bao:[CB('L L H','TEEP & TEAR','wall'),CB('L H H','ELBOW STORM','stun'),CB('L2 H S','KNEE OF GOD','launch'),CB('H L H6','CLINCH BREAKER','knock'),CB('L L6 H L H6 S','FAMILY GYM','launch')],
- kofi:[CB('L L H','IRON PALM','wall'),CB('L2 H2 H','ROOTED TREE','knock'),CB('H L L','CRANE STEP','stun'),CB('L H6 H H2','DRAGON RISE','launch'),CB('L L H L H6 H','SEVEN YEARS','wall')],
- ines:[CB('L L L L','THOUSAND CUTS','stun'),CB('L H S','GHOST STEP','launch'),CB('L2 H H','NIGHTFALL','knock'),CB('H L H','SILENT BLADE','wall'),CB('L L6 L L6 H S','DEATH BY PAPERCUTS','wall')],
- ginga:[CB('L L L H','TOPROCK','launch'),CB('L2 L2 H2','FLARE SWEEP','knock'),CB('L H S','HEADSPIN','wall'),CB('H H L','FREEZE FRAME','stun'),CB('L L6 L2 H2 H S','JET STREAM','launch')],
- kendo:[CB('L L H','IRON PALM','wall'),CB('L2 H2 H','ROOTED TREE','knock'),CB('H L L','CRANE STEP','stun'),CB('L H6 H H2','DRAGON RISE','launch'),CB('L L H L H6 H','SEVEN YEARS','wall')],
+ ciclon:[CB('L L H','BASE HIT','knock'),CB('L H S','FASTBALL','wall'),CB('L2 L2 H2','SLIDE IN','knock'),CB('H L H6','DOUBLE PLAY','launch'),CB('L L6 L H H6 S','GRAND SLAM','wall')],
+ morna:[CB('L L L H','FUNANÁ','knock'),CB('L H S','RUSH','wall'),CB('L2 H2 H','BATUKU','launch'),CB('H L H6','MORABEZA','stun'),CB('L L6 H L H6 S','SODADE','launch')],
+ dambe:[CB('H H S','STRONG HAND','wall'),CB('L H H6','SPEAR','knock'),CB('L2 H2 H','KANO','launch'),CB('H6 H S','KNOCKOUT','wall'),CB('L L H H6 S','CHAMPION','wall')],
+ enforcer:[CB('L L H','FORECHECK','knock'),CB('H H S','BODY CHECK','wall'),CB('L2 H2 H','SLASHING','launch'),CB('L H L H','LINE BRAWL','stun'),CB('L L H6 H S','MAJOR PENALTY','wall')],
+ kalari:[CB('L L H','STAFF RING','knock'),CB('L H S','TIGER','wall'),CB('L2 L2 H2','SNAKE','knock'),CB('H L H6','ELEPHANT','launch'),CB('L L6 L H H6 S','MARMA','wall')],
+ lucha:[CB('L L H','LLAVE','knock'),CB('L H S','HURRICANRANA','wall'),CB('L2 H2 H','TOPE','launch'),CB('H L H6','LA MAGISTRAL','stun'),CB('L L H L H6 S','MÁSCARA','launch')],
+ hana:[CB('L L L H','ROUNDHOUSE','launch'),CB('L H S','TORNADO','launch'),CB('L2 L2 H2','LOW SWEEP','knock'),CB('H H6 H','BACK SPIN','wall'),CB('L L6 L H H6 S','PERFECT TEN','launch')],
+ tide:[CB('H H S','RUCK','wall'),CB('L H6 H','MAUL','knock'),CB('L2 H2 S','LINEOUT','launch'),CB('L L H6','HAND OFF','stun'),CB('H6 H H S','TRY LINE','wall')],
+ nadia:[CB('L L L H','PARCEL','knock'),CB('L H S','WALL RUN','wall'),CB('L2 L2 H2','CAT LEAP','launch'),CB('H L H6','PRECISION','stun'),CB('L L6 L H H6 S','EXPRESS','launch')],
+ bao:[CB('L L H','STEEL PALM','knock'),CB('L H S','SCISSORS','knock'),CB('L2 H2 H','RICE PADDY','launch'),CB('H L H6','LOTUS','wall'),CB('L L6 H L H6 S','STEEL HEART','launch')],
+ kofi:[CB('L L H','BACKBEAT','knock'),CB('L H S','DRUM WAVE','wall'),CB('L2 H2 H','BASS','launch'),CB('H L H6','CALL','stun'),CB('L L H L H6 S','RESPONSE','wall')],
+ ines:[CB('L L H','ADVANCE','knock'),CB('L H S','FLÈCHE','wall'),CB('L2 L2 H2','LOW LINE','knock'),CB('H L H6','REMISE','stun'),CB('L L6 L H H6 S','TOUCHÉ','wall')],
+ ginga:[CB('L L L H','GINGA','knock'),CB('L H S','MEIA LUA','launch'),CB('L2 H2 H','RASTEIRA','launch'),CB('H L H6','MARTELO','wall'),CB('L L6 L H H6 S','AXÉ','launch')],
+ kendo:[CB('L L H','KAMAE','knock'),CB('L H S','MEN','wall'),CB('L2 L2 H2','SUNE','knock'),CB('H L H6','DO','stun'),CB('L L6 L H H6 S','IPPON','wall')],
  rex:[CB('L L H','ONE-TWO HOOK','knock'),CB('L L6 H H','SOUTHPAW SWITCH','stun'),CB('L2 L2 H6','BODY BREAKER','stun'),CB('L H L H H6','REDLINE RUSH','launch'),CB('L L L H6 H H2','TITLE DEFENSE','wall')],
  volt:[CB('L L S','SHORT CIRCUIT','stun'),CB('L H6 H','OVERCLOCK','wall'),CB('L2 H2 S','GROUND WIRE','knock'),CB('H L L S','FEEDBACK LOOP','launch'),CB('L L6 L H H S','FULL VOLTAGE','wall')],
  brutus:[CB('H H H','PIT FURY','knock'),CB('L L H6','DIRTY BOXING','stun'),CB('L H H6 H','BONE CRUSHER','wall'),CB('L2 H2 H S','BEAST MODE','launch'),CB('H6 H H H S','CHAIN BREAKER','wall')],
@@ -1073,7 +1073,7 @@ let S='menu',prevS='menu',pauseFrom='fight';
 let menuIdx=0,pauseIdx=0,setTab=0,setIdx=0,howtoTab=0,loseIdx=0,overIdx=0;
 let T=0,fr=0,hs=0,shk=0,camK=0,camZ=1,mode=1,cur=0,pick=[0,0],who=0,wins=[0,0],rd=1,LV=0,opp=[],stagePick=0,curStage=0;
 let P1,P2,PJ=[],SP=[],EX=[],SL=[],DUST=[],PT=[],ST=[],rt=0,msg='',winQuote='',justUnlocked=false,arcNu=[];
-let HB={L:0,H:0,S:0,G:0,jump:0,blk:0,air:0},DN=[],slo=0,kof=0,pracLastDmg=0,pracIdleT=0,inputLock=0;
+let HB={L:0,H:0,S:0,G:0,jump:0,blk:0,air:0,low:0},DN=[],slo=0,kof=0,pracLastDmg=0,pracIdleT=0,inputLock=0;
 
 const MENU_ITEMS=[
  {id:'story',label:'STORY',sub:'32 chapters. Unlock the roster, take down the Kingpin.'},
@@ -1084,7 +1084,7 @@ const MENU_ITEMS=[
  {id:'howto',label:'HOW TO PLAY',sub:'Controls and mechanics'},
  {id:'clog',label:'CHANGELOG',sub:'Every update, newest first'}
 ];
-const CLOG=[["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
+const CLOG=[["v116", "The newcomers update", "14 newcomers get their own moves, poses and auras", "Story Book 2: NEW BLOOD (14 chapters)", "Beat newcomers in Arcade to unlock them", "Paged select screen, Survival perks, tips"], ["v115", "Balance pass", "HP retuned for all 35 fighters", "Kingpin slower when playable", "Kira, Titan, Nadia, Ines, Kendo buffed"], ["v114", "Bug fixes", "Broken throws reset combo scaling", "Bombs/shocks cannot hit downed or grabbed foes", "Arcade clear only unlocks the Kingpin", "CPU techs less, no wall overlap"], ["v113", "14 new fighters", "Ciclón (Dominican Republic), Morna (Cape Verde) and 12 more", "Unlock them in Arcade or Story", "Select screen fits 34"], ["v112", "4 new heavyweights", "Mammoth, Anvil, Oda, Chairman", "10 new story chapters", "Arcade: 18 bouts now"], ["v111", "100 new move mechanics", "Bounces, statuses, armor, crushes", "See MECHANICS.md"], ["v110", "3 air juggle drills", "Air Juggle, Air Chase, Air Grab"], ["v109", "Brutus: wrestler moveset", "Pit Driver command grab", "German Suplex super", "Triple Powerbomb ultimate", "Grab foes in air hitstun"], ["v108", "Tony: new monarch colours", "Tony's bio reworded"], ["v107", "Combo Challenge training mode", "CPU demos, then you try", "Timing grades D to S+", "Step practice, loop, slow-mo"], ["v106", "New fighter: Tony", "Rushdown boxer", "Unlocked from the start"], ["v105", "Instant Replay removed"], ["v104", "Ghost copies: ultimates only", "Changelog trimmed to TLDR"], ["v103", "No double body on K.O."], ["v102", "Lighter shake and camera kick", "Shorter white hit flash", "Softer K.O. flash", "Fewer splats, trails, auras", "Full cut-in: ultimates only", "Hit-zone labels: Practice only"], ["v101", "Arcade: 8 bouts now", "Three new stages", "Gentler difficulty ramp"], ["v100", "Touch stick can dash", "Training menu BACK button", "Survival best always saved", "Mute silences vinyl crackle", "Fresh Training each time", "Boss music stays put", "Kingpin finale says FINAL BOUT", "Select screen Kingpin fix", "Fixes to v98"], ["v99", "Signature title-screen poses"], ["v98", "Practice can't K.O.", "No hits after K.O.", "Platform throws stay put", "Dash and block fixes", "No cancels from throws", "Crouch hits count as body", "Glass Cannon rounds shorter", "Online sync and safety fixes", "Pause on lost focus", "Gamepad menu fixes", "Corrupt save protection"], ["v97", "Hits scale with damage", "Camera kicks with hits"], ["v96", "Real ragdoll K.O.", "New K.O. screen", "27 new R.I.P. captions"], ["v95", "K.O. sends loser flying", "New dash poses", "Fainter dash afterimages"], ["v94", "Block bubble on guard", "Better guard poses", "Blockstun keeps guard up"], ["v93", "New grab animations", "Thrown fighters tip back", "Better getting-up animation", "Shadows stay on floor"], ["v92", "Air attacks angle down", "Sweeps drop low"], ["v91", "Hit reactions match zone"], ["v90", "Kicks look like kicks", "Kicking leg drawn in front"], ["v89", "Small contact pops", "Burning fist on hit", "Smaller event bursts"], ["v88", "Head, body, leg zones", "Hurtbox viewer (key 0)", "Reach arc removed"], ["v87", "Real punches, straight arm", "Gloves sit on hands", "Big hit circles removed"], ["v86", "Props follow the hand"], ["v85", "Boxing stance", "Hip-driven strikes", "Limbs keep real length"], ["v84", "Floor sink fix", "Survival restart fix", "Esc back fixes"], ["v83", "Knees and elbows bend", "Hit shake only during hit-stop", "Version shown in menus"], ["v82", "Tabbed Training menu", "12 Combo Trials", "Survival mode", "Softer screen flashes"], ["v81", "Story: 32 chapters", "Red health heals back", "Air tech, tech roll, DI", "Combo breaker (S+G)", "Juggle points system", "Training freeze and states", "In-game changelog"], ["v80", "16 chapters, story unlocks"], ["v79", "Charcoal recoloured green"], ["v78", "Balance pass"], ["v77", "Instant replay kill cam"], ["v76", "Netplay and rollback fixes"], ["v75", "Softer hit sprites"], ["v74", "New sounds and font"], ["v73", "Super cut-ins"], ["v72", "Audit fixes, rebalance"], ["v71", "Balance pass"], ["v70", "Unique super mechanics"], ["v69", "Backstory moves, part 3"], ["v68", "Backstory moves, part 2"], ["v67", "Backstory moves, part 1"], ["v66", "Shift dashes"], ["v65", "Kick and victory poses"], ["v64", "New core poses"], ["v63", "Hips join legs"], ["v62", "Wider stance"], ["v61", "Front/back stance"], ["v60", "One input tracker"], ["v59", "Cleaner text"], ["v58", "Outfit details"], ["v57", "Own body colours"], ["v56", "Shorter How to Play"], ["v55", "New touch icons"], ["v54", "Distinct specials per fighter"], ["v53", "Outlined touch buttons"], ["v52", "Line-art touch icons"], ["v51", "Thumb-arc touch layout"], ["v50", "Wide phones keep shape"], ["v49", "Phone fullscreen"], ["v48", "Tap to advance"], ["v47", "Any controller drives P1"], ["v46", "How to Play: touch"], ["v45", "Phone touch controls"], ["v44", "Super keys fixed"], ["v42", "One-key Super, Ultimate, Rage"], ["v41", "Local Versus removed"], ["v40", "Controls table"], ["v39", "Story props"], ["v38", "Charcoal: Jerk Pit Eruption"], ["v37", "Charcoal ult rework"], ["v36", "How to Play update"], ["v35", "Subtler auras"], ["v34", "Per-fighter auras"], ["v33", "First tracked release"]];let clogY=0;
 // ---------- STORY MODE ----------
 // CH idx: rex0 danny(volt)1 brutus2 kira3 sensei4 ember5 shade6 titan7 kingpin8 tommy9 skies10 will11 donna12 ghost13 40oz14 charcoal15 tony16 mammoth17 anvil18 oda19 chairman20 ciclon21 morna22 dambe23 enforcer24 kalari25 lucha26 hana27 tide28 nadia29 bao30 kofi31 ines32 ginga33 kendo34
 const STORY=[
@@ -1129,16 +1129,32 @@ const STORY=[
  {t:'HEAVY HITTERS',p:17,o:18,lv:3,pre:['Mammoth and Greta argue over who leads the assault on the Board tower.','Only one way to settle it on the Circuit.'],post:['Greta wins by an inch. Mammoth swears it was a foot.','The heavies march on the tower together.']},
  {t:'THE AUDIT',p:3,o:8,lv:4,pre:['The Kingpin is the only one who has seen the chairman’s face.','Kira finds him hiding in a parking garage, crown in his lap.'],post:['"Augustus Crane," the Kingpin spits. "He bought me. He’ll buy you."','Kira takes the crown. "He can try."']},
  {t:'WEIGHT CLASS',p:19,o:7,lv:3,pre:['The tower lift only takes so much weight.','Titan and Kenji agree: whoever wins rides up first.'],post:['Kenji wins. Titan takes the stairs, all ninety floors.','At the top, a door with a silver crown on it.']},
- {t:'THE CHAIRMAN',p:0,o:20,lv:4,pre:['Augustus Crane waits behind a desk the size of a car.','"Everyone has a price, champ. Name yours."','Rex takes off his jacket.'],post:['The chairman’s armor cracks down the middle.','The Circuit’s fighters own the Board now. Rex hands the gavel to the kids from Tommy’s gym.']}
+ {t:'THE CHAIRMAN',p:0,o:20,lv:4,pre:['Augustus Crane waits behind a desk the size of a car.','"Everyone has a price, champ. Name yours."','Rex takes off his jacket.'],post:['The chairman’s armor cracks down the middle.','The Circuit’s fighters own the Board now. Rex hands the gavel to the kids from Tommy’s gym.']},
+ {t:'OPEN DOORS',p:0,o:21,lv:0,pre:['With the Board gone, Rex opens the Circuit to anyone who can fight.','First through the door: a shortstop from San Pedro de Macorís with a hundred-mile arm.'],post:['Marisol picks a baseball out of the wall behind Rex’s head.','"Next time I aim," she grins.']},
+ {t:'ISLAND RHYTHM',p:21,o:22,lv:2,pre:['Marisol hears drums from the docks.','A Cape Verdean fisherman named Djoni is dancing on a crate, and nobody can land a hand on him.'],post:['Djoni bows and keeps humming.','"Morabeza," he says. "It means you are welcome here."']},
+ {t:'ONE HAND',p:7,o:23,lv:1,pre:['Zara Okafor fights with one wrapped fist and keeps the other behind her back.','Titan thinks that is an insult. It is not.'],post:['Titan stares at the ceiling.','"One hand," he says. "I felt every finger."']},
+ {t:'PENALTY BOX',p:2,o:24,lv:3,pre:['A hockey enforcer is checking dock workers into crates for fun.','Brutus decides that is his job.'],post:['Mika laughs through a missing tooth.','"Good shift, big guy. Same time tomorrow?"']},
+ {t:'THE LONG REACH',p:4,o:25,lv:2,pre:['Priya Nair is searching every dojo in the city for her missing teacher.','Sensei is the last one on her list.'],post:['Sensei does not know her teacher.','But he knows someone who might.']},
+ {t:'THE MASK',p:9,o:26,lv:3,pre:['Tommy’s gym is double-booked with a masked luchador.','There is only one ring.'],post:['El Relámpago signs Tommy’s poster.','He will not sign anything with his real name.']},
+ {t:'ONE POINT',p:3,o:27,lv:1,pre:['Kim Ha-na missed the Olympics by one point.','She wants Kira to help her find it again.'],post:['Kira limps away. Ha-na is still counting points.','"I scored forty-two," she says. Nobody argues.']},
+ {t:'THE TIDE COMES IN',p:17,o:28,lv:3,pre:['Sione Moana hits so hard every rugby club sent him home.','Mammoth wants to see if the stories are true.'],post:['They both get up slowly.','"True," says Mammoth.']},
+ {t:'ROOFTOP DELIVERY',p:10,o:29,lv:2,pre:['A courier keeps outrunning Skies across the rooftops.','Her name is Nadia Haddad and she has never missed a drop.'],post:['Nadia hands Skies a parcel.','It is addressed to him. It is a rematch flyer.']},
+ {t:'STEEL HEART',p:16,o:30,lv:1,pre:['Tony wants the best noodles in the city.','The cook, Bao, makes every customer earn them.'],post:['Bao slides a bowl across the counter.','"Steel heart, soft hands," he says. "Eat."']},
+ {t:'THE DRUM TALKS',p:11,o:31,lv:3,pre:['Kofi Mensah’s drum is knocking pigeons off the bridge.','Will gets a noise complaint and goes to see.'],post:['Will drops the complaint.','He asks for drum lessons instead.']},
+ {t:'EN GARDE',p:12,o:32,lv:2,pre:['A fencer from Lisbon is beating street fighters with a training foil.','Donna thinks her whip has more reach.'],post:['It does not.','Inês salutes and offers Donna a mask.']},
+ {t:'THE RODA',p:21,o:33,lv:2,pre:['Thiago Souza has a circle of drummers around him in the plaza.','Marisol steps into the roda.'],post:['The crowd claps them both out.','Thiago teaches Marisol the ginga. She teaches him a curveball.']},
+ {t:'NEW BLOOD',p:22,o:34,lv:4,pre:['The first open Circuit final.','Djoni from Praia against Yuki Mori from Kyoto, a kendoka who never misses.','The whole city came to watch.'],post:['Yuki lowers her shinai and bows.','Djoni plays funaná on the arena speakers. Everyone dances. The Circuit belongs to everyone now.']}
 ];
+const TIPS=['Chain L L H on hit for a combo. The last hit gets a name.','Hold BACK to block. Hold DOWN+BACK to block lows.','Tap FORWARD just as a hit lands to PARRY it.','At 50 meter press L+SPECIAL for your SUPER.','At 100 meter press GRAB+SPECIAL for your ULTIMATE.','Press L just before you land to TECH a knockdown.','Grab beats a blocking foe. Tap GRAB to break throws.','Full rage bar? Press H+SPECIAL for RAGE MODE.','Jump-ins get anti-aired. Mix in throws and lows.','Combo hits scale down: big moves first, then juggles.','Training has drills and combo trials for every fighter.','Beat a locked newcomer in Arcade to unlock them.'];let tipN=0,tipT=0;try{tipN=+localStorage.getItem('sba_tips')||0}catch(_){}
 let SM={i:0,ph:'pre',lost:0,on:0},storyBest=0,HBX=false,TFZ=false,TSV=null,TKM=null;
 try{storyBest=+localStorage.getItem('sba_story2')||0}catch(_){}
 // Roster locks: start with the first five story heroes; beat a fighter in story (or reach their chapter) to unlock them
 const STARTERS=[0,3,11,15,9,16];
 // new 14: unlocked by arcade clears ('a',n) or by reaching story chapter n ('s',n)
-const ULK={21:['a',1],22:['s',3],23:['a',2],24:['s',8],25:['a',3],26:['s',14],27:['a',4],28:['s',20],29:['a',5],30:['s',26],31:['a',6],32:['s',32],33:['a',7],34:['s',38]};let arcClears=0;try{arcClears=+localStorage.getItem('sba_aclr')||0}catch(_){}
-function ulkTxt(i){const u=ULK[i];return u[0]==='a'?'CLEAR ARCADE '+u[1]+'x ('+Math.min(arcClears,u[1])+'/'+u[1]+')':'REACH STORY CH. '+u[1]}
-function isLocked(i){if(ULK[i])return storyBest<STORY.length&&(ULK[i][0]==='a'?arcClears<ULK[i][1]:storyBest<ULK[i][1]-1);if(i===8)return !kingpinUnlocked&&storyBest<STORY.length;if(STARTERS.includes(i)||storyBest>=STORY.length)return false;
+const ULK={};for(let i=21;i<=34;i++)ULK[i]=1;let arcClears=0,arcBeat={};try{arcClears=+localStorage.getItem('sba_aclr')||0;arcBeat=JSON.parse(localStorage.getItem('sba_abeat')||'{}')||{}}catch(_){}
+function ulkTxt(i){return 'BEAT IN ARCADE OR STORY CH. '+unlockCh(i)}
+function arcBeatAdd(i){if(ULK[i]&&!arcBeat[i]){arcBeat[i]=1;try{localStorage.setItem('sba_abeat',JSON.stringify(arcBeat))}catch(_){}return 1}return 0}
+function isLocked(i){if(ULK[i]){if(arcBeat[i]||storyBest>=STORY.length)return false;for(let k=0;k<STORY.length;k++)if(STORY[k].o===i&&k<storyBest)return false;return true}if(i===8)return !kingpinUnlocked&&storyBest<STORY.length;if(STARTERS.includes(i)||storyBest>=STORY.length)return false;
  for(let k=0;k<STORY.length;k++){const c=STORY[k];if((c.o===i&&k<storyBest)||(c.p===i&&k<=storyBest))return false}return true}
 function unlockCh(i){for(let k=0;k<STORY.length;k++){const c=STORY[k];if(c.o===i||c.p===i)return k+1}return 0}
 function storyStart(){
@@ -1220,6 +1236,8 @@ function buildArcadeLadder(p1Idx){
  const others=pool.filter(i=>i!==rival&&!HVY.includes(i));
  // deterministic-feeling shuffle so each run is fresh
  for(let i=others.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[others[i],others[j]]=[others[j],others[i]]}
+ // up to 3 still-locked newcomers show up early so every run can unlock someone
+ {const lk=others.filter(i=>ULK[i]&&isLocked(i)).slice(0,3);for(const i of lk)others.splice(others.indexOf(i),1);others.splice(1,0,...lk)}
  const rOpp=rival===p1Idx||rival===8||HVY.includes(rival)?others.pop():rival;
  // 17 bouts: rival 4th, the Board's heavies at 8 / 11 / 14 / 17, then the Kingpin (8) last
  let q=0;const nx=()=>others[q++%others.length],hv=HVY.map(h=>h===p1Idx?nx():h);
@@ -1261,7 +1279,9 @@ const RULES=[
  {n:'GLASS CANNON',d:'Double damage, no chip, faster rounds.'}
 ];
 const RULE=()=>mode===2?(cfg.rule||0):0;
-function newRound(){
+function newRound(){newRound0();if(SURV.on)for(const k of SURV.pk)SPERK[k].f(P1);
+ if(rd===1&&mode!==3&&!NET.on&&tipN<TIPS.length){tipN++;tipT=300;try{localStorage.setItem('sba_tips',tipN)}catch(_){}}}
+function newRound0(){
  const bossMode=isBossLV()&&pick[1]===8;
  curStage=SURV.on?stageRoll:mode===1?(isBossLV()?5:SM.on?[0,1,2,3,4][LV%5]:ARST[LV%ARST.length]):stagePick>=STAGES.length?stageRoll:stagePick;
  PLT=0;PLON=!isBossLV();
@@ -1717,7 +1737,7 @@ function go(f,k,c,i){
   f.fx=['COMMAND!',36];
  }
  if(f===P1){mstC(P1,'atk');if(TR.on&&TR.st==='act'&&TR.ra&&!TR.rx)TR.rx=fr-TR.ra}
- if(f===P1&&mode!==2){HB[k]++;if(f.y<floorOf(f)-3)HB.air++}
+ if(f===P1&&mode!==2){HB[k]++;if(f.y<floorOf(f)-3)HB.air++;if(f.cr)HB.low++}
  {const CL=COMBOS[f.ch.id]||[],ex=x=>x.seq.length===cseq.length&&x.seq.every((t,j)=>t===cseq[j]);
   const cm=CL.find(ex)||(!CL.some(x=>x.seq.length>cseq.length&&cseq.every((t,j)=>x.seq[j]===t))&&CL.find(x=>x.seq.length===cseq.length&&x.seq.every((t,j)=>tokOk(t,cseq[j]))));
   const pre=!cm&&(COMBOS[f.ch.id]||[]).some(c=>c.seq.length>cseq.length&&cseq.every((t,j)=>tokOk(c.seq[j],t)));
@@ -1851,31 +1871,31 @@ const MECH=[
  {id:'crumple',n:'Crumple',d:'Grounded foe slowly folds over with long hitstun.',w:'rex.H,tommy.H,anvil.H',on:{hit:(f,o)=>{if(!MXA(o)){o.stun=Math.max(o.stun,46);o.vx*=.2;MXT(o,'CRUMPLE!','#ff8866')}}}},
  {id:'spinkd',n:'Spin Knockdown',d:'Spins the foe into a hard knockdown.',w:'danny.H',on:{hit:(f,o)=>{o.hkd=1;o.spin=28;if(!MXA(o)){o.lz=1;o.vy=-6;o.y=floorOf(o)-1}}}},
  {id:'hkd',n:'Hard Knockdown',d:'Foe cannot tech the landing.',w:'brutus.G,will.G,anvil.G',on:{hit:(f,o)=>{o.hkd=1}}},
- {id:'stagger',n:'Stagger',d:'Foe stumbles back with extra stun.',w:'fortyoz.H,rex.L',on:{hit:(f,o,m,c)=>{o.stun+=8;o.vx=c.fc*7}}},
+ {id:'stagger',n:'Stagger',d:'Foe stumbles back with extra stun.',w:'fortyoz.H,rex.L,dambe.H',on:{hit:(f,o,m,c)=>{o.stun+=8;o.vx=c.fc*7}}},
  {id:'pull',n:'Pull-In',d:'Yanks the foe toward you on hit.',w:'donna.S,kira.S',on:{hit:(f,o,m,c)=>{o.vx=-c.fc*6}}},
- {id:'swap',n:'Cross-Under',d:'Swaps sides with the foe on hit.',w:'shade.H',on:{hit:(f,o,m,c)=>{o.x=Math.max(40,Math.min(W-40,f.x-c.fc*44))}}},
- {id:'skyl',n:'Sky Launch',d:'Launches the foe extra high.',w:'sensei.AS,kira.H',on:{hit:(f,o)=>{o.lz=1;o.vy=-15;o.y=Math.min(o.y,floorOf(o)-1)}}},
- {id:'spike',n:'Meteor Spike',d:'Slams an airborne foe straight down.',w:'rex.AS,tommy.AH',on:{hit:(f,o)=>{if(MXA(o)){o.vy=16;MXT(o,'SPIKE!','#ffdd33')}}}},
+ {id:'swap',n:'Cross-Under',d:'Swaps sides with the foe on hit.',w:'shade.H,ginga.SUP',on:{hit:(f,o,m,c)=>{o.x=Math.max(40,Math.min(W-40,f.x-c.fc*44))}}},
+ {id:'skyl',n:'Sky Launch',d:'Launches the foe extra high.',w:'sensei.AS,kira.H,lucha.H',on:{hit:(f,o)=>{o.lz=1;o.vy=-15;o.y=Math.min(o.y,floorOf(o)-1)}}},
+ {id:'spike',n:'Meteor Spike',d:'Slams an airborne foe straight down.',w:'rex.AS,tommy.AH,lucha.AH',on:{hit:(f,o)=>{if(MXA(o)){o.vy=16;MXT(o,'SPIKE!','#ffdd33')}}}},
  {id:'otg',n:'Off The Ground',d:'Can hit a knocked-down foe and scoops them up.',w:'titan.L,brutus.L',on:{hit:(f,o)=>{if(o.wasDown){o.lz=1;o.vy=-6;MXT(o,'OTG!','#ffaa55')}}}},
- {id:'splat',n:'Wall Splat',d:'Near a wall the foe sticks to it, open for a follow-up.',w:'will.H,titan.H',on:{hit:(f,o)=>{if(MXW(o)){MXS(o,'splat',30);o.stun=Math.max(o.stun,40);o.vx=0;o.vy=0;MXT(o,'WALL SPLAT!','#fff')}}}},
+ {id:'splat',n:'Wall Splat',d:'Near a wall the foe sticks to it, open for a follow-up.',w:'will.H,titan.H,enforcer.H',on:{hit:(f,o)=>{if(MXW(o)){MXS(o,'splat',30);o.stun=Math.max(o.stun,40);o.vx=0;o.vy=0;MXT(o,'WALL SPLAT!','#fff')}}}},
  {id:'pop',n:'Pop-Up',d:'Pops the foe into a small hop.',w:'volt.L,danny.L',on:{hit:(f,o)=>{if(!MXA(o)){o.lz=1;o.vy=-6;o.y=floorOf(o)-1}}}},
  {id:'drag',n:'Drag Down',d:'Pulls an airborne foe down to a standing stun.',w:'ghost.H',on:{hit:(f,o)=>{if(MXA(o)){o.y=floorOf(o);o.vy=0;o.lz=0;o.stun=Math.max(o.stun,26);MXT(o,'DRAGGED DOWN','#c9f')}}}},
- {id:'float',n:'Float',d:'Foe falls slowly for a moment: free juggle time.',w:'danny.S,ghost.AS',on:{hit:(f,o)=>{MXS(o,'float',45)}}},
- {id:'slide',n:'Long Slide',d:'Sends a grounded foe skidding across the floor.',w:'kira.L,charcoal.H',on:{hit:(f,o,m,c)=>{if(!MXA(o))o.vx=c.fc*12}}},
+ {id:'float',n:'Float',d:'Foe falls slowly for a moment: free juggle time.',w:'danny.S,ghost.AS,ginga.S',on:{hit:(f,o)=>{MXS(o,'float',45)}}},
+ {id:'slide',n:'Long Slide',d:'Sends a grounded foe skidding across the floor.',w:'kira.L,charcoal.H,kalari.S',on:{hit:(f,o,m,c)=>{if(!MXA(o))o.vx=c.fc*12}}},
  {id:'lift',n:'Levitate',d:'Lifts the foe gently into the air.',w:'sensei.AH',on:{hit:(f,o)=>{o.lz=1;o.vy=-4;o.y=Math.min(o.y,floorOf(o)-1);MXS(o,'float',30)}}},
  {id:'tumble',n:'Tumble',d:'Airborne foe tumbles with extra stun.',w:'kira.AH',on:{hit:(f,o,m,c)=>{if(MXA(o)){o.stun+=8;o.vx=c.fc*4;o.spin=20}}}},
  {id:'vacuum',n:'Vacuum',d:'Sucks the foe in while the move is active.',w:'danny.ULT,volt.ULT',on:{act:(f,o)=>{if(MXF(f)&&Math.abs(o.x-f.x)<220&&Math.abs(o.x-f.x)>50&&o.st!=='grabbed')o.x+=Math.sign(f.x-o.x)*2}}},
- {id:'refresh',n:'Juggle Refresh',d:'Gives back some juggle points: longer air combos.',w:'tommy.L,rex.AL',on:{hit:(f,o)=>{o.jgp=Math.max(0,(o.jgp||0)-4)}}},
- {id:'carry',n:'Corner Carry',d:'Drives you and the foe toward the wall.',w:'titan.S,brutus.H,oda.H',on:{hit:(f,o,m,c)=>{f.vx+=c.fc*4;o.vx=c.fc*7}}},
+ {id:'refresh',n:'Juggle Refresh',d:'Gives back some juggle points: longer air combos.',w:'tommy.L,rex.AL,hana.AH',on:{hit:(f,o)=>{o.jgp=Math.max(0,(o.jgp||0)-4)}}},
+ {id:'carry',n:'Corner Carry',d:'Drives you and the foe toward the wall.',w:'titan.S,brutus.H,oda.H,enforcer.S',on:{hit:(f,o,m,c)=>{f.vx+=c.fc*4;o.vx=c.fc*7}}},
  // status effects on the foe
- {id:'poison',n:'Poison',d:'Drains 1 HP every 20 frames for 4 seconds. Cannot K.O.',w:'donna.L,donna.SUP',on:{hit:(f,o)=>{MXS(o,'poison',240);MXT(o,'POISONED','#7CFC8A')}}},
- {id:'bleed',n:'Bleed',d:'Foe loses HP while moving for 3 seconds.',w:'shade.L,shade.AL',on:{hit:(f,o)=>{MXS(o,'bleed',180)}}},
+ {id:'poison',n:'Poison',d:'Drains 1 HP every 20 frames for 4 seconds. Cannot K.O.',w:'donna.L,donna.SUP,kalari.H',on:{hit:(f,o)=>{MXS(o,'poison',240);MXT(o,'POISONED','#7CFC8A')}}},
+ {id:'bleed',n:'Bleed',d:'Foe loses HP while moving for 3 seconds.',w:'shade.L,shade.AL,ines.S',on:{hit:(f,o)=>{MXS(o,'bleed',180)}}},
  {id:'burn',n:'Ignite',d:'Sets the foe on fire.',w:'ember.H,charcoal.S',on:{hit:(f,o)=>{o.burnT=Math.max(o.burnT||0,180)}}},
  {id:'freeze',n:'Freeze',d:'Foe is frozen solid for half a second.',w:'sensei.H',on:{hit:(f,o)=>{MXS(o,'freeze',28);MXT(o,'FROZEN!','#bfe9ff')}}},
- {id:'dizzy',n:'Dizzy Meter',d:'Builds stun; at 100 the foe is dizzied.',w:'rex.S,tommy.S,fortyoz.L',on:{hit:(f,o)=>{o.dz=(o.dz||0)+25;if(o.dz>=100){o.dz=0;o.stun=Math.max(o.stun,80);MXT(o,'DIZZIED!','#ffdd33')}}}},
- {id:'slow',n:'Slow',d:'Foe moves at half speed.',w:'sensei.L',on:{hit:(f,o)=>{o.slowT=Math.max(o.slowT||0,150)}}},
+ {id:'dizzy',n:'Dizzy Meter',d:'Builds stun; at 100 the foe is dizzied.',w:'rex.S,tommy.S,fortyoz.L,kofi.H',on:{hit:(f,o)=>{o.dz=(o.dz||0)+25;if(o.dz>=100){o.dz=0;o.stun=Math.max(o.stun,80);MXT(o,'DIZZIED!','#ffdd33')}}}},
+ {id:'slow',n:'Slow',d:'Foe moves at half speed.',w:'sensei.L,kofi.SUP',on:{hit:(f,o)=>{o.slowT=Math.max(o.slowT||0,150)}}},
  {id:'confuse',n:'Confuse',d:'Foe\'s left and right are swapped.',w:'fortyoz.S',on:{hit:(f,o)=>{o.confT=Math.max(o.confT||0,150)}}},
- {id:'mark',n:'Mark',d:'Marked foe takes extra throw damage.',w:'kingpin.L',on:{hit:(f,o)=>{o.markT=Math.max(o.markT||0,200)}}},
+ {id:'mark',n:'Mark',d:'Marked foe takes extra throw damage.',w:'kingpin.L,lucha.S',on:{hit:(f,o)=>{o.markT=Math.max(o.markT||0,200)}}},
  {id:'silence',n:'Silence',d:'Foe cannot use Special, Super or Ultimate for 3 seconds.',w:'will.S,ghost.L',on:{hit:(f,o)=>{MXS(o,'silence',180);MXT(o,'SILENCED','#aab')}}},
  {id:'seal',n:'Jump Seal',d:'Foe cannot jump for 2.5 seconds.',w:'donna.H,will.L',on:{hit:(f,o)=>{MXS(o,'seal',150)}}},
  {id:'weaken',n:'Weaken',d:'Foe deals 25% less damage.',w:'ghost.S,kingpin.S',on:{hit:(f,o)=>{MXS(o,'weak',200);MXT(o,'WEAKENED','#99a')}}},
@@ -1884,71 +1904,71 @@ const MECH=[
  {id:'mdrain',n:'Meter Drain',d:'Steals 15 meter.',w:'kingpin.G,volt.S,chairman.L',on:{hit:(f,o)=>{const q=Math.min(15,o.mt||0);o.mt-=q;f.mt=Math.min(100,(f.mt||0)+q)}}},
  {id:'rdrain',n:'Rage Drain',d:'Burns 25 of the foe\'s rage.',w:'sensei.G',on:{hit:(f,o)=>{o.rg=Math.max(0,(o.rg||0)-25)}}},
  {id:'gcrush',n:'Guard Crush',d:'Cracks the foe\'s guard meter on hit or block.',w:'brutus.S,titan.ULT',on:{hit:(f,o)=>{o.grd=Math.max(1,(o.grd||100)-25)},blk:(f,o)=>{o.grd=Math.max(1,(o.grd||100)-25)}}},
- {id:'legs',n:'Leg Lock',d:'Foe cannot dash.',w:'tommy.G,kira.G',on:{hit:(f,o)=>{MXS(o,'legs',150)}}},
+ {id:'legs',n:'Leg Lock',d:'Foe cannot dash.',w:'tommy.G,kira.G,bao.SUP',on:{hit:(f,o)=>{MXS(o,'legs',150)}}},
  {id:'shock',n:'Delayed Shock',d:'A jolt hits again half a second later.',w:'volt.H,will.SUP',on:{hit:(f,o)=>{MXS(o,'shock',30);o.shkBy=f}}},
  {id:'fear',n:'Intimidate',d:'Foe cannot walk forward.',w:'brutus.SUP,kingpin.ULT',on:{hit:(f,o)=>{MXS(o,'fear',120);MXT(o,'INTIMIDATED','#f55')}}},
- {id:'snare',n:'Snare',d:'Roots the foe in place.',w:'donna.AS,will.AS',on:{hit:(f,o)=>{MXS(o,'snare',40)}}},
+ {id:'snare',n:'Snare',d:'Roots the foe in place.',w:'donna.AS,will.AS,bao.S',on:{hit:(f,o)=>{MXS(o,'snare',40)}}},
  {id:'curse',n:'Curse',d:'The foe\'s next hit taken deals 50% more.',w:'ghost.G',on:{hit:(f,o)=>{MXS(o,'curse',600);MXT(o,'CURSED','#c9f')}}},
  {id:'bomb',n:'Time Bomb',d:'Plants a charge that blows 1.5 seconds later.',w:'ember.S,ember.G',on:{hit:(f,o)=>{MXS(o,'bomb',90);o.bmBy=f}}},
  {id:'leech',n:'Leech',d:'Siphons 1 HP every half second to you.',w:'ghost.SUP,shade.G',on:{hit:(f,o)=>{MXS(o,'leech',180);o.lcBy=f}}},
  {id:'chill',n:'Chill',d:'Foe\'s attacks start 3 frames slower.',w:'sensei.SUP',on:{hit:(f,o)=>{MXS(o,'chill',150)}}},
  {id:'tag',n:'Hunter\'s Tag',d:'Your projectiles deal +25% to the tagged foe.',w:'volt.G,will.H',on:{hit:(f,o)=>{MXS(o,'tag',300);o.tgBy=f}}},
  // buffs for the attacker on hit
- {id:'lifesteal',n:'Lifesteal',d:'Heals 30% of the damage dealt.',w:'shade.S',on:{hit:(f,o,m,c)=>{f.hp=Math.min(f.maxHp,f.hp+Math.max(1,R(c.dm*.3)))}}},
+ {id:'lifesteal',n:'Lifesteal',d:'Heals 30% of the damage dealt.',w:'shade.S,bao.H',on:{hit:(f,o,m,c)=>{f.hp=Math.min(f.maxHp,f.hp+Math.max(1,R(c.dm*.3)))}}},
  {id:'surge',n:'Meter Surge',d:'+8 meter on hit.',w:'volt.AL,rex.H',on:{hit:f=>{f.mt=Math.min(100,(f.mt||0)+8)}}},
  {id:'ragex',n:'Rage Build',d:'+10 rage on hit.',w:'brutus.AL,fortyoz.G',on:{hit:f=>{if(!f.rage)f.rg=Math.min(100,(f.rg||0)+10)}}},
- {id:'heal',n:'Second Breath',d:'Heals 3 HP on hit.',w:'rex.AH,tony.L',on:{hit:f=>{f.hp=Math.min(f.maxHp,f.hp+3)}}},
- {id:'haste',n:'Haste',d:'You move faster for 2.5 seconds.',w:'kira.AL,tony.S',on:{hit:f=>{MXS(f,'haste',150)}}},
+ {id:'heal',n:'Second Breath',d:'Heals 3 HP on hit.',w:'rex.AH,tony.L,ciclon.H',on:{hit:f=>{f.hp=Math.min(f.maxHp,f.hp+3)}}},
+ {id:'haste',n:'Haste',d:'You move faster for 2.5 seconds.',w:'kira.AL,tony.S,morna.S',on:{hit:f=>{MXS(f,'haste',150)}}},
  {id:'power',n:'Power Charge',d:'Your next attack deals 20% more.',w:'titan.AL,tony.H',on:{hit:f=>{MXS(f,'power',300)}}},
  {id:'focus',n:'Focus',d:'Doubles your meter gain for 3 seconds.',w:'sensei.AL',on:{hit:f=>{MXS(f,'focus',180);f.pmt=f.mt}}},
  {id:'regen',n:'Regeneration',d:'Heals 1 HP every half second for 3 seconds.',w:'tony.SUP,charcoal.L',on:{hit:f=>{MXS(f,'regen',180)}}},
  {id:'iron',n:'Iron Skin',d:'You take 20% less damage for 3 seconds.',w:'titan.SUP,brutus.AS,chairman.SUP',on:{hit:f=>{MXS(f,'iron',180)}}},
- {id:'momentum',n:'Momentum',d:'Each hit in a combo stacks +5% damage (max 5).',w:'tommy.AL,kira.ULT',on:{hit:f=>{f.mom=Math.min(5,(f.mom||0)+1)},mul:f=>1+.05*(f.mom||0)}},
+ {id:'momentum',n:'Momentum',d:'Each hit in a combo stacks +5% damage (max 5).',w:'tommy.AL,kira.ULT,hana.L',on:{hit:f=>{f.mom=Math.min(5,(f.mom||0)+1)},mul:f=>1+.05*(f.mom||0)}},
  {id:'retreat',n:'Hit and Run',d:'Hops back after the hit.',w:'kira.AS,shade.AS',on:{hit:(f,o,m,c)=>{if(!MXA(f))f.vx=-c.fc*6}}},
  {id:'lunge',n:'Lunge',d:'Surges forward as it starts.',w:'tommy.SUP,charcoal.G',on:{start:f=>{if(!MXA(f))f.vx=f.face*7}}},
- {id:'track',n:'Homing',d:'Turns and closes distance during startup.',w:'shade.SUP,tony.ULT',on:{act:(f,o)=>{if(f.mv&&f.t<f.mv.s){f.face=o.x>f.x?1:-1;if(Math.abs(o.x-f.x)>60)f.x+=f.face*1.5}}}},
- {id:'fcancel',n:'Free Cancel',d:'Recovery is cut on hit: act straight away.',w:'tony.AL,danny.AL',on:{hit:f=>{if(f.mv)f.mv.upc=1}}},
- {id:'dashc',n:'Dash Cancel',d:'Dashes through after the hit.',w:'kira.SUP',on:{hit:(f,o,m,c)=>{if(f.mv&&f.mv.t!=='proj'){f.mv.upc=1;f.vx=c.fc*8}}}},
+ {id:'track',n:'Homing',d:'Turns and closes distance during startup.',w:'shade.SUP,tony.ULT,ciclon.SUP',on:{act:(f,o)=>{if(f.mv&&f.t<f.mv.s){f.face=o.x>f.x?1:-1;if(Math.abs(o.x-f.x)>60)f.x+=f.face*1.5}}}},
+ {id:'fcancel',n:'Free Cancel',d:'Recovery is cut on hit: act straight away.',w:'tony.AL,danny.AL,hana.S',on:{hit:f=>{if(f.mv)f.mv.upc=1}}},
+ {id:'dashc',n:'Dash Cancel',d:'Dashes through after the hit.',w:'kira.SUP,nadia.H',on:{hit:(f,o,m,c)=>{if(f.mv&&f.mv.t!=='proj'){f.mv.upc=1;f.vx=c.fc*8}}}},
  // defensive properties while you are in the move
- {id:'hyper',n:'Hyper Armor',d:'Absorbs every hit during active frames (takes half damage).',w:'titan.ULT,brutus.ULT,mammoth.ULT',on:{def:(o,f,m)=>MXF(o)?'armor':0}},
- {id:'sarmor',n:'Super Armor',d:'Absorbs the first hit during startup.',w:'brutus.H,fortyoz.S,mammoth.H,oda.S',on:{def:(o,f,m)=>o.mv&&o.t<o.mv.s&&!o.arU?(o.arU=1,'armor'):0}},
- {id:'iframe',n:'Invincible Start',d:'Cannot be hit for the first frames.',w:'rex.H,ember.SUP',on:{def:(o,f,m)=>o.mv&&o.t<=o.mv.s?'miss':0}},
+ {id:'hyper',n:'Hyper Armor',d:'Absorbs every hit during active frames (takes half damage).',w:'titan.ULT,brutus.ULT,mammoth.ULT,tide.S',on:{def:(o,f,m)=>MXF(o)?'armor':0}},
+ {id:'sarmor',n:'Super Armor',d:'Absorbs the first hit during startup.',w:'brutus.H,fortyoz.S,mammoth.H,oda.S,dambe.S',on:{def:(o,f,m)=>o.mv&&o.t<o.mv.s&&!o.arU?(o.arU=1,'armor'):0}},
+ {id:'iframe',n:'Invincible Start',d:'Cannot be hit for the first frames.',w:'rex.H,ember.SUP,kendo.S',on:{def:(o,f,m)=>o.mv&&o.t<=o.mv.s?'miss':0}},
  {id:'projinv',n:'Projectile Invuln',d:'Passes through projectiles.',w:'kira.S,danny.SUP',on:{def:(o,f,m)=>m.t==='proj'||m.t==='burst'?'miss':0}},
- {id:'lowcrush',n:'Low Crush',d:'Hops over low attacks.',w:'kira.H,tommy.H',on:{def:(o,f,m)=>m.lo||m.swp?'miss':0}},
+ {id:'lowcrush',n:'Low Crush',d:'Hops over low attacks.',w:'kira.H,tommy.H,morna.SUP',on:{def:(o,f,m)=>m.lo||m.swp?'miss':0}},
  {id:'highcrush',n:'High Crush',d:'Ducks under high attacks.',w:'charcoal.L,danny.H',on:{def:(o,f,m)=>m.hi?'miss':0}},
  {id:'gpoint',n:'Guard Point',d:'Blocks hits automatically during startup.',w:'will.L,sensei.H',on:{def:(o,f,m)=>o.mv&&o.t<o.mv.s?'guard':0}},
  {id:'reflect',n:'Reflector',d:'Bounces projectile damage back at the thrower.',w:'sensei.ULT,will.ULT',on:{def:(o,f,m)=>MXF(o)&&(m.t==='proj')?'reflect':0}},
  {id:'absorb',n:'Absorb',d:'Eats projectiles for +15 meter.',w:'volt.SUP,ember.ULT',on:{def:(o,f,m)=>m.t==='proj'||m.t==='burst'?'absorb':0}},
- {id:'counterx',n:'Big Counter',d:'Counter-hits deal 50% more instead of 20%.',w:'rex.L,sensei.L',on:{mul:(f,o,m,c)=>c.ctr===1?1.25:1}},
- {id:'riposte',n:'Riposte',d:'+40% damage right after you parry.',w:'sensei.H,tony.H',on:{mul:f=>fr-(f.pryT??-99)<40?1.4:1}},
- {id:'unflinch',n:'Unflinching',d:'You are not pushed back on hit.',w:'titan.H,brutus.S',on:{hit:f=>{f.vx=0}}},
+ {id:'counterx',n:'Big Counter',d:'Counter-hits deal 50% more instead of 20%.',w:'rex.L,sensei.L,ines.L',on:{mul:(f,o,m,c)=>c.ctr===1?1.25:1}},
+ {id:'riposte',n:'Riposte',d:'+40% damage right after you parry.',w:'sensei.H,tony.H,ines.H',on:{mul:f=>fr-(f.pryT??-99)<40?1.4:1}},
+ {id:'unflinch',n:'Unflinching',d:'You are not pushed back on hit.',w:'titan.H,brutus.S,enforcer.SUP',on:{hit:f=>{f.vx=0}}},
  {id:'wakeinv',n:'Wake-Up Reversal',d:'Invincible startup when used right after getting up.',w:'rex.S,charcoal.SUP',on:{start:f=>{if(f.wk>0)f.invT=Math.max(f.invT||0,(f.mv?f.mv.s:6)+2)}}},
  {id:'rguard',n:'Recovery Guard',d:'Recovery frames auto-block.',w:'will.S,titan.S',on:{def:(o,f,m)=>o.mv&&o.t>o.mv.s+o.mv.a?'guard':0}},
- {id:'evade',n:'Evasive Step',d:'Strikes miss during the first 6 frames.',w:'shade.L,ghost.L',on:{def:(o,f,m)=>o.t<6&&m.t!=='proj'?'miss':0}},
+ {id:'evade',n:'Evasive Step',d:'Strikes miss during the first 6 frames.',w:'shade.L,ghost.L,nadia.S,ginga.H',on:{def:(o,f,m)=>o.t<6&&m.t!=='proj'?'miss':0}},
  // situational damage
  {id:'backstab',n:'Backstab',d:'+25% when hitting a foe from behind.',w:'shade.H,ghost.H',on:{mul:(f,o,m,c)=>o.face===c.fc?1.25:1}},
- {id:'execute',n:'Execution',d:'+50% against a foe under 20% HP.',w:'shade.ULT,kingpin.ULT,chairman.ULT',on:{mul:(f,o)=>o.hp<o.maxHp*.2?1.5:1}},
+ {id:'execute',n:'Execution',d:'+50% against a foe under 20% HP.',w:'shade.ULT,kingpin.ULT,chairman.ULT,kendo.ULT',on:{mul:(f,o)=>o.hp<o.maxHp*.2?1.5:1}},
  {id:'desperate',n:'Desperation',d:'+25% while you are under 25% HP.',w:'fortyoz.ULT,rex.ULT',on:{mul:f=>f.hp<f.maxHp*.25?1.25:1}},
  {id:'cornered',n:'Cornered',d:'+15% when the foe is near a wall.',w:'brutus.G,titan.L',on:{mul:(f,o)=>MXW(o)?1.15:1}},
  {id:'antiair',n:'Anti-Air',d:'+20% against airborne foes.',w:'sensei.L,will.L',on:{mul:(f,o,m,c)=>c.air?1.2:1}},
  {id:'pound',n:'Ground Pound',d:'+20% against crouching foes.',w:'brutus.AH,fortyoz.AH',on:{mul:(f,o)=>o.cr?1.2:1}},
- {id:'pierce',n:'Pierce',d:'30% of the damage goes through block.',w:'shade.SUP,kingpin.SUP',on:{blk:(f,o,m)=>{o.hp=Math.max(1,o.hp-Math.max(1,R(m.d*.3)))}}},
+ {id:'pierce',n:'Pierce',d:'30% of the damage goes through block.',w:'shade.SUP,kingpin.SUP,ciclon.S',on:{blk:(f,o,m)=>{o.hp=Math.max(1,o.hp-Math.max(1,R(m.d*.3)))}}},
  {id:'chip',n:'Heavy Chip',d:'+4 chip damage on block.',w:'ember.L,charcoal.H',on:{blk:(f,o)=>{o.hp=Math.max(1,o.hp-4)}}},
- {id:'gshatter',n:'Guard Shatter',d:'Blocking it costs 30 guard.',w:'fortyoz.H,kingpin.H',on:{blk:(f,o)=>{o.grd=Math.max(1,(o.grd||100)-30)}}},
+ {id:'gshatter',n:'Guard Shatter',d:'Blocking it costs 30 guard.',w:'fortyoz.H,kingpin.H,tide.H',on:{blk:(f,o)=>{o.grd=Math.max(1,(o.grd||100)-30)}}},
  {id:'ftrap',n:'Frame Trap',d:'Recovers 6 frames faster when blocked.',w:'tommy.L,tony.L',on:{blk:f=>{if(f.st==='atk'&&f.mv)f.t+=6}}},
- {id:'spacer',n:'Spacer',d:'Pushes the foe far away on block.',w:'will.AH,danny.L',on:{blk:(f,o,m,c)=>{o.vx=c.fc*9}}},
+ {id:'spacer',n:'Spacer',d:'Pushes the foe far away on block.',w:'will.AH,danny.L,kalari.L',on:{blk:(f,o,m,c)=>{o.vx=c.fc*9}}},
  {id:'bpull',n:'Block Pull',d:'Drags the foe in on block.',w:'donna.L,kira.L',on:{blk:(f,o,m,c)=>{o.vx=-c.fc*3}}},
  // extra hits and effects
  {id:'echo',n:'Echo Hit',d:'An echo strikes again 18 frames later for 40%.',w:'ghost.S,sensei.SUP',on:{hit:(f,o,m,c)=>{MXS(o,'echo',18);o.ecD=Math.max(1,R(c.dm*.4));o.ecBy=f}}},
- {id:'dtap',n:'Double Tap',d:'A second hit lands 6 frames later for 30%.',w:'tony.AH,rex.L',on:{hit:(f,o,m,c)=>{MXS(o,'echo',6);o.ecD=Math.max(1,R(c.dm*.3));o.ecBy=f}}},
- {id:'wave',n:'Shockwave',d:'If it whiffs, a floor ripple still hits a grounded foe in front.',w:'titan.AS,brutus.SUP',on:{act:(f,o)=>{const m=f.mv;if(m&&f.t===m.s+m.a&&!f.hit&&!MXA(o)&&(o.x-f.x)*f.face>0&&Math.abs(o.x-f.x)<220&&o.st!=='down'&&o.st!=='ko'){addFx(o.x,floorOf(o),'#ffaa55',60,'ring');take(f,o,5,14,4,0,f.face)}}}},
- {id:'tremor',n:'Tremor',d:'Shakes the floor: grounded foe is stunned 6 frames longer.',w:'brutus.AS,fortyoz.AS,oda.AS,mammoth.AS',on:{hit:(f,o)=>{if(cfg.shake)shk=Math.max(shk,8);if(!MXA(o))o.stun+=6}}},
- {id:'blink',n:'Blink Strike',d:'Teleports behind the foe after the hit.',w:'ghost.AL,shade.S',on:{hit:(f,o,m,c)=>{f.x=Math.max(40,Math.min(W-40,o.x+c.fc*50));f.face=-c.fc}}},
+ {id:'dtap',n:'Double Tap',d:'A second hit lands 6 frames later for 30%.',w:'tony.AH,rex.L,morna.L',on:{hit:(f,o,m,c)=>{MXS(o,'echo',6);o.ecD=Math.max(1,R(c.dm*.3));o.ecBy=f}}},
+ {id:'wave',n:'Shockwave',d:'If it whiffs, a floor ripple still hits a grounded foe in front.',w:'titan.AS,brutus.SUP,kofi.S',on:{act:(f,o)=>{const m=f.mv;if(m&&f.t===m.s+m.a&&!f.hit&&!MXA(o)&&(o.x-f.x)*f.face>0&&Math.abs(o.x-f.x)<220&&o.st!=='down'&&o.st!=='ko'){addFx(o.x,floorOf(o),'#ffaa55',60,'ring');take(f,o,5,14,4,0,f.face)}}}},
+ {id:'tremor',n:'Tremor',d:'Shakes the floor: grounded foe is stunned 6 frames longer.',w:'brutus.AS,fortyoz.AS,oda.AS,mammoth.AS,tide.AS',on:{hit:(f,o)=>{if(cfg.shake)shk=Math.max(shk,8);if(!MXA(o))o.stun+=6}}},
+ {id:'blink',n:'Blink Strike',d:'Teleports behind the foe after the hit.',w:'ghost.AL,shade.S,nadia.SUP',on:{hit:(f,o,m,c)=>{f.x=Math.max(40,Math.min(W-40,o.x+c.fc*50));f.face=-c.fc}}},
  {id:'timestop',n:'Time Stop',d:'Huge hit-stop for a dramatic impact.',w:'kingpin.S,sensei.ULT',on:{hit:()=>{hs=Math.max(hs,20)}}},
  {id:'slomo',n:'Slow-Mo Finish',d:'A K.O. with it plays in slow motion.',w:'rex.ULT,tommy.ULT',on:{hit:(f,o)=>{if(o.hp<=0)slo=Math.max(slo,80)}}},
- {id:'crit',n:'Critical Hit',d:'10% chance to deal double damage.',w:'fortyoz.L,charcoal.AL',on:{mul:(f,o)=>VR()<.1?(MXT(o,'CRITICAL!','#ff3355'),2):1}},
+ {id:'crit',n:'Critical Hit',d:'10% chance to deal double damage.',w:'fortyoz.L,charcoal.AL,dambe.ULT',on:{mul:(f,o)=>VR()<.1?(MXT(o,'CRITICAL!','#ff3355'),2):1}},
  {id:'extend',n:'Combo Extender',d:'+6 frames of hitstun.',w:'charcoal.AH,ember.AL',on:{hit:(f,o)=>{o.stun+=6}}},
- {id:'priority',n:'Heavy Priority',d:'Light attacks cannot interrupt its active frames.',w:'titan.H,fortyoz.H',on:{def:(o,f,m)=>MXF(o)&&f.k==='L'&&m.t!=='proj'?'armor':0}},
+ {id:'priority',n:'Heavy Priority',d:'Light attacks cannot interrupt its active frames.',w:'titan.H,fortyoz.H,kendo.H',on:{def:(o,f,m)=>MXF(o)&&f.k==='L'&&m.t!=='proj'?'armor':0}},
  {id:'veil',n:'Smoke Veil',d:'The next hit you take within 1.5 seconds deals half.',w:'charcoal.AS,ember.AS',on:{hit:f=>{MXS(f,'veil',90)}}},
  {id:'barrier',n:'Barrier',d:'Gain a shield that soaks the next 10 damage.',w:'kingpin.AL,will.AL',on:{hit:f=>{f.shd=10;MXS(f,'shield',600)}}},
  {id:'revenge',n:'Revenge',d:'+30% if you were hit in the last second.',w:'tony.S,ember.H',on:{mul:f=>fr-(f.lhT??-99)<60?1.3:1}}
@@ -2310,7 +2330,7 @@ function ai(f,o){
  const adaptBlk=Math.min(.35,atkH*.012)*react;
  if(o.st==='atk'&&o.t>=rf-3&&ad<135&&a.m<blkChance+adaptBlk){
   if(f.ch.id==='sensei'&&f.scd===0&&hasSp&&Math.random()<.25)i.pS=1;
-  else{i[bk]=1;if(a.m<.14)i.d=1}
+  else{i[bk]=1;if(o.mv&&o.mv.lo||a.m<.14+Math.min(.3,HB.low*.015))i.d=1}
  }
  else if(ad>f.ch.H.w+14){
   if(f.ch.rng&&f.scd===0&&hasSp&&ad>165&&Math.random()<(df===2?.06:.035))i.pS=1;
@@ -2346,7 +2366,7 @@ function confirmCharSelect(){
  aud.sfx('ok');
  if(mode===2&&who===0){who=1;return}
  who=0;
- if(mode===1&&SURV.on){SURV.n=0;SURV.hp=0;survNext();return}
+ if(mode===1&&SURV.on){SURV.n=0;SURV.hp=0;SURV.pk=[];survNext();return}
  if(mode===1){
   opp=buildArcadeLadder(pick[0]);
   LV=0;continues=0;
@@ -2395,9 +2415,10 @@ function selU(){
  const LST=kingpinUnlocked?[...ROSTER,8]:ROSTER,ix=Math.max(0,LST.indexOf(cur));
  const lt=pr.KeyA||pr.ArrowLeft||padP('pl'),rt=pr.KeyD||pr.ArrowRight||padP('pr');
  const up=pr.KeyW||pr.ArrowUp||padP('pu'),dn=pr.KeyS||pr.ArrowDown||padP('pd');
+ if(pr.KeyQ||pr.KeyE){const ri=Math.max(0,ROSTER.indexOf(cur)),n=Math.ceil(ROSTER.length/18),pg=((ri/18|0)+(pr.KeyE?1:n-1))%n;cur=ROSTER[Math.min(ROSTER.length-1,pg*18+ri%18)];aud.sfx('move')}
  if(lt){cur=LST[(ix-1+LST.length)%LST.length];aud.sfx('move')}
  if(rt){cur=LST[(ix+1)%LST.length];aud.sfx('move')}
- if(up||dn){const ri=ROSTER.indexOf(cur);const nn=(ri+(up?-12:12)+36)%36;cur=ri<0?cur:ROSTER[nn<ROSTER.length?nn:ri];aud.sfx('move')}
+ if(up||dn){const ri=ROSTER.indexOf(cur);const pb=ri-ri%18,nn=pb+((ri-pb+(up?-9:9)+18)%18);cur=ri<0?cur:ROSTER[nn<ROSTER.length?nn:ri];aud.sfx('move')}
  if(pr.KeyF&&mode!==1&&(!NET.on||NET.host)){stagePick=(stagePick+1)%(STAGES.length+1);aud.sfx('move')}
  if(NET.on&&NET.host&&(stagePick!==NET.ls||cfg.rule!==NET.lr)){NET.ls=stagePick;NET.lr=cfg.rule;netSend({t:'cfg',st:stagePick,rule:cfg.rule})}
  if(mode===2&&(!NET.on||NET.host)&&pr.KeyR){cfg.rule=((cfg.rule||0)+1)%RULES.length;aud.sfx('move')}
@@ -2500,7 +2521,8 @@ function settingsU(){
 
 // --- Training submenu: TRAINING / COMBO TRIALS / SURVIVAL ---
 let tmTab=0;
-const SURV={on:0,n:0,hp:0,best:0};try{SURV.best=+localStorage.getItem('sba_surv')||0}catch(_){}
+const SURV={on:0,n:0,hp:0,best:0,pk:[]};
+const SPERK=[{n:'+12 MAX HP',f:f=>{f.maxHp+=12;f.hp+=12;f.hpT=f.hp}},{n:'START WITH 25 METER',f:f=>{f.mt=Math.min(100,f.mt+25)}},{n:'START WITH HALF RAGE',f:f=>{f.rg=Math.min(100,f.rg+50)}},{n:'IRON SKIN EACH ROUND',f:f=>{MXS(f,'iron',360)}},{n:'REGEN EACH ROUND',f:f=>{MXS(f,'regen',360)}}];try{SURV.best=+localStorage.getItem('sba_surv')||0}catch(_){}
 const TRIALS=[
  ['3-HIT COMBO',(c,a,d)=>c>=3],['5-HIT COMBO',(c,a,d)=>c>=5],['LAUNCH + 3 AIR HITS',(c,a,d)=>a>=3],
  ['8-HIT COMBO',(c,a,d)=>c>=8],['6 AIR HITS',(c,a,d)=>a>=6],['20% DAMAGE IN ONE COMBO',(c,a,d)=>d>=.2],
@@ -2528,7 +2550,8 @@ function survNext(){
  pick[1]=pool[(Math.random()*pool.length)|0];
  wins=[0,0];rd=1;LV=SURV.n%4;stageRoll=(Math.random()*(STAGES.length-1))|0;newRound();
  if(SURV.hp){P1.hp=P1.hpT=SURV.hp}
-}
+ if(SURV.n>0&&SURV.n%3===0&&SURV.pk.length<SURV.n/3){const k=(Math.random()*SPERK.length)|0;SURV.pk.push(k);NET.toast=['SURVIVAL PERK: '+SPERK[k].n,240];aud.sfx('ok')}
+ }
 const TM_TABS=[
  {n:'TRAINING',d:['Free practice against a dummy.','Drills, frame data, recording and playback.','0 hitboxes  ·  - freeze  ·  = step  ·  [ save  ·  ] load']},
  {n:'COMBO TRIALS',d:['12 combo challenges, from 3 hits to 25.','Air juggles, wall juggles and big damage combos.','Progress is saved.']},
@@ -2537,7 +2560,7 @@ const TM_TABS=[
 function tmGo(){aud.sfx('ok');CT.on=0;CC.on=0;CC.pend=0;SURV.on=0;who=0;SM.on=0;TR.on=0;REC.play=0;REC.rec=0;
  if(tmTab===0){mode=3;S='sel'}
  else if(tmTab===1){mode=3;CT.on=1;CT.i=Math.min(CT.done,TRIALS.length-1);CT.lc=CT.a=CT.bc=CT.ba=CT.ok=0;S='sel'}
- else if(tmTab===2){mode=1;SURV.on=1;SURV.n=0;SURV.hp=0;S='sel'}
+ else if(tmTab===2){mode=1;SURV.on=1;SURV.n=0;SURV.hp=0;SURV.pk=[];S='sel'}
  else{mode=3;CC.pend=1;S='sel'}}
 function tmenuU(){
  const nT=TM_TABS.length;if(pr.ArrowLeft||pr.KeyA||padP('pl')){tmTab=(tmTab+nT-1)%nT;aud.sfx('move')}
@@ -2580,7 +2603,7 @@ function pauseU(){
  if(pr.Enter||pr.Space||padP('pok')){
   if(pauseIdx===0){S=pauseFrom;inputLock=10;aud.sfx('ok')}
   else if(pauseIdx===1){showCmb=true;mlPage=0;aud.sfx('ok')}
-  else if(pauseIdx===2){if(CC.on){S='fight';inputLock=10;if(CC.ph!=='demo')CC.att++;ccReset();CC.ph='try';CC.res=null}else if(SURV.on){survBank();SURV.n=0;SURV.hp=0;survNext()}else startMatch()}
+  else if(pauseIdx===2){if(CC.on){S='fight';inputLock=10;if(CC.ph!=='demo')CC.att++;ccReset();CC.ph='try';CC.res=null}else if(SURV.on){survBank();SURV.n=0;SURV.hp=0;SURV.pk=[];survNext()}else startMatch()}
   else if(pauseIdx===3)openHowTo('pause');
   else if(pauseIdx===4)openSettings('pause');
   else goMenu();
@@ -2715,6 +2738,7 @@ function after(){
  if(wins[0]>=cfg.rounds||wins[1]>=cfg.rounds){
   if(mode===2){overIdx=0;S='over'}
   else if(wins[0]>=cfg.rounds){
+   if(!SURV.on&&arcBeatAdd(pick[1])){NET.toast=['NEW FIGHTER UNLOCKED: '+CH[pick[1]].n+'!',240];aud.sfx('clear')}
    LV++;
    if(LV>=opp.length){
     const wasL=ROSTER.filter(isLocked);if(!SURV.on){arcClears++;try{localStorage.setItem('sba_aclr',arcClears)}catch(_){}}
@@ -2761,7 +2785,7 @@ function step(){
  else if(S==='lose'){
   if(pr.ArrowUp||pr.KeyW||pr.ArrowDown||pr.KeyS||padP('pu')||padP('pd')){loseIdx=1-loseIdx;aud.sfx('move')}
   if(pr.Enter||pr.Space||padP('pok')){
-   if(loseIdx===0){if(SURV.on){SURV.n=0;SURV.hp=0;survNext()}else{continues++;startMatch()}}else goMenu();
+   if(loseIdx===0){if(SURV.on){SURV.n=0;SURV.hp=0;SURV.pk=[];survNext()}else{continues++;startMatch()}}else goMenu();
   }
  }
  else if(S==='over'){
@@ -2895,6 +2919,20 @@ function drawAura(c,hy,cr,intense=false,front=0){
    glow(38,58,'38','18');
    if(full)for(let i=0;i<8;i++){const y=-rise(i,8,100,1.1),x=Math.sin(t*.07+i*1.3)*22;X.strokeStyle='#fcd34dbb';X.lineWidth=1.2;X.beginPath();X.arc(x,y,2+(i%3)*1.5,0,7);X.stroke()}
    break}
+  case 'ciclon':{glow(40,60,'40','1c');if(full)for(let i=0;i<3;i++){const y=-rise(i,3,90,1.2);dot(Math.sin(t*.1+i*2)*20,y,2.2,'#fff')}break}
+  case 'morna':{glow(44,58,'38','18');if(full)for(let i=0;i<4;i++){const y=-rise(i,4,80,1);dot(Math.sin(t*.08+i)*26,y,1.8,i%2?'#facc15':'#60a5fa')}break}
+  case 'dambe':{glow(40,62,'44','1c');break}
+  case 'enforcer':{glow(46,60,'40','20');for(let i=0;i<4;i++)dot(-30+i*20,-2,2.4,'#e0f2fe');break}
+  case 'kalari':{glow(42,64,'40','1a');if(full)for(let i=0;i<3;i++){const y=-rise(i,3,100,1.1);dot(Math.sin(t*.12+i*2)*18,y,1.8,'#fde047')}break}
+  case 'lucha':{glow(44,64,'48','20');if(full)for(let i=0;i<4;i++){const y=-rise(i,4,110,1.4);dot(Math.sin(t*.2+i*3)*24,y,1.6,i%2?'#fbbf24':'#c084fc')}break}
+  case 'hana':{glow(38,62,'40','1c');break}
+  case 'tide':{glow(48,58,'40','1c');for(let i=0;i<5;i++)dot(-26+i*13,-1,2.2,(t+i*6)%24<12?'#7dd3fc':'#e0f2fe');break}
+  case 'nadia':{glow(36,62,'38','18');if(full)for(let i=0;i<3;i++)dot(-30-i*10,-40+i*12,1.6,'#fdba74');break}
+  case 'bao':{glow(40,62,'40','1c');break}
+  case 'kofi':{glow(42,60,'40','1c');if(full){const q=(t%40)/40;X.strokeStyle='#fde68a';X.globalAlpha=AA*(1-q)*.7;X.lineWidth=2;X.beginPath();X.ellipse(0,-50,20+q*40,10+q*20,0,0,7);X.stroke();X.globalAlpha=AA}break}
+  case 'ines':{glow(36,64,'38','16');break}
+  case 'ginga':{glow(42,60,'40','1c');if(full)for(let i=0;i<3;i++){const y=-rise(i,3,90,1);dot(Math.sin(t*.1+i*2)*24,y,1.8,'#86efac')}break}
+  case 'kendo':{glow(40,66,'40','1c');break}
   case 'charcoal':{ // Yardie: glowing coals at the feet, sparks rising
    const g=X.createRadialGradient(0,-2,2,0,-2,50*k);g.addColorStop(0,'#f97316aa');g.addColorStop(.5,'#fbbf2433');g.addColorStop(1,'transparent');X.fillStyle=g;X.beginPath();X.ellipse(0,-4,50*k,16*k,0,0,7);X.fill();
    for(let i=0;i<5;i++)dot(-24+i*12,-1,3,(t+i*7)%20<10?'#f97316':'#fbbf24');
@@ -2944,6 +2982,20 @@ const skin=(c,i)=>(SK[c.id]||SK.charcoal)[i];
 // Title-screen signature poses: hips hy, lean bk, feet lb/lf and hands an (near) / af (far) as [x,y,bend] in the body frame
 const PZ=(t,per,len)=>{const u=(t%per)/len;return u<1?Math.sin(u*Math.PI):0};
 const POSE={
+ ciclon:t=>{const w=PZ(t,120,30),hy=-52,sy=hy-32,bk=-2;return{hy,bk,lb:[-18,0,-6],lf:[20,-2*w,-8],an:[bk-26+18*w,sy-30*w,-12],af:[bk+16,sy+4,6]}}, // pitcher wind-up
+ morna:t=>{const b=Math.sin(t*.25)*4,hy=-52-Math.abs(b),sy=hy-32,bk=3;return{hy,bk,lb:[-22+b,-Math.max(0,b),-6],lf:[22+b,-Math.max(0,-b),-8],an:[bk+20,sy+2,8],af:[bk-18,sy+4,-6]}}, // funaná step
+ dambe:t=>{const q=PZ(t,100,25),hy=-50,sy=hy-32,bk=5;return{hy,bk,lb:[-26,0,-8],lf:[26,0,-10],an:[bk+30+10*q,sy-4,10],af:[bk-8,sy+10,4]}}, // strong hand forward
+ enforcer:t=>{const b=Math.sin(t*.15)*2,hy=-48+b,sy=hy-30,bk=8;return{hy,bk,lb:[-30,0,-8],lf:[28,0,-10],an:[bk+22,sy+4,8],af:[bk+14,sy-2,6]}}, // hunched, gloves up
+ kalari:t=>{const w=Math.sin(t*.06)*4,hy=-44,sy=hy-30,bk=6;return{hy,bk,lb:[-34,0,-4],lf:[30,0,-8],an:[bk+28,sy-14+w,10],af:[bk-26,sy-18-w,-8]}}, // low tiger stance
+ lucha:t=>{const q=PZ(t,80,30)*4,hy=-52,sy=hy-32,bk=0;return{hy:hy-q*.5,bk,lb:[-26,0,-6],lf:[26,0,-8],an:[bk+30,sy-30-q,14],af:[bk-30,sy-30-q,-14]}}, // arms up to the crowd
+ hana:t=>{const b=Math.abs(Math.sin(t*.3))*4,hy=-54-b,sy=hy-32,bk=-2;return{hy,bk,lb:[-14,-b,-6],lf:[22,-b,-8],an:[bk+16,sy+6,8],af:[bk+10,sy+10,6]}}, // bouncing on the toes
+ tide:t=>{const b=Math.sin(t*.12)*2,hy=-46+b,sy=hy-28,bk=10;return{hy,bk,lb:[-32,0,-6],lf:[30,0,-8],an:[bk+20,sy+14,8],af:[bk-14,sy+14,-6]}}, // scrum crouch
+ nadia:t=>{const b=Math.sin(t*.4)*3,hy=-54,sy=hy-32,bk=4;return{hy,bk,lb:[-18,-Math.max(0,b),-6],lf:[18,-Math.max(0,-b),-8],an:[bk+18,sy+10,8],af:[bk-14,sy+10,-6]}}, // jogging in place
+ bao:t=>{const w=Math.sin(t*.07)*2,hy=-50,sy=hy-32,bk=2;return{hy,bk,lb:[-28,0,-6],lf:[26,0,-8],an:[bk+24,sy-8+w,8],af:[bk+8,sy-2-w,4]}}, // open-hand guard
+ kofi:t=>{const q=PZ(t,30,8),hy=-54,sy=hy-32,bk=0;return{hy,bk,lb:[-20,0,-6],lf:[20,0,-8],an:[bk+22,sy+6-6*q,8],af:[bk-4,sy+18,2]}}, // drum under the arm, tapping
+ ines:t=>{const w=Math.sin(t*.1)*2,hy=-50,sy=hy-30,bk=-4;return{hy,bk,lb:[-30,0,-4],lf:[30,0,-10],an:[bk+40,sy-2+w,12],af:[bk-26,sy-26,-8]}}, // en garde
+ ginga:t=>{const g=Math.sin(t*.12)*10,hy=-48+Math.abs(g)*.3,sy=hy-30,bk=g*.4;return{hy,bk,lb:[-24-g,0,-6],lf:[24-g,0,-8],an:[bk+20-g,sy-8,8],af:[bk-18-g,sy+6,-6]}}, // ginga sway
+ kendo:t=>{const w=Math.sin(t*.05)*1.5,hy=-54,sy=hy-32,bk=0;return{hy,bk,lb:[-22,0,-6],lf:[22,0,-8],an:[bk+26,sy-10+w,6],af:[bk+20,sy-6+w,4]}}, // chudan no kamae
  rex:t=>{const b=Math.sin(t*.2)*2,j=PZ(t,150,14),hy=-50+b,sy=hy-32,bk=7;return{hy,bk,lb:[-26,0,-8],lf:[24,0,-10],an:[bk+20+22*j,sy-6+2*j,8-4*j],af:[bk+13,sy-10,6]}}, // peek-a-boo, pops a jab
  volt:t=>{const hy=-54,sy=hy-32,bk=-3,w=Math.sin(t*.1)*2;return{hy,bk,lb:[-24,0,-6],lf:[22,0,-8],an:[bk+12,sy-44+w,-8],af:[bk+16,sy+16,7]}}, // jumper clamp raised to the sky
  mammoth:t=>POSE.brutus(t),anvil:t=>POSE.brutus(t+30),oda:t=>{const q=PZ(t,120,40)*6,hy=-40+q,sy=hy-30,bk=4;return{hy,bk,lb:[-40,0,-4],lf:[38,-q*2,-6],an:[bk+30,sy+10,10],af:[bk-30,sy+10,-10]}},chairman:t=>(POSE.kingpin||POSE.brutus)(t), // heavies: flex, sumo shiko squat
@@ -3752,21 +3804,24 @@ function selD(){
  if(mode===2){X.textAlign='right';X.fillStyle='#f5c542';X.fillText(`RULE: ${RULES[cfg.rule||0].n}  [R]`,936,36);X.fillStyle='#8892b0';X.font='11px system-ui,sans-serif';X.fillText(RULES[cfg.rule||0].d+(NET.on&&!NET.host?' (host picks)':''),936,52);X.textAlign='center'}
 
  // Roster grid: 2 rows x 6 glowing banners
- for(let j=0;j<ROSTER.length;j++){
-  const i=ROSTER[j],c=CH[i],col=j%12,row=(j/12)|0,bx=28+col*75.5,by=78+row*104,bw=72,bh=100;
+ const PG=18,pgN=Math.ceil(ROSTER.length/PG),pg=Math.max(0,(ROSTER.indexOf(cur)/PG)|0);
+ if(pgN>1){X.textAlign='center';X.font='bold 12px system-ui,sans-serif';X.fillStyle='#f5c542';X.fillText('PAGE '+(pg+1)+' / '+pgN+'   ·   Q / E or ◀ ▶ to flip',480,388);
+  btn(28,372,70,20,'◀ PAGE',false,'#f5c542',()=>{cur=ROSTER[((pg+pgN-1)%pgN)*PG];aud.sfx('move')});btn(862,372,70,20,'PAGE ▶',false,'#f5c542',()=>{cur=ROSTER[((pg+1)%pgN)*PG];aud.sfx('move')})}
+ for(let j=pg*PG;j<Math.min(ROSTER.length,pg*PG+PG);j++){
+  const jj=j-pg*PG,i=ROSTER[j],c=CH[i],col=jj%9,row=(jj/9)|0,bx=28+col*101,by=78+row*146,bw=97,bh=140;
   const isCur=i===cur,isP1=mode===2&&who===1&&i===pick[0];
   const bgG=X.createLinearGradient(0,by,0,by+bh);
   bgG.addColorStop(0,c.c+(isCur?'66':'30'));bgG.addColorStop(.6,c.c2+(isCur?'44':'18'));bgG.addColorStop(1,'#0a0b12');
   X.fillStyle=bgG;X.fillRect(bx,by,bw,bh);
   X.strokeStyle=isCur?'#fff':isP1?'#f5c542':c.c2+'66';X.lineWidth=isCur?3:isP1?2.5:1.2;X.strokeRect(bx,by,bw,bh);
-  X.save();X.beginPath();X.rect(bx+2,by+2,bw-4,66);X.clip();
-  X.translate(bx+bw/2,by+66);X.scale(isCur?.32:.27,isCur?.32:.27);X.translate(0,-G);
+  X.save();X.beginPath();X.rect(bx+2,by+2,bw-4,100);X.clip();
+  X.translate(bx+bw/2,by+98);X.scale(isCur?.48:.4,isCur?.48:.4);X.translate(0,-G);
   fig({ch:c,x:0,y:G,face:1,st:'idle',vx:0,mv:null,cr:0,blk:0,t:0},isCur,isCur||cfg.vfx===2);
   X.restore();
-  X.textAlign='center';X.fillStyle='#fff';X.font='12px Impact,sans-serif';X.fillText(c.n,bx+bw/2,by+82,bw-6);
-  X.fillStyle=c.c2;X.font='bold 8px system-ui,sans-serif';X.fillText(c.st.toUpperCase(),bx+bw/2,by+94,bw-6);
+  X.textAlign='center';X.fillStyle='#fff';X.font='15px Impact,sans-serif';X.fillText(c.n,bx+bw/2,by+119,bw-6);
+  X.fillStyle=c.c2;X.font='bold 9px system-ui,sans-serif';X.fillText(c.st.toUpperCase(),bx+bw/2,by+133,bw-6);
   if(isP1){X.fillStyle='#f5c542';X.font='bold 11px sans-serif';X.fillText('P1',bx+14,by+16)}
-  if(isLocked(i)){X.fillStyle='#05060cdd';X.fillRect(bx,by,bw,bh);X.fillStyle='#f5c542';X.font='17px Bangers,Impact,sans-serif';X.fillText('LOCKED',bx+bw/2,by+44);X.fillStyle='#cbd5e1';X.font='bold 10px system-ui,sans-serif';X.font='bold 7px system-ui,sans-serif';X.fillText(ULK[i]?ulkTxt(i):'STORY CH. '+unlockCh(i),bx+bw/2,by+62,bw-4)}
+  if(isLocked(i)){X.fillStyle='#05060cdd';X.fillRect(bx,by,bw,bh);X.fillStyle='#f5c542';X.font='24px Bangers,Impact,sans-serif';X.fillText('LOCKED',bx+bw/2,by+60);X.fillStyle='#cbd5e1';X.font='bold 10px system-ui,sans-serif';X.font='bold 9px system-ui,sans-serif';X.fillText(ULK[i]?'ARCADE OR CH. '+unlockCh(i):'STORY CH. '+unlockCh(i),bx+bw/2,by+80,bw-6)}
   UI_HITS.push({x:bx,y:by,w:bw,h:bh,fn:()=>{if(cur===i){pr.Enter=1}else{cur=i;aud.sfx('move')}}});
  }
 
@@ -4178,6 +4233,7 @@ function draw0(){
  if(kof>0){X.fillStyle='rgba(255,255,255,'+(kof/24)+')';X.fillRect(0,0,W,H);kof--}
  hud();
 
+ if(tipT>0&&S==='fight'){tipT--;X.globalAlpha=Math.min(1,tipT/30);X.fillStyle='#000c';X.fillRect(180,92,600,30);X.fillStyle='#5eead4';X.font='bold 14px system-ui,sans-serif';X.textAlign='center';X.fillText('TIP: '+TIPS[(tipN-1)%TIPS.length],480,113);X.globalAlpha=1}
  if(S==='intro'){
   const st=STAGES[curStage]||STAGES[0];
   big(T<60?(SM.on&&rd===1?'CHAPTER '+(SM.i+1):SURV.on&&rd===1?'SURVIVAL: BOUT '+(SURV.n+1):mode===1&&rd===1?(isBossLV()&&pick[1]!==8?'FINAL BOUT':STAGE_TITLES[LV]):mode===3?'PRACTICE':'ROUND '+rd):'FIGHT!',240,T<60?46:88);
@@ -4402,7 +4458,7 @@ const CCAIR=6;                          // fallback air-attack reference if the 
 const ccInR=()=>{const dx=(P2.x-P1.x)*P1.face;return dx>-20&&dx<90&&Math.abs(P2.y-P1.y)<50}; // air H reach on a launched foe
 // [super base, ultimate base] per fighter: chains the engine actually lands the cancel from (found by running every
 // combo and combo prefix through the real engine). '' = no landable super (Rex/Tony heal only below full HP, Ghost's is a grab).
-const CCX={rex:['','L L6 H H'],volt:['L L6 L H','L L6 L H H S'],brutus:['L H H6 H','H6 H H H S'],kira:['L2 L L6 H','L2 L L6 H'],
+const CCX={ciclon:['L L H','L L6 L H H6 S'],morna:['L L L H','L L6 H L H6 S'],dambe:['H H S','L L H H6 S'],enforcer:['L L H','L L H6 H S'],kalari:['L L H','L L6 L H H6 S'],lucha:['L L H','L L H L H6 S'],hana:['L L L H','L L6 L H H6 S'],tide:['H H S','H6 H H S'],nadia:['L L L H','L L6 L H H6 S'],bao:['L L H','L L6 H L H6 S'],kofi:['L L H','L L H L H6 S'],ines:['L L H','L L6 L H H6 S'],ginga:['L L L H','L L6 L H H6 S'],kendo:['L L H','L L6 L H H6 S'],rex:['','L L6 H H'],volt:['L L6 L H','L L6 L H H S'],brutus:['L H H6 H','H6 H H H S'],kira:['L2 L L6 H','L2 L L6 H'],
  sensei:['L L H','L L H L H6 H'],ember:['L L L H6 H','L L L H6 H'],shade:['L L L L','L L L L'],titan:['H6 H6 H H S','L2 H2 S'],
  tommy:['L L6 H L H6 S','L L6 H L H6 S'],danny:['H H L','L L L H'],will:['L L H','L L H'],donna:['L L H','L L6 L H L H6'],
  ghost:['','L L6 L L H S'],fortyoz:['L L6 H6 L H','L L6 H6 L H S'],charcoal:['L L6 L H H6','L L6 L H H6 S'],tony:['','L L6 L H H6 S'],kingpin:['L L H','L L H']};

@@ -1,5 +1,15 @@
 # Changelog
 
+## v116
+- The 14 newcomers get their own aerial specials, supers, ultimates, air moves, combos, idle poses, auras and move mechanics
+- Story Book 2, NEW BLOOD: 14 new chapters, one per newcomer (56 total)
+- Newcomers unlock when you beat them in Arcade or in their Story chapter; locked ones show up early in each Arcade run
+- Select screen: 2 pages of 18 big cards (Q / E or arrows to flip)
+- Survival: earn a random perk every 3 wins
+- CPU learns if you attack low and crouch-blocks more
+- Tips at the start of your first 12 fights
+- Balance: HP retuned again; Kingpin fixed (an earlier tweak had buffed his damage)
+
 ## v115
 - Balance pass from 1,190 simulated CPU fights: HP retuned for every fighter
 - Playable Kingpin is slower with longer recovery (arcade boss still 165 HP)
