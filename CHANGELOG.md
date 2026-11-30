@@ -1,5 +1,13 @@
 # Changelog
 
+## v121
+- Create Fighter has a new INVENTORY tab showing every item (2 pages, sort by tier, slot or newest), with a detail panel comparing each item to the one you are wearing.
+- Equip or take off items, scrap items (X) or every spare Base item at once (B), and spend scrap to upgrade an item one tier (U).
+- Set bonuses for wearing 5 items of the same tier or better: Blue, Rare, Epic and Legendary. Legendary sets add a gold aura, and story foes and bosses get set bonuses too.
+- Chests, side missions and side bosses give scrap.
+- Each side boss has its own intro line. Boss rematches get tougher (+12% HP and +8% damage per clear, up to 5 clears). Side missions rotate their twist after each clear.
+- Mobile: Create Fighter gets Scrap, Upgrade, Scrap Base and Sort buttons.
+
 ## v120
 - Phones and tablets only: every screen outside a fight now has a navigation bar with BACK, MENU, a fullscreen toggle, a D-pad and an OK button.
 - Extra buttons per screen: TAB and RESET in Create Fighter, side-fighter swap on the story map, page buttons on character select.
