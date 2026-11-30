@@ -1,5 +1,13 @@
 # Changelog
 
+## v123
+- Side bosses each have their own gimmick: Armor Up, Static Field, Regrow, Grave Drain, Oni Fury, Riptide, Meter Theft or Obsidian Wall. Every gimmick is telegraphed with a warning ring 1 second before it fires.
+- Below half HP a boss enters Phase 2: it speeds up and uses its gimmick more often.
+- Skill trees have 6 nodes per tree: 60 ranks but only 49 points, and only one capstone in total, so builds are real choices.
+- New skills: Critical, Execute, Thorns, Second Wind, Scavenger (more scrap) and Lucky (chest luck).
+- Upgrade costs went up so scrap stays worth earning.
+- Mobile: hold a D-pad arrow to repeat.
+
 ## v122
 - New DAILY REWARDS menu: a 7-day login calendar (scrap, keys, an Epic+ item on day 7). Missing one day keeps your streak.
 - 3 new daily quests every day (wins, chests, 3-star wins, custom fighter wins, side clears, supers, story, Survival). They reward scrap or chest keys.
