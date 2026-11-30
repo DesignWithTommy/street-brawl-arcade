@@ -1,5 +1,10 @@
 # Changelog
 
+## v136
+- First launch: no daily-reward pop-up covering the title and the story map tip (the gift badge still shows)
+- First fight: the tip banner no longer stacks on top of the coach panel
+- The story map tip closes when you leave the map, so it no longer covers the fight HUD
+
 ## v135
 - Fix: title buffs applied in local 2-player versus. They now only apply against the CPU.
 - Fix: a damaged progress save could break the home screen
