@@ -1,5 +1,9 @@
 # Changelog
 
+## v127
+- Pixel-art images removed. Acid, water and lava, graveyard trees, lightning, the K.O. burst and skill tree icons are now drawn as glowing neon vector art to match the rest of the game.
+- The asset sounds stay.
+
 ## v126
 - Gear on the fighter and in icons uses real material colours (red headband, denim vest, steel knuckles...). Rarity colour is only the item border.
 - Art from the GPL3/CC-BY-SA asset folder: acid sewer, harbour water and foundry lava textures on stages and the story map, withered trees in the graveyard, lightning on the Static boss, an explosion on K.O., skill tree icons.
