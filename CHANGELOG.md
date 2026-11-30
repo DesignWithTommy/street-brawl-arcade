@@ -1,5 +1,14 @@
 # Changelog
 
+## v122
+- New DAILY REWARDS menu: a 7-day login calendar (scrap, keys, an Epic+ item on day 7). Missing one day keeps your streak.
+- 3 new daily quests every day (wins, chests, 3-star wins, custom fighter wins, side clears, supers, story, Survival). They reward scrap or chest keys.
+- Spend chest keys to open bonus chests.
+- Pity timer: at least one Epic+ every 10 chests and a guaranteed Legendary by chest 30, with luck rising after chest 20. The chest screen shows the countdown.
+- Each consecutive win adds +5% chest luck, up to 10 wins. A loss resets it.
+- Each week has a featured gear slot that drops more often.
+- No real money, ads or paid streak savers.
+
 ## v121
 - Create Fighter has a new INVENTORY tab showing every item (2 pages, sort by tier, slot or newest), with a detail panel comparing each item to the one you are wearing.
 - Equip or take off items, scrap items (X) or every spare Base item at once (B), and spend scrap to upgrade an item one tier (U).
