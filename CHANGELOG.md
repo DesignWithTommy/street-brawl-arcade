@@ -1,5 +1,11 @@
 # Changelog
 
+## v119
+- The story map is split into 8 acts of 7 chapters, with a banner for each act.
+- Each act has a side mission off the path: Glass Jaw, Juggernaut, Rush Hour or Gear Thief. Each one guarantees a Blue or better drop.
+- Each act ends with a side boss off the path (The Warden, Static, Mother Hydra, Gravedigger, Neon Oni, Riptide King, Forgemaster, Obsidian). The bosses are never playable. They wear Epic and Legendary gear and drop named Epic+ gear, Legendary on the first clear.
+- Press C on the map to take side fights with your custom fighter.
+
 ## v118
 - Six gear tiers: Base (white), Green, Blue, Rare (orange), Epic (pink), Legendary (gold). Old saves are converted.
 - Every equipped item is drawn on the fighter in its tier colour: helmets, chest pieces, gloves, boots, charms.

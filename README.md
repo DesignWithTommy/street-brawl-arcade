@@ -1,10 +1,10 @@
 # Street Brawl Arcade
 
-**Version: v118**
+**Version: v119**
 
 **Play in your browser:** https://designwithtommy.github.io/street-brawl-arcade/
 
-Single-file HTML5 canvas fighting game. Or download `street-brawl-arcade-v118.html` and open it.
+Single-file HTML5 canvas fighting game. Or download `street-brawl-arcade-v119.html` and open it.
 
 ## Credits
 Touch button icons from [game-icons.net](https://game-icons.net) by Lorc, Carl Olsen and sbed, licensed CC BY 3.0.
