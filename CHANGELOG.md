@@ -1,5 +1,10 @@
 # Changelog
 
+## v137
+- Phones: the BACK, MENU and fullscreen buttons sit in the black side bars on wide screens, so they no longer cover titles, tabs or stats
+- Phones: the menu D-pad and OK button are hidden by default (every screen can be tapped directly). Tap PAD (bottom left) to show them, and the choice is remembered.
+- Character select: removed the duplicate PAGE buttons that covered the title
+
 ## v136
 - First launch: no daily-reward pop-up covering the title and the story map tip (the gift badge still shows)
 - First fight: the tip banner no longer stacks on top of the coach panel
