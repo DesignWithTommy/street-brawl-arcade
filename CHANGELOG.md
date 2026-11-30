@@ -1,5 +1,10 @@
 # Changelog
 
+## v133
+- 17 achievements (wins, fights, perfects, streaks, combos, story, survival), each paying scrap
+- The home screen always shows the nearest unfinished achievement with a progress bar (goal-gradient)
+- Every achievement unlocks a title. Equip one by tapping the title box. Titles give small offline-only buffs: +damage, -damage taken or +scrap. Online stays fair.
+
 ## v132
 - First fight coach shows the controls and ticks off each move
 - START HERE pointer and a next-goal line on the menu
