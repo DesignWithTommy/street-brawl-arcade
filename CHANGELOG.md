@@ -1,5 +1,11 @@
 # Changelog
 
+## v125
+- Story map: each act is painted as its own biome (Neon Rooftops, Blackout District, Sunken Sewers, Graveyard Shift, Neon Temple, Tidewater Pier, The Foundry, The Summit).
+- Story, side mission and side boss fights take place on their act's stage.
+- 3 new stages: Sunken Sewers, Graveyard Shift and Tidewater Pier.
+- Each side boss has lore tied to its area, shown on the map and in its bio.
+
 ## v124
 - Create Fighter: the title no longer overlaps the tabs, the equipment slots sit beside the fighter instead of over it, and the set bonus line no longer covers the bag.
 - Skill trees: capstone text fits its box.
