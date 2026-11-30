@@ -1,5 +1,9 @@
 # Changelog
 
+## v130
+- Fullscreen button: webkit fallback; on iPhone (no fullscreen API) it shows how to Add to Home Screen.
+- Story map: drag with finger or mouse to look at upcoming chapters; tap still selects.
+
 ## v129
 - Mobile-style home screen: big STORY play button, 2x2 mode cards (Arcade, Online, Training, Create Fighter), and corner icons for Daily Rewards, Changelog, How to Play and Settings.
 - The daily gift icon pulses with a ! when a reward is ready.
