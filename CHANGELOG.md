@@ -1,5 +1,11 @@
 # Changelog
 
+## v126
+- Gear on the fighter and in icons uses real material colours (red headband, denim vest, steel knuckles...). Rarity colour is only the item border.
+- Art from the GPL3/CC-BY-SA asset folder: acid sewer, harbour water and foundry lava textures on stages and the story map, withered trees in the graveyard, lightning on the Static boss, an explosion on K.O., skill tree icons.
+- New sounds: thunder, water splash, gear equip and chest open.
+- Credits in CREDITS.md.
+
 ## v125
 - Story map: each act is painted as its own biome (Neon Rooftops, Blackout District, Sunken Sewers, Graveyard Shift, Neon Temple, Tidewater Pier, The Foundry, The Summit).
 - Story, side mission and side boss fights take place on their act's stage.
