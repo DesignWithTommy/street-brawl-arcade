@@ -1,5 +1,10 @@
 # Changelog
 
+## v120
+- Phones and tablets only: every screen outside a fight now has a navigation bar with BACK, MENU, a fullscreen toggle, a D-pad and an OK button.
+- Extra buttons per screen: TAB and RESET in Create Fighter, side-fighter swap on the story map, page buttons on character select.
+- Taps give a short vibration where the phone supports it.
+
 ## v119
 - The story map is split into 8 acts of 7 chapters, with a banner for each act.
 - Each act has a side mission off the path: Glass Jaw, Juggernaut, Rush Hour or Gear Thief. Each one guarantees a Blue or better drop.
